@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/**
+!scripts/
+!scripts/models.py
+!scripts/manage.py
+!frontend/
+!frontend/**
+!data/
+!data/structured.json
+!data/vector_index.json
+!constraints.txt
+!requirements.txt
+**/__pycache__/
+**/*.pyc

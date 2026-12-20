@@ -1,0 +1,1118 @@
+{
+  "faculty": [
+    {
+      "name": "Prof. Ram Bilas Pachori",
+      "designation": "Director, IIIT Kottayam",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Prof Ashok S",
+      "designation": "Professor In-charge (Academics) / Former professor NIT Calicut / Adjunct Professor",
+      "areas": "Peak Load Management, Energy Management, Energy Modelling, Renewable Energy, Harmonics and Power Quality, Regulatory Economics, Switchgear&Protection, Illumination Engg., Industrial Automation",
+      "former": false
+    },
+    {
+      "name": "Dr. Shajulin Benedict",
+      "designation": "Associate Dean (Alumni & International Affairs), Faculty In-Charge (R&D and International Affairs), In-charge Atal Incubation Center NITI Aayog, In-charge Upcoming MSME Incubation Center / Associate Professor",
+      "areas": "Cloud Computing, IoT, Supercomputers, Parallel Compilers",
+      "former": false
+    },
+    {
+      "name": "Dr. Ebin Deni Raj",
+      "designation": "Associate Dean (Academic Affairs) / Assistant Professor",
+      "areas": "Responsible AI, Explainable Machine Learning, AI for Social Good, Fairness, Accountability and Transparency in AI, Machine Learning, Data Science, Social Computing",
+      "former": false
+    },
+    {
+      "name": "Dr. Bakkyaraj T",
+      "designation": "Associate Dean (Hostel Affairs & Student Events) / Assistant Professor",
+      "areas": "Lie Group Analysis of Nonlinear Differential Equations, Representation Theory and Invariant Theory, Data Science",
+      "former": false
+    },
+    {
+      "name": "Dr. Jayakrushna Sahoo",
+      "designation": "Assistant Professor",
+      "areas": "Data Mining, Machine Learning, Cryptography (Digital Water Marking)",
+      "former": false
+    },
+    {
+      "name": "Dr. Kala S",
+      "designation": "Assistant Professor",
+      "areas": "Reconfigurable Architectures, SoC Design Methodologies, FPGA and ASIC, VLSI and Embedded systems, Deep Learning Architectures, EDA and CAD tools, Secure Processor Architectures, Edge Computing, Hardware Security, Quantum Circuits and Quantum Chips",
+      "former": false
+    },
+    {
+      "name": "Dr. Panchami V",
+      "designation": "Associate Dean (Continuing Education, Training and Consultancy), Faculty In-Charge (ACM Student Branch) / Assistant Professor",
+      "areas": "Quantum Cryptanalysis, Quantum Safe Communication Protocols, Authentication and Key Agreement (AKA), Blockchain Technology, IoT Security, Applied Cryptography, Post-Quantum Cryptography, Privacy Preserving Techniques for Federated Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. P. Victer Paul",
+      "designation": "Faculty In-Charge (Coding Club and Google Developer Students Club), Chief Warden / Assistant Professor",
+      "areas": "Data Analytics, Data Science, AI for Social Good, Cloud Computing and Optimization",
+      "former": false
+    },
+    {
+      "name": "Dr Divya Sindhu Lekha",
+      "designation": "Associate Dean (Academic Affairs-PG) / Assistant Professor",
+      "areas": "Graph Theory, Network Science, Algorithms",
+      "former": false
+    },
+    {
+      "name": "Dr. J. V. Bibal Benifa",
+      "designation": "Associate Dean (Students Welfare & Career Development Services),Chairperson (Disciplinary Action Committee) / Assistant Professor",
+      "areas": "Cloud Computing and security, Big data analytics, Image Processing, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Arun Cyril Jose",
+      "designation": "HOD (CSE-Cyber Security) / Assistant Professor",
+      "areas": "Smart Home Security, Device Fingerprinting, Logical Sensing from a Security Point of View, Behaviour Prediction from a Security Point of View, Different Surveillance Techniques, Security Based Social Engineering, Completely Anonymous Communication Over the Internet",
+      "former": false
+    },
+    {
+      "name": "Dr. Manjith B.C.",
+      "designation": "Assistant Professor",
+      "areas": "Reconfigurable Computing, Hardware Security, FPGA, Cryptographic Engines, Evolvable Hardware, ML in security",
+      "former": false
+    },
+    {
+      "name": "Dr. Koppala Guravaiah",
+      "designation": "Nodal/Liason Officer (SC/ST/OBC cell), Associate Faculty In-Charge (Mind Quest Club) / Assistant Professor",
+      "areas": "Internet of Things, Software Defined Networks, Wireless Sensor Networks, Natural Language Processing, Machine Learning and Deep Learning, Applications and Security aspects in IoT , WSN, & MANETs",
+      "former": false
+    },
+    {
+      "name": "Dr. Dhanyamol M V",
+      "designation": "HOD (Computational Science & Humanities),Faculty In-Charge (Engineering & Estate Department) / Assistant Professor",
+      "areas": "Graph Theory and Complex Networks, Brain Networks, Epidemic Spreading and Vaccination Strategies, Graph Embedding",
+      "former": false
+    },
+    {
+      "name": "Dr. Christina Terese Joseph",
+      "designation": "HOD (Computer Science & Engineering-1) / Assistant Professor",
+      "areas": "Microservices & Cloud-Native Architectures, MLOps & DevOps for Intelligent Systems, Cloud–Edge Continuum & Autonomic Orchestration, Graph Machine Learning & Network Analytics, Distributed & Cloud Computing, Data Mining & Knowledge Discovery, Federated Learning Systems (with focus on healthcare applications), Internet of Medical Things (IoMT), Metaheuristic Optimization, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Rubell Marion Lincy G",
+      "designation": "HOD(Computer Science & Engineering-2),Faculty In-Charge(Students Grievance),Faculty In-Charge(Grievance Cell) / Assistant Professor",
+      "areas": "Stochastic Learning, Financial Decision Making, Fuzzy Expert Systems, Artificial Intelligence – Reinforcement Learning, Machine Learning, Data Science, Deep Learning, Quantum Computing and Programming, Quantum Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Ragesh G K",
+      "designation": "Associate Dean (Industrial Relations & Funding),Faculty In-Charge (Public Relations & Intellectual Property Rights,Institute Innovation Cell,Gyaan Innovation Lab-IIITK,Certificate Programme) / Assistant Professor",
+      "areas": "Cryptography, Cloud Computing, Internet of Things, Wireless Networks",
+      "former": false
+    },
+    {
+      "name": "Dr. Amit Kumar Roy",
+      "designation": "Assistant Professor",
+      "areas": "Cryptography, Network Security, Information Security, Cyber Security, Wireless Security, Intrusion Detection Systems",
+      "former": false
+    },
+    {
+      "name": "Dr.John Paul Martin",
+      "designation": "Faculty In-Charge (NIRF),Faculty In-Charge(Mess Committee),Faculty In-Charge(HPC Managing & Allocation) / Assistant Professor",
+      "areas": "Distributed Computing, Edge/Fog Computing, Cloud Computing, IoT, DevOps and MLOps, Artificial Intelligence, Machine Learning, Optimisation Algorithms",
+      "former": false
+    },
+    {
+      "name": "Dr. Cinu C Kiliroor",
+      "designation": "Faculty In-Charge (AI-ML Club- ENIGMA) / Assistant Professor",
+      "areas": "Machine Learning, Data Science, AI for Social Good- Agriculture, Image Processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Vengadeswaran S",
+      "designation": "Faculty In-Charge(Integrated M.Tech Programme,HPC Managing & Allocation, Certificate Programme & MoUs) / Assistant Professor",
+      "areas": "Big Data, Distributed Databases, Large Scale Data Processing Frameworks, Machine Learning, Software Engineering, Data Visualisation",
+      "former": false
+    },
+    {
+      "name": "Dr. Manu Madhavan",
+      "designation": "Faculty In-Charge (Library and Technology Enabled Learning Resources(TELR), Faculty In-Charge (NIRF)), Faculty In-Charge(Cultural Club) / Assistant Professor",
+      "areas": "Natural Language Processing, Bioinformatics, Machine Learning, Computational Linguistics, Deep Learning, Graph Neural Networks",
+      "former": false
+    },
+    {
+      "name": "Dr. Nandini J. Warrier",
+      "designation": "Faculty-in-charge & Coordinator (Internship Monitoring Committee) / Assistant Professor",
+      "areas": "Graph Theory, Operating Systems, Data Structures",
+      "former": false
+    },
+    {
+      "name": "Dr. Selvi C",
+      "designation": "Faculty In-Charge (Technical Club) / Assistant Professor",
+      "areas": "Recommender Systems and Transfer learning, Data Science and Machine Learning, Computer Vision and Image Processing, Natural Language Processing, Predictive Analytics, Deep Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Goutam Mali",
+      "designation": "Assistant Professor",
+      "areas": "IoT, Wireless Sensor Network, Game Theory, Security and Privacy, Intelligent Sensing and Decision Making, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Sivaiah Bellamkonda",
+      "designation": "Associate Faculty In-Charge (Coding Club and Google Developer Students Club) / Assistant Professor",
+      "areas": "Computer Vision, Machine Learning, Image Processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Suchithra M S",
+      "designation": "Institute CVO / Assistant Professor",
+      "areas": "Data mining, Machine learning, Deep Learning, Soft computing, Computer Vision, AI in Agriculture",
+      "former": false
+    },
+    {
+      "name": "Dr. Ananth A",
+      "designation": "HOD (Electronics & Communication Engineering),Faculty In-Charge (Sports Club) / Assistant Professor",
+      "areas": "Wireless Communications, Cooperative Communications, MIMO Communication Systems, Index Modulation OFDM Systems, Orthogonal Time Frequency Space, Reconfigurable Intelligent Surfaces",
+      "former": false
+    },
+    {
+      "name": "Dr. Santhos Kumar A.",
+      "designation": "Associate Faculty In-Charge (Technical Club) / Assistant Professor",
+      "areas": "Pattern Classification and Image Segmentation and Classification",
+      "former": false
+    },
+    {
+      "name": "Dr. A Balu",
+      "designation": "Assistant Professor",
+      "areas": "Applied Cryptography, Pairing Based Cryptography, Attribute Based Encryption, Zero-Knowledge Protocol( ZK-SNARKs)",
+      "former": false
+    },
+    {
+      "name": "Dr. Lidiya Lilly Thampi",
+      "designation": "Assistant Professor",
+      "areas": "Machine Learning, Underwater Imaging, Medical Image Processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Lavanya Settipalli",
+      "designation": "Assistant Professor",
+      "areas": "Big Data Analytics, Natural Language Processing, Image Processing, Block Chain Technologies",
+      "former": false
+    },
+    {
+      "name": "Dr. Susheel Kumar Joshi",
+      "designation": "Associate Faculty In-Charge (Sports Club) / Assistant Professor",
+      "areas": "Swarm Intelligence, Nature-inspired Optimization Techniques, Evolutionary Computation, Optimization Algorithms, Soft Computing",
+      "former": false
+    },
+    {
+      "name": "Dr. E. Silambarasan",
+      "designation": "Assistant Professor",
+      "areas": "Cloud Data Security, Security Protocols, Cryptography, Web Mining, AI based Malware analysis, Privacy preserving healthcare data using federated learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Mathew.C.D",
+      "designation": "Training & Placement Officer-cum-FIC-Training & Placement Cell / Assistant Professor",
+      "areas": "Management Studies",
+      "former": false
+    },
+    {
+      "name": "Dr. Gayathri G.R.",
+      "designation": "Faculty In-Charge Social Media & Branding / Assistant Professor",
+      "areas": "Human- Centered Artificial Intelligence, Digital Humanities, Cultural Analytics, Film Studies, Critical Disability Studies, Gender Studies & Cultural Studies, English Language Teaching",
+      "former": false
+    },
+    {
+      "name": "Dr. Josit Mariya",
+      "designation": "Faculty In-Charge(Webservices & Public Relations, Outreach Programmes),Nodal Officer, AISHE,Associate Faculty In-Charge (Training & Placement Cell) / Assistant Professor",
+      "areas": "Proletarian Theory, Sociology, Film Studies, Comparative Studies, Prompt Engineering, Digital Humanities, Cultural studies",
+      "former": false
+    },
+    {
+      "name": "Dr. Della Thomas",
+      "designation": "Assistant Professor",
+      "areas": "Ocean Optics, Lasers, Spectroscopy, Embedded Systems, Optoelectronics",
+      "former": false
+    },
+    {
+      "name": "Dr. Venkatesh S",
+      "designation": "Faculty In-Charge (Trendles Club) / Assistant Professor",
+      "areas": "Nanotechnology, Materials Science: Polymers, composites, metal oxides etc.,, Fabrication of Nanomaterials",
+      "former": false
+    },
+    {
+      "name": "Dr. Rajesh G",
+      "designation": "Associate Faculty In-Charge (Mess Committee) / Assistant Professor",
+      "areas": "Tensor data modeling in Internet of Things, Incremental tensor decomposition algorithms in Industrial IoT data, Wireless Sensor Networks, Co-operative perception in autonomous vehicles, V2X and V2I communications",
+      "former": false
+    },
+    {
+      "name": "Dr. Minu A Pillai",
+      "designation": "Assistant Professor",
+      "areas": "Acoustic Energy Harvesting, Piezoelectric Energy Harvesting, Acoustic Source Localization",
+      "former": false
+    },
+    {
+      "name": "Dr. Abin Oommen Philip",
+      "designation": "Faculty In-Charge (PG Academics) / Assistant Professor",
+      "areas": "Digital Forensics and Crime investigation, Memory Forensics, Mobile Application Forensics and Security, Intelligent Transportation and Connected Vehicles, Digital Technologies for Wildlife and Nature Conservation",
+      "former": false
+    },
+    {
+      "name": "Dr.Priyadharshini S",
+      "designation": "Assistant Professor",
+      "areas": "Computer Vision, Deep Learning, Image Processing, Spatio-Temporal Video Summarization, Spherical Video Summarization",
+      "former": false
+    },
+    {
+      "name": "Dr. Athira B",
+      "designation": "Assistant Professor",
+      "areas": "Data Mining, Natural Language Processing, Health Informatics, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Debarati Ganguly",
+      "designation": "Faculty In-Charge (IEEE Student Branch) / Assistant Professor",
+      "areas": "IoT enabled Wireless Implantable Antennas for Biomedical Telemetry, Catheter-type Microwave Ablators for Hepatic Tumors and Cardiac Arrythmia, ON-to-OFF Body Ultrawideband Channel Modelling, Antennas for 5G RF Energy Harvesting in IoT Greens",
+      "former": false
+    },
+    {
+      "name": "Dr. Lakshmi N S",
+      "designation": "Assistant Professor",
+      "areas": "CMOS Radio Frequency Integrated Circuit Design, Analog Integrated Circuit Design, Design of transceiver blocks for RF front-end, Full Custom Integrated Circuit Design, VLSI Circuit Design using EDA tools",
+      "former": false
+    },
+    {
+      "name": "Dr. Chakradhar Padamutham",
+      "designation": "Assistant Professor",
+      "areas": "Graph Theory, Algorithms, Theoretical Computer Science",
+      "former": false
+    },
+    {
+      "name": "Dr. Emy Mariam George",
+      "designation": "Associate Faculty In-Charge (Mess Committee) / Assistant Professor",
+      "areas": "Wireless Communication, Wireless Body Area Networks, Sensor Networks, Game Theory",
+      "former": false
+    },
+    {
+      "name": "Dr. Sreeja M U",
+      "designation": "Associate Faculty In-Charge (Technical Club), Associate Faculty-in-Charge (Ph.D Academics) / Assistant Professor",
+      "areas": "Computer Vision, Machine Learning, Deep learning, Explainable AI for healthcare, Video summarization",
+      "former": false
+    },
+    {
+      "name": "Dr. Kanchan Lata Kashyap",
+      "designation": "Faculty In-Charge (Ph.D (Academics & Admissions)) / Assistant Professor",
+      "areas": "Image Processing, Machine Learning, Natural Language processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Deepak Jose",
+      "designation": "Associate Faculty In-Charge (PG Academics) / Assistant Professor",
+      "areas": "Networking Security in IoT devices, Wireless mesh networking, Device fingerprinting for cyber security, Spatial Modulation, Detection and estimation problems in IRS-assisted wireless systems., Orthogonal time frequency space (OTFS) modulation",
+      "former": false
+    },
+    {
+      "name": "Dr. Vineeth Palliyembil",
+      "designation": "Assistant Professor",
+      "areas": "Free Space Optics, Visible Light Communication,, Wireless Communication, Optical Communication, Photonics, Machine Learning for communication systems",
+      "former": false
+    },
+    {
+      "name": "Dr. Milind Thomas Themalil",
+      "designation": "Associate Faculty In-Charge (Trendles Club) / Assistant Professor",
+      "areas": "RF & Microwave, MIMO for 5G and beyond networks, Microstrip antenna design for small satellite communication, Optical Wireless Communication",
+      "former": false
+    },
+    {
+      "name": "Dr. Asha Sebastian",
+      "designation": "Nodal Officer(SHe-Box Portal, Internal faculty, AICTE) / Assistant Professor",
+      "areas": "Geometric function theory:Radii problems, Differential subordination, Quantum Computing, Post Quantum Cryptography, AI Education, Data Science",
+      "former": false
+    },
+    {
+      "name": "Dr. Murugan D",
+      "designation": "Assistant Professor",
+      "areas": "Fluid Mechanics, Bio Fluid Mechanics, Machine Learning-based modelling and prediction in Fluid Mechanics, Operation Research, Data Science",
+      "former": false
+    },
+    {
+      "name": "Dr. Suriyapriya K",
+      "designation": "Assistant Professor",
+      "areas": "Fuzzy Decision making problems, Neural Computing, Fuzzy Optimization, Fuzzy Similarity measure",
+      "former": false
+    },
+    {
+      "name": "Dr. Riyasudheen T K",
+      "designation": "Faculty in-Charge (UG Academics) / Assistant Professor",
+      "areas": "Computational Mathematics, Mathematical and Computational Finance, Artificial Neural Network (ANN) methods for PDEs, Deep learning in Option Pricing Models, Quantum Computing, Quantum PDEs, Sports Analytics",
+      "former": false
+    },
+    {
+      "name": "Dr. Binu M",
+      "designation": "Assistant Professor",
+      "areas": "Network Science, Fuzzy Graph Structures, Connectivity Analysis in Weighted Networks, Reliability Parameters, Decision Making Problems",
+      "former": false
+    },
+    {
+      "name": "Dr.Jobin Jose",
+      "designation": "Associate Faculty In-Charge (UG Admission , Mess Committee) / Assistant Professor",
+      "areas": "Cache memories and Reconfigurablity, Machine Learning for Systems, Ethical Hacking and Penetration Testing, Cyber Security, Hardware Security, Complex Networks",
+      "former": false
+    },
+    {
+      "name": "Dr. Balasubramanian P",
+      "designation": "Associate Faculty In-Charge iMTech (Academics & Admissions) / Assistant Professor",
+      "areas": "Machine Learning, Deep Learning, Natural Language Processing, Social Network Analysis",
+      "former": false
+    },
+    {
+      "name": "Dr. Dhakshayani J",
+      "designation": "Associate Faculty In-Charge (Social Media), Associate Faculty In-Charge (Sports Club),Associate Faculty In-Charge (Certificate Programme & MoUs) / Assistant Professor",
+      "areas": "Computer Vision, Machine Learning, Deep Learning, Image Processing, Precision Agriculture, High Throughput Phenotyping, Multimodal AI",
+      "former": false
+    },
+    {
+      "name": "Dr.S.Jai Ganesh",
+      "designation": "Assistant Professor",
+      "areas": "Information Security, Artificial Intelligence for Cyber Security, Web Application Security",
+      "former": false
+    },
+    {
+      "name": "Dr. Krishnendhu S P",
+      "designation": "Associate Faculty In-Charge (PG(Academics)) / Assistant Professor",
+      "areas": "Intelligent Transportation Systems (ITS), Computer Vision, Image Processing, Machine Learning and Deep Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Jeena Thomas",
+      "designation": "Assistant Professor",
+      "areas": "Computer Vision, Responsible Artificial Intelligence, Explainable AI (XAI), Vision Language Models, Deep Learning, AI for Social Good",
+      "former": false
+    },
+    {
+      "name": "Dr. Fasila K A",
+      "designation": "Assistant Professor",
+      "areas": "Lightweight Cryptography, IoT Security, Applied Cryptography, Ethical hacking, Cyber security",
+      "former": false
+    },
+    {
+      "name": "Dr. Renu Mary Daniel",
+      "designation": "Assistant Professor",
+      "areas": "Social Network Analysis, Financial Crime Detection, Network Forensics, Design of Cryptographic Algorithms, Information Security",
+      "former": false
+    },
+    {
+      "name": "Dr. Sara Renjit",
+      "designation": "Associate Faculty In-Charge-(UG (Academics)) / Assistant Professor",
+      "areas": "Natural Language Processing, Software Engineering, Machine Learning, Database Management Systems, Deep Learning, Explainable AI, DevOps & Agile",
+      "former": false
+    },
+    {
+      "name": "Dr. Sushitha Susan Joseph",
+      "designation": "Associate Faculty In-Charge(Grievance Cell) / Assistant Professor",
+      "areas": "Machine Learning, Deep Learning, Medical Image Processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Sreelakshmy I J",
+      "designation": "Associate Faculty In-Charge (Ph.D(Academics)) / Assistant Professor",
+      "areas": "Computer Vision, Machine Learning, Deep Learning, Image Processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Mahima Mary Mathews",
+      "designation": "Assistant Professor",
+      "areas": "Cryptography - Post-Quantum Cryptography, Quantum Cryptography, Quantum Cryptanalysis, Quantum Computing and Communication, Network Security, Ethical Hacking, Digital Forensics, Delay Tolerant Network, Distributed ledger technology",
+      "former": false
+    },
+    {
+      "name": "Dr. R Tharaniya Sairaj",
+      "designation": "Assistant Professor",
+      "areas": "Artificial Intelligence in Education, Data Science, Machine Learning and Deep Learning, Natural Language Processing, Knowledge Models",
+      "former": false
+    },
+    {
+      "name": "Dr. Anu Maria Sebastian",
+      "designation": "Associate Faculty In-Charge(Grievance Cell, Cultural Club, Outreach Programmes) / Assistant Professor",
+      "areas": "Applied AI, Machine learning, Data imputation, Healthcare data analytics",
+      "former": false
+    },
+    {
+      "name": "Dr. Anandhu Mohan",
+      "designation": "Assistant Professor",
+      "areas": "Graph Theory, Fuzzy Graph Theory, Network Science, Social Network Analysis",
+      "former": false
+    },
+    {
+      "name": "Dr. Rosebell Paul",
+      "designation": "Associate Faculty in-Charge (Outreach Programmes) / Assistant Professor",
+      "areas": "Named Data Networking, Electric Vehicle charging Infrastructure, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Nayana P G",
+      "designation": "Assistant Professor",
+      "areas": "Graph Theory, Domination, Algorithm, Interconnection Networks, Brain Network and Network Analysis",
+      "former": false
+    },
+    {
+      "name": "Dr. Reetha Thomas",
+      "designation": "Assistant Professor",
+      "areas": "Physics-Informed and Graph Neural Networks, Spatio-Temporal Climate Modelling, Uncertainty Quantification, Fractional Calculus and Dynamical Systems, Mathematical modelling, Nonlinear Partial Differential Equations",
+      "former": false
+    },
+    {
+      "name": "Dr. Gayathri Varma",
+      "designation": "Associate Faculty In-Charge (Trendles Club) / Assistant Professor",
+      "areas": "Hybrid models of Fuzzy sets and their applications in data reduction, Matrix Analysis",
+      "former": false
+    },
+    {
+      "name": "Dr. Ansith S",
+      "designation": "Associate Faculty In-Charge-(UG (Academics)) / Assistant Professor",
+      "areas": "Remote sensing, Computer vision, Deep learning, Explainable AI, Image processing",
+      "former": false
+    },
+    {
+      "name": "Dr. Jisha Mariyam John",
+      "designation": "Assistant Professor",
+      "areas": "Robustness of Complex networks, Graph-based machine learning, Climate dynamics, Weighted Network Analysis, Epidemic Spreading Models on Networks, Graph Algorithms and Network Measures",
+      "former": false
+    },
+    {
+      "name": "Dr. Syamala S",
+      "designation": "Associate Faculty In-Charge (Cultural Club) / Assistant Professor",
+      "areas": "Human Computer Interaction, E-learning, Healthcare, AI for Social Good, UX/UI Interface Design, User Centred Design, Usability Evaluation Research, Educational technology",
+      "former": false
+    },
+    {
+      "name": "Dr. Alkha Mohan",
+      "designation": "Associate Faculty-in-Charge (Ph.D Academics) / Assistant Professor",
+      "areas": "Image Processing, Precision agriculture, Remote sensing image analysis, Machine Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Kumaresan G",
+      "designation": "Assistant Professor",
+      "areas": "Cellular Automata in the Context of Cryptography, Cellular Automata in the Context of Artificial Intelligence, Evolutionary Computation, Reinforcement Learning, Adversarial AI, Quantum Computing",
+      "former": false
+    },
+    {
+      "name": "Dr. Mirothali Chand C",
+      "designation": "Assistant Professor",
+      "areas": "Reinforcement Learning, Machine Learning, Optimization, Geohazards, AI for climate change, AI for sustainability",
+      "former": false
+    },
+    {
+      "name": "Dr. Sridhar Raj S",
+      "designation": "Assistant Professor",
+      "areas": "Computer Vision, Deep learning, Person Re-identification, Multi-camera Smart Surveillance System, Brain Computing",
+      "former": false
+    },
+    {
+      "name": "Dr. A V Prajeesh",
+      "designation": "Faculty In-Charge (UG Admission) / Assistant Professor",
+      "areas": "Graph Theory and Combinatorics, Machine Learning, Geometric Deep Learning",
+      "former": false
+    },
+    {
+      "name": "Dr. Jaisooraj J",
+      "designation": "Associate Faculty In-Charge (UG Admission) / Assistant Professor",
+      "areas": "Computer Networks, Wireless Networks, Communication Protocols for IoT Networks, Networking Paradigms, Security of Routing Protocols",
+      "former": false
+    },
+    {
+      "name": "Dr. Nisha J S",
+      "designation": "Assistant Professor",
+      "areas": "Signal Processing, Biomedical Image Processing, Machine Learning and Deep Learning, Computer Vision",
+      "former": false
+    },
+    {
+      "name": "Ms. Anitha Ambat",
+      "designation": "Assistant Professor",
+      "areas": "Machine learning, Smart home security, Anomaly detection, Activity recognition, Explainable AI",
+      "former": false
+    },
+    {
+      "name": "Mr. Debabrata Dalai",
+      "designation": "Assistant Professor",
+      "areas": "Space-Based Hosting Service, Computer Networks and Network Architecture, 5G/6G Networks and Non-Terrestrial Networks (NTN), AI-enabled Satellite and Inter-Satellite Networking, Satellite Edge Computing and Edge Intelligence, RL-based Resource Allocation and Optimization",
+      "former": false
+    },
+    {
+      "name": "Dr. Chinju John",
+      "designation": "Assistant Professor",
+      "areas": "AI in Healthcare, Knowledge graphs, Explainable AI, Natural Language Processing, Computational Biology",
+      "former": false
+    },
+    {
+      "name": "Dr. Unnikrishnan K N",
+      "designation": "Assistant Professor",
+      "areas": "Agentic AI and multi-agent AI systems, Scalable blockchain architectures and Ethereum, Zero-knowledge proofs and rollups, Metaheuristic optimisation and throughput optimisation",
+      "former": false
+    },
+    {
+      "name": "Dr. Jalaja M J",
+      "designation": "Adjunct Professor",
+      "areas": "Wireless Sensor Networks and IoT, Underwater Communication, Underwater Sensor Networks, Indian Knowledge Systems, Educational Technology",
+      "former": false
+    },
+    {
+      "name": "Dr. Leena Mary",
+      "designation": "Adjunct Professor(ECE)",
+      "areas": "Speech Processing, Image Processing, Machine Learning, Speaker Forensics",
+      "former": false
+    },
+    {
+      "name": "Dr. Angel Thomas",
+      "designation": "Adjunct Faculty",
+      "areas": "Psychology",
+      "former": false
+    },
+    {
+      "name": "Dr. Raju Sebastian",
+      "designation": "Adjunct Professor",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Dr Raghunadhan T",
+      "designation": "Adjunct Faculty",
+      "areas": "Management Studies",
+      "former": false
+    },
+    {
+      "name": "Dr. Mathew Joseph",
+      "designation": "Adjunct Faculty",
+      "areas": "Human Resource Management (HRM)",
+      "former": false
+    },
+    {
+      "name": "Dr. Sajimon Abraham",
+      "designation": "Adjunct Faculty",
+      "areas": "HR & Finance",
+      "former": false
+    },
+    {
+      "name": "Dr. Alexander G",
+      "designation": "Adjunct Faculty(CSE)",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Dr. Sherin V. George",
+      "designation": "Adjunct Faculty (Personality Development)",
+      "areas": "Psycho-Physiological Diagnostic Devices, Sport Psychology, Anomalistic Psychology",
+      "former": false
+    },
+    {
+      "name": "Dr. Sasikumaran Sreedharan",
+      "designation": "Adjunct Faculty",
+      "areas": "Real Time Systems, Software Quality, Sensor Networks and Quality, Education Management",
+      "former": false
+    },
+    {
+      "name": "Dr. S. Vinaya Kumar",
+      "designation": "Adjunct Faculty",
+      "areas": "English Language",
+      "former": false
+    },
+    {
+      "name": "Dr. Antony Palackal",
+      "designation": "Adjunct Faculty",
+      "areas": "Sociology of Science and Development, Social Movements, Cultural Dynamics and Gender and Society",
+      "former": false
+    },
+    {
+      "name": "Dr. D Narayana",
+      "designation": "Adjunct Faculty",
+      "areas": "Economics",
+      "former": false
+    },
+    {
+      "name": "Dr. Oommen K Mathew",
+      "designation": "Adjunct Faculty",
+      "areas": "Bioinformatics",
+      "former": false
+    },
+    {
+      "name": "Dr Augustine Joseph",
+      "designation": "Adjunct Faculty",
+      "areas": "Communication Skills",
+      "former": false
+    },
+    {
+      "name": "Dr Shabu B Raj",
+      "designation": "Adjunct Faculty",
+      "areas": "Personality Development",
+      "former": false
+    },
+    {
+      "name": "Dr M.K. Mathew",
+      "designation": "Adjunct Faculty",
+      "areas": "Personality Development",
+      "former": false
+    },
+    {
+      "name": "Sr. Lissy George",
+      "designation": "Adjunct Faculty",
+      "areas": "German",
+      "former": false
+    },
+    {
+      "name": "Dr. N.K Narayanan",
+      "designation": "Adjunct Faculty",
+      "areas": "Machine Learning, Soft Computing, Computer Vision, Data Science, Computational Science & Engineering, Computer Speech & Natural Language Technology",
+      "former": false
+    },
+    {
+      "name": "Dr.Sarika Lohana",
+      "designation": "Adjunct Faculty",
+      "areas": "Accountancy",
+      "former": false
+    },
+    {
+      "name": "Karthik A",
+      "designation": "Adjunct Faculty",
+      "areas": "French",
+      "former": false
+    },
+    {
+      "name": "Prof. Sadanand Sadashiv Gokhale",
+      "designation": "Adjunct Faculty",
+      "areas": "Big Data Analytics",
+      "former": false
+    },
+    {
+      "name": "Ms. Beena Gokhale",
+      "designation": "Adjunct Faculty",
+      "areas": "Soft Skills & Personality Development",
+      "former": false
+    },
+    {
+      "name": "Ms. Ansmol George",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Helena Thomas",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Anju Augustin",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Mariya Thomas",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Sheba Elizabeth Thomas",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Prashamol Prakashan",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Renji S",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Amrita Kumari",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Annie Sonia",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Aswathy James",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Christy K T",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Gopikrishna P B",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Kavya Raj",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Remya R",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Thomsy William",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Anu K P",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Elizabeth Antony",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Neethu C T",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Rintu Jose",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Sharon Justine",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Amala Mathew",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Ann Preetha Jose",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Shelcy Paulose",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Annette James",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Ashly Ann Jo",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Jane George",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Mr. Mahesh Sasikumar",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Parvathy Gopakumar",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Ms. Sweety Kunjachan",
+      "designation": "Lab Faculty",
+      "areas": "",
+      "former": false
+    },
+    {
+      "name": "Dr. Sujamol S",
+      "designation": "Former Faculty",
+      "areas": "Machine Learning, Soft Computing, Computational Biology, Bioinformatics",
+      "former": true
+    },
+    {
+      "name": "Dr. Akarsh K Nair",
+      "designation": "Former Faculty",
+      "areas": "Cyber Physical Systems, Federated Learning, Privacy Preservation, AI based Security",
+      "former": true
+    },
+    {
+      "name": "Dr. Bhanu Chander",
+      "designation": "Former Faculty",
+      "areas": "Cyber Security, Network Security, IoT Security, AI & Security",
+      "former": true
+    },
+    {
+      "name": "Dr. Ravi Ajmeera",
+      "designation": "Former Faculty",
+      "areas": "Deep Learning, IoT, Communications and Signal Processing, Optimization in Systems Engineering, Remote Sensing Applications",
+      "former": true
+    },
+    {
+      "name": "Dr. Maisagalla Gopal",
+      "designation": "Former Faculty",
+      "areas": "Material-Device-Circuit Co-design for Robust SRAM Cell, Advanced MOS Devices modelling and simulation, Steep Switching Devices, Digital Integrated Circuit Design, Reliable and Secure Circuits",
+      "former": true
+    },
+    {
+      "name": "Dr. Mirza Ghalib",
+      "designation": "Former Faculty",
+      "areas": "Theoretical Computer Science, Data Structures, Algorithms, Graph Theoretic problems",
+      "former": true
+    },
+    {
+      "name": "Dr. Keshab Nath",
+      "designation": "Former Faculty",
+      "areas": "Data Mining, Machine Learning, Computational Biology",
+      "former": true
+    },
+    {
+      "name": "Dr. Sweeti Sah",
+      "designation": "Former Faculty",
+      "areas": "Machine Learning, Deep Learning",
+      "former": true
+    },
+    {
+      "name": "Dr. Nilotpal Chakraborty",
+      "designation": "Former Faculty",
+      "areas": "Smart Grid and Electric Vehicles, Cyber-Physical Systems, Graph Theory, Computational Complexity, Optimization Techniques, Scheduling Algorithms",
+      "former": true
+    },
+    {
+      "name": "Dr. Gangireddy Narendra Kumar Reddy",
+      "designation": "Former Faculty",
+      "areas": "Signal Processing-Denoising, Compression, Signal Quality Assessment and Feature Extraction, Energy-Efficient Strategies for IoT Enabled Health Monitoring, Artificial Intelligence Framework for Improving Diagnostic Accuracy and Reducing False Alarms, Compressed Sensing and Sparse Representation",
+      "former": true
+    },
+    {
+      "name": "Dr. T Sugirtha",
+      "designation": "Former Faculty",
+      "areas": "Computer Vision, Deep Learning",
+      "former": true
+    },
+    {
+      "name": "Dr. Oswald C",
+      "designation": "Former Faculty",
+      "areas": "Data Mining, Machine Learning, Social Media Analytics (Computational Science for Social Good), Data Compression, Natural Language Processing, Human Computer Interaction",
+      "former": true
+    },
+    {
+      "name": "Dr. Suresh Chavhan",
+      "designation": "Former Faculty",
+      "areas": "Intelligent Transportation System, Autonomous Vehicle Systems, 5G, Drone Communication, Edge Intelligence with AI, 3D-Networking, Zero Touch Network, Age of Information in ITS",
+      "former": true
+    },
+    {
+      "name": "Dr. Konjengbam Anand",
+      "designation": "Former Faculty",
+      "areas": "Sentiment Analysis, NLP, Information Management and Business Intelligence, Data Analytics",
+      "former": true
+    },
+    {
+      "name": "Dr. Bibin Francis",
+      "designation": "Former Faculty",
+      "areas": "",
+      "former": true
+    },
+    {
+      "name": "Dr. Bini A. A.",
+      "designation": "Former Faculty",
+      "areas": "Signal Processing, Image Processing, Computer Vision",
+      "former": true
+    },
+    {
+      "name": "Prof. V. Ramakrishnan",
+      "designation": "Former Faculty (Former Mentor Director)",
+      "areas": "Optoeletronics, Classical Mechanics",
+      "former": true
+    },
+    {
+      "name": "Dr. Rajiv V. Dharaskar",
+      "designation": "Former Director",
+      "areas": "Digital Forensics (Image, Web, Mobile, Cloud, Networks, etc.), Cyber Security, Data Science, HCI, E-learning, NLP, AI",
+      "former": true
+    },
+    {
+      "name": "Dr. Sunil Kumar Kashyap",
+      "designation": "Former Faculty",
+      "areas": "Cryptography, Network Security",
+      "former": true
+    },
+    {
+      "name": "Prof.Govindan V K",
+      "designation": "Professor (Former Faculty)",
+      "areas": "Image Processing, Medical Imaging, agent Technology",
+      "former": true
+    },
+    {
+      "name": "Dr Boddepalli SanthiBhushan",
+      "designation": "Former Faculty",
+      "areas": "Micro/Nano-Electronics, Device Modelling – Electronic and Energy Devices, Graphene Supercapacitors, VLSI Design",
+      "former": true
+    },
+    {
+      "name": "Dr. Priyambada Subudhi",
+      "designation": "Former Faculty",
+      "areas": "Image Processing, Image Segmentation, Active Contours, Graph Cuts, Machine Learning",
+      "former": true
+    },
+    {
+      "name": "Dr.Kalka Dubey",
+      "designation": "Former Faculty",
+      "areas": "Cloud Computing, Fog Computing, Soft Computing, Internet of Thing (IoT)",
+      "former": true
+    },
+    {
+      "name": "Dr. Resmi Ramachandran Pillai",
+      "designation": "Former Faculty",
+      "areas": "Machine Learning, Deep Learning",
+      "former": true
+    },
+    {
+      "name": "Dr. Lekshmi B.G",
+      "designation": "Former Faculty",
+      "areas": "Query optimization for modern hardware, Image processing using machine learning approaches, Data science",
+      "former": true
+    },
+    {
+      "name": "Dr. Anoop B N",
+      "designation": "Former Faculty",
+      "areas": "Image Processing, Medical Image Processing, Deep Learning, Convolutional Neural Networks, Auto-encorders, GANs",
+      "former": true
+    },
+    {
+      "name": "Dr. Samson Anosh Babu P",
+      "designation": "Former Faculty",
+      "areas": "Machine learning, Feature selection, NGS data analysis",
+      "former": true
+    },
+    {
+      "name": "Dr. Avinash Kumar Mittal",
+      "designation": "Former Faculty",
+      "areas": "Numerical methods, High Performance Computing, Algorithms, Parallel Computing, Computational Fluid Dynamics, Spectral Method, Applied PDEs",
+      "former": true
+    },
+    {
+      "name": "Dr. N. Annamalai",
+      "designation": "Former Faculty",
+      "areas": "Algebraic Coding Theory, Algebra, Cryptography",
+      "former": true
+    },
+    {
+      "name": "Dr. Jobish John",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Internet of Things/ Wireless sensor networks, Lifetime maximization in IoT/ Sensor networks, Embedded/ Hardware system design, Design and development of cost effective solutions for socially relevant applications",
+      "former": true
+    },
+    {
+      "name": "Dr. Jaise Jose",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Numerical Functional Analysis",
+      "former": true
+    },
+    {
+      "name": "Dr. Renjith P.",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Graph Theory, Design and Analysis of Graph Algoritms",
+      "former": true
+    },
+    {
+      "name": "Dr. Manikandan V. M.",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Digital Image Watermarking, Reversible Data Hiding, Digital Image Forensics",
+      "former": true
+    },
+    {
+      "name": "Dr. Gaanutula Damodar Reddy",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Functional Analysis/Numerical Functional Analysis, Fractional & Weighted Regularization Schemes for Solving Ill-posed Problems and Parameter Choice rules for Fractional and Weighted Regularization Schemes",
+      "former": true
+    },
+    {
+      "name": "Dr. Riby Abraham Boby",
+      "designation": "Assistant Professor (Former Faculty)",
+      "areas": "Robotics, Machine Vision, Human-Machine Interface",
+      "former": true
+    },
+    {
+      "name": "Prof. M. P. Rajan",
+      "designation": "Former Faculty & Former PIC",
+      "areas": "Machine Learning, Data Science, Deep Learning",
+      "former": true
+    }
+  ],
+  "placements": {
+    "2021-22": {
+      "highest": "42",
+      "average": "10.45",
+      "placed": "67",
+      "offers": "212"
+    },
+    "2022-23": {
+      "highest": "58.93",
+      "average": "14.32",
+      "placed": "84",
+      "offers": "144"
+    },
+    "2023-24": {
+      "highest": "45",
+      "average": "12.70",
+      "placed": "128",
+      "offers": "171"
+    },
+    "2024-25": {
+      "highest": "50",
+      "average": "11.91",
+      "placed": "178",
+      "offers": "219"
+    },
+    "2025-26": {
+      "highest": "60",
+      "average": "14.32",
+      "placed": "250",
+      "offers": "297"
+    }
+  },
+  "version": "f83b5180de2e53a4",
+  "asof": "2026-12-20"
+}

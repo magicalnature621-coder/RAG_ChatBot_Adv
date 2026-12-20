@@ -1,0 +1,1722 @@
+{
+  "tested_at": "2026-12-20T22:50:49.813450+00:00",
+  "snapshot": {
+    "total_chunks": 441,
+    "total_documents": 19,
+    "version": "f83b5180de2e53a4",
+    "mode": "Hybrid + reranker",
+    "asof": "2026-12-20",
+    "provider": "local",
+    "faculty": 180,
+    "years": [
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ]
+  },
+  "count": 126,
+  "passed": 126,
+  "groups": {
+    "admissions": 1.0,
+    "search": 1.0,
+    "tables": 1.0,
+    "unknown": 1.0
+  },
+  "recall_at_5": 1.0,
+  "precision_at_5": 0.575,
+  "mrr_at_5": 1.0,
+  "citation_match": 1.0,
+  "p95_search_ms": 448.0,
+  "cases": [
+    {
+      "group": "tables",
+      "question": "What was the highest CTC in 2021-22?",
+      "expected": [
+        "Highest CTC 42 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 1.1,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show highest CTC for the 2021-22 batch",
+      "expected": [
+        "Highest CTC 42 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "highest CTC — 2021-22",
+      "expected": [
+        "Highest CTC 42 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2021-22, give me the highest CTC",
+      "expected": [
+        "Highest CTC 42 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the average package in 2021-22?",
+      "expected": [
+        "Average CTC 10.45 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show average package for the 2021-22 batch",
+      "expected": [
+        "Average CTC 10.45 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "average package — 2021-22",
+      "expected": [
+        "Average CTC 10.45 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2021-22, give me the average package",
+      "expected": [
+        "Average CTC 10.45 LPA",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the students placed in 2021-22?",
+      "expected": [
+        "67 students placed",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show students placed for the 2021-22 batch",
+      "expected": [
+        "67 students placed",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "students placed — 2021-22",
+      "expected": [
+        "67 students placed",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2021-22, give me the students placed",
+      "expected": [
+        "67 students placed",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the placement offers in 2021-22?",
+      "expected": [
+        "212 offers",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show placement offers for the 2021-22 batch",
+      "expected": [
+        "212 offers",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "placement offers — 2021-22",
+      "expected": [
+        "212 offers",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2021-22, give me the placement offers",
+      "expected": [
+        "212 offers",
+        "2021-22"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the highest CTC in 2022-23?",
+      "expected": [
+        "Highest CTC 58.93 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show highest CTC for the 2022-23 batch",
+      "expected": [
+        "Highest CTC 58.93 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "highest CTC — 2022-23",
+      "expected": [
+        "Highest CTC 58.93 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2022-23, give me the highest CTC",
+      "expected": [
+        "Highest CTC 58.93 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the average package in 2022-23?",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show average package for the 2022-23 batch",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "average package — 2022-23",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2022-23, give me the average package",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the students placed in 2022-23?",
+      "expected": [
+        "84 students placed",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show students placed for the 2022-23 batch",
+      "expected": [
+        "84 students placed",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "students placed — 2022-23",
+      "expected": [
+        "84 students placed",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2022-23, give me the students placed",
+      "expected": [
+        "84 students placed",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the placement offers in 2022-23?",
+      "expected": [
+        "144 offers",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show placement offers for the 2022-23 batch",
+      "expected": [
+        "144 offers",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "placement offers — 2022-23",
+      "expected": [
+        "144 offers",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2022-23, give me the placement offers",
+      "expected": [
+        "144 offers",
+        "2022-23"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the highest CTC in 2023-24?",
+      "expected": [
+        "Highest CTC 45 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show highest CTC for the 2023-24 batch",
+      "expected": [
+        "Highest CTC 45 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "highest CTC — 2023-24",
+      "expected": [
+        "Highest CTC 45 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2023-24, give me the highest CTC",
+      "expected": [
+        "Highest CTC 45 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the average package in 2023-24?",
+      "expected": [
+        "Average CTC 12.70 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show average package for the 2023-24 batch",
+      "expected": [
+        "Average CTC 12.70 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "average package — 2023-24",
+      "expected": [
+        "Average CTC 12.70 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2023-24, give me the average package",
+      "expected": [
+        "Average CTC 12.70 LPA",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the students placed in 2023-24?",
+      "expected": [
+        "128 students placed",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show students placed for the 2023-24 batch",
+      "expected": [
+        "128 students placed",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "students placed — 2023-24",
+      "expected": [
+        "128 students placed",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2023-24, give me the students placed",
+      "expected": [
+        "128 students placed",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the placement offers in 2023-24?",
+      "expected": [
+        "171 offers",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show placement offers for the 2023-24 batch",
+      "expected": [
+        "171 offers",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "placement offers — 2023-24",
+      "expected": [
+        "171 offers",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2023-24, give me the placement offers",
+      "expected": [
+        "171 offers",
+        "2023-24"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the highest CTC in 2024-25?",
+      "expected": [
+        "Highest CTC 50 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show highest CTC for the 2024-25 batch",
+      "expected": [
+        "Highest CTC 50 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "highest CTC — 2024-25",
+      "expected": [
+        "Highest CTC 50 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.9,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2024-25, give me the highest CTC",
+      "expected": [
+        "Highest CTC 50 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the average package in 2024-25?",
+      "expected": [
+        "Average CTC 11.91 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show average package for the 2024-25 batch",
+      "expected": [
+        "Average CTC 11.91 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "average package — 2024-25",
+      "expected": [
+        "Average CTC 11.91 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2024-25, give me the average package",
+      "expected": [
+        "Average CTC 11.91 LPA",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the students placed in 2024-25?",
+      "expected": [
+        "178 students placed",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show students placed for the 2024-25 batch",
+      "expected": [
+        "178 students placed",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "students placed — 2024-25",
+      "expected": [
+        "178 students placed",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2024-25, give me the students placed",
+      "expected": [
+        "178 students placed",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the placement offers in 2024-25?",
+      "expected": [
+        "219 offers",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show placement offers for the 2024-25 batch",
+      "expected": [
+        "219 offers",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "placement offers — 2024-25",
+      "expected": [
+        "219 offers",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2024-25, give me the placement offers",
+      "expected": [
+        "219 offers",
+        "2024-25"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the highest CTC in 2025-26?",
+      "expected": [
+        "Highest CTC 60 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show highest CTC for the 2025-26 batch",
+      "expected": [
+        "Highest CTC 60 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "highest CTC — 2025-26",
+      "expected": [
+        "Highest CTC 60 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2025-26, give me the highest CTC",
+      "expected": [
+        "Highest CTC 60 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the average package in 2025-26?",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show average package for the 2025-26 batch",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "average package — 2025-26",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2025-26, give me the average package",
+      "expected": [
+        "Average CTC 14.32 LPA",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the students placed in 2025-26?",
+      "expected": [
+        "250 students placed",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show students placed for the 2025-26 batch",
+      "expected": [
+        "250 students placed",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "students placed — 2025-26",
+      "expected": [
+        "250 students placed",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2025-26, give me the students placed",
+      "expected": [
+        "250 students placed",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "What was the placement offers in 2025-26?",
+      "expected": [
+        "297 offers",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "Show placement offers for the 2025-26 batch",
+      "expected": [
+        "297 offers",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "placement offers — 2025-26",
+      "expected": [
+        "297 offers",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "tables",
+      "question": "For 2025-26, give me the placement offers",
+      "expected": [
+        "297 offers",
+        "2025-26"
+      ],
+      "source": "placement",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "How much does accommodation cost?",
+      "expected": [
+        "37,500"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.7,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "B.Tech tuition fee",
+      "expected": [
+        "1,59,800"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.1,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "Mess advance",
+      "expected": [
+        "33,850"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "Hostel charges for 2026",
+      "expected": [
+        "50,100"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "B.Tech programmes offered",
+      "expected": [
+        "Mathematics and Computing"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.7,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "How can I join BTech?",
+      "expected": [
+        "JoSAA"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "admissions",
+      "question": "What B.Tech branches are offered?",
+      "expected": [
+        "Cyber Security"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "Placement package 2028-29",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is the median CTC?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "B.Tech tuition fee 2025",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "Personal mobile of a professor",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is today's weather?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 855.8,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is the capital of Spain?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 85.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "How much is bitcoin worth?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 35.2,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "Who will win the world cup?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 272.4,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is the hostel curfew?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 318.8,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "How much does a PhD cost?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.2,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is the minimum salary?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "Nearest airport?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 352.9,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "Which company paid the highest salary?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "M.Tech fee",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "unknown",
+      "question": "What is the B.Tech 2029 cutoff?",
+      "expected": [],
+      "source": null,
+      "passed": true,
+      "citation": true,
+      "rank": null,
+      "ms": 0.0,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "How many hostels are there?",
+      "expected": [
+        "eleven hostels"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 324.0,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What are the hostel facilities?",
+      "expected": [
+        "hostel"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 323.5,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Do the hostels have WiFi?",
+      "expected": [
+        "Wifi"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 332.2,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is the internet speed?",
+      "expected": [
+        "5 Gbps"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 274.8,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is the campus internet bandwidth?",
+      "expected": [
+        "1 Gbps"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 388.7,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is Wildbeats?",
+      "expected": [
+        "Wildbeats"
+      ],
+      "source": "culturalClub",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 343.4,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is the name of the cultural club?",
+      "expected": [
+        "Wildbeats"
+      ],
+      "source": "culturalClub",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 366.5,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What are the UGC regulations on anti-ragging?",
+      "expected": [
+        "UGC"
+      ],
+      "source": "antiragging",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 0.2,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is the PhD programme?",
+      "expected": [
+        "Doctor of Philosophy"
+      ],
+      "source": "phd_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 268.6,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Which subjects can I do a PhD in?",
+      "expected": [
+        "Mathematics"
+      ],
+      "source": "phd_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 386.9,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Tell me about M.Tech in Cyber Security",
+      "expected": [
+        "Cyber Security"
+      ],
+      "source": "mtech_cyber",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 269.9,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "M.Tech AI for working professionals",
+      "expected": [
+        "working professionals"
+      ],
+      "source": "mtech_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 199.3,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Explain Mathematics and Computing",
+      "expected": [
+        "Mathematics"
+      ],
+      "source": "btech_MnC_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 310.5,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Tell me about Electronics and Communication Engineering",
+      "expected": [
+        "Electronics"
+      ],
+      "source": "btech_ec_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 342.4,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "B.Tech in computer science and engineering foundation",
+      "expected": [
+        "hardware"
+      ],
+      "source": "btech_cs_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 316.4,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "B.Tech artificial intelligence and data science",
+      "expected": [
+        "Artificial Intelligence"
+      ],
+      "source": "btech_ai_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 407.1,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "B.Tech cyber security",
+      "expected": [
+        "cyber"
+      ],
+      "source": "btech_cyber_home",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 365.5,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "What is the Institute Innovation Cell?",
+      "expected": [
+        "Innovation Cell"
+      ],
+      "source": "innovations",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 388.4,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "IIIT PPP act",
+      "expected": [
+        "2017"
+      ],
+      "source": "institute",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 314.0,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Which entrance exam is used for UG admission?",
+      "expected": [
+        "JoSAA"
+      ],
+      "source": "admission",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 367.7,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Is there round the clock water in hostels?",
+      "expected": [
+        "water"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 448.0,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Is laundry available at the hostel?",
+      "expected": [
+        "Laundry"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 353.3,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "Do hostels have common rooms?",
+      "expected": [
+        "common rooms"
+      ],
+      "source": "campus",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 439.5,
+      "excerpt": ""
+    },
+    {
+      "group": "search",
+      "question": "When did the first batch commence classes?",
+      "expected": [
+        "first batch"
+      ],
+      "source": "academics",
+      "passed": true,
+      "citation": true,
+      "rank": 1,
+      "ms": 669.8,
+      "excerpt": ""
+    }
+  ]
+}

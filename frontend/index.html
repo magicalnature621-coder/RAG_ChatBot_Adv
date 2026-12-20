@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusBot · IIIT Kottayam</title><link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="/mark.svg"><script defer src="/js/app.js"></script>
+</head>
+<body>
+<aside id="rail">
+  <div class="brand"><img src="/mark.svg" width="38" height="38" alt="">CampusBot<button id="closeRail" aria-label="Close menu">×</button></div>
+  <button class="new" id="new"><span>＋</span> New chat</button>
+  <section class="history"><h2>Recent chats</h2><div id="sessions"></div></section>
+  <nav>
+    <button id="library"><i data-icon="book"></i> Knowledge base</button>
+    <a href="/report.html"><i data-icon="chart"></i> Evaluations</a>
+    <button id="privacy"><i data-icon="lock"></i> Privacy</button>
+    <button id="profile"><i data-icon="user"></i><span id="name">Sign in</span></button>
+  </nav>
+</aside>
+<div id="scrim" hidden></div>
+<main>
+  <header><button id="toggle" aria-label="Open menu"><i data-icon="menu"></i></button>
+    <strong>IIIT Kottayam</strong><span class="divider">/</span><span class="muted">Campus assistant</span>
+    <button id="model"><b></b><span id="mode">Connecting</span></button>
+  </header>
+  <div id="scroll"><div class="column">
+    <section id="home">
+      <div class="scene">
+        <div class="eyebrow"><span></span> IIIT KOTTAYAM</div>
+        <h1>What would you<br>like to know?</h1>
+        <p>Explore the institute using answers <br>linked to campus sources.</p>
+      </div>
+      <div class="quick"><h2>Try a question</h2><button id="shuffle"><i data-icon="rotate"></i> More ideas</button></div>
+      <div id="suggestions"></div>
+    </section>
+    <section id="chat" aria-live="polite" aria-label="Conversation"></section>
+  </div></div>
+  <div class="bottom column">
+    <div id="notice" role="status"></div>
+    <form id="composer">
+      <textarea id="input" rows="1" aria-label="Question" maxlength="1200" placeholder="Ask about IIIT Kottayam…" required></textarea>
+      <button type="button" title="Voice input" aria-label="Voice input" id="voice"><i data-icon="mic"></i></button>
+      <button type="submit" id="send" aria-label="Send question"><i data-icon="up"></i></button>
+    </form>
+    <footer>CampusBot can make mistakes. Check dates and fees with the <a href="https://iiitkottayam.ac.in/#!/home" target="_blank" rel="noopener noreferrer">institute</a>.</footer>
+  </div>
+</main>
+<dialog id="dialog"><button id="close" aria-label="Close dialog">×</button><div id="panel"></div></dialog>
+</body></html>

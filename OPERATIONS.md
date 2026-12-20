@@ -1,0 +1,30 @@
+# Operator guide
+
+## Inspect live results
+
+1. Register a named account in the local app. Verify the identity before promoting anyone. Guest accounts cannot become administrators.
+2. In PowerShell at the root of the Desktop project, replace USERNAME with that account name and run `.\.venv\Scripts\python -m scripts.manage admin USERNAME`. This invalidates its existing sessions.
+3. Sign in again and open [Evaluations](http://127.0.0.1:8000/report.html). The Operations section includes the latest 24 hours, capped at 10,000 events. Use **Refresh metrics** for new traffic. For a terminal view, run `.\.venv\Scripts\python -m scripts.manage metrics` without promoting anyone.
+4. Inspect request counts, refusals, internal answer errors, fallback counts and p95 processing latency. Provider token counts include reported usage on successful answer selections. Votes reflect all retained conversations. Counts exclude validation errors and requests rejected before inference. Use provider-side budgets for hard spending limits.
+5. Correlate the X-Request-ID response header with the server logs. The application omits full questions and credentials from its operational events. It stores chat text in the application database. Protect this database and its backups. Feedback remains until the related messages are removed.
+6. Revoke access with `python -m scripts.manage revoke USERNAME`. Use `python -m scripts.manage reset USERNAME` only after verifying account ownership. The new password prompt is hidden. There is no public password-reset API.
+
+## Data and model updates
+
+- The runtime reads an immutable pair of knowledge files. The version identifies their joint content. Run `python scripts/models.py` to install pinned, verified ONNX weights and tokenizer files. Keep models and the generated vector cache outside Git. Local development can fall back to lexical retrieval if models are missing. Production refuses that fallback.
+- Run `python -m playwright install chromium --only-shell` once. The Desktop checkout already has a browser under .runtime. To use it in PowerShell, set `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\.runtime\browsers"`.
+- From a clean working tree, run `python -m backend.crawler.scheduler`. The job builds a candidate using the approved institute routes, checks source counts and placement records, reruns evaluation and tests and restores prior files on a rejected candidate. Review the diff for omissions, unexpected instructions, outdated dates and personal information. A successful job changes local files only. Restart the app to load the new snapshot.
+- The scheduled GitHub check runs weekly on Mondays at 01:35 UTC. It flags drift in its log and fails when quality checks fail. It has read-only repository permissions. It does not publish crawled data, change the branch or deploy. Review Actions notifications and run the local refresh when content changes.
+- For a reviewed text PDF, place a file and matching .url file under data/approved. The URL must identify the source PDF on the institute HTTPS domain. Pages get distinct citations. Scans require human-reviewed OCR before ingestion. Keep raw documents out of Git. Change the route allowlist only in code review.
+- Roll back content by restoring data/vector_index.json, data/structured.json and frontend/evaluation.json together from a known good release. Never publish the original-local branch, raw crawler dumps, models, local DB, .runtime or .env.
+
+## Database and release checks
+
+- Use a fresh database. The old project's identities and bearer tokens are not imported. Startup creates the baseline and migration 2 adds per-chat message ordering. Future incompatible changes require explicit migrations. Use a disposable TEST_DATABASE_URL for PostgreSQL tests. Never set it to a real application database.
+- Development SQLite backups use `python -m scripts.manage backup` and run an integrity check. Verify restoration on a temporary database before replacing any data. For hosted PostgreSQL, enable encrypted backups and point-in-time recovery and rehearse restoring a separate instance before launch.
+- The long-running service prunes expired guests and sessions hourly. A one-off cleanup is `python -m scripts.manage prune`. Guest access ends after 12 hours. Inactive chats and operational events expire after 30 days. Account deletion cascades to retained conversations. Hosted backup retention is a separate setting.
+- The included Dockerfile targets a persistent Python 3.12 service with a writable vector cache. The original Vercel entry point remains for reference. The original serverless deployment setup excludes the local models and cannot be assumed to run this build. A hosting decision and sizing test are required before rollout.
+- Production requires APP_ENV=production, an exact HTTPS APP_ORIGIN without path, a separate TLS-enabled PostgreSQL DATABASE_URL and installed inference weights. Use a managed secret store. LLM_PROVIDER defaults to local. To opt into remote evidence selection, set one of groq, gemini or openai plus the matching key. LLM_FALLBACKS is an explicit comma-separated list. No other provider is called automatically. Review privacy and retention terms first.
+- Set network timeouts, HTTPS termination, forwarded-client trust for your exact proxy and edge rate limits. The sample launch disables forwarded headers. Without a trusted proxy configuration all clients behind one proxy share its IP quota. Set database capacity for six pool connections per process and test under representative traffic.
+- Monitor /healthz and /readyz from outside the deployment. Connect alerts for readiness failures, elevated 5xx responses, latency, stale snapshots and provider budget usage. Establish thresholds from real traffic. External alert routing, billing limits, recovery drills and independent security review still require the chosen host.
+- Deployment requires explicit project-owner approval after local review. No production credentials or deployment automation are included.

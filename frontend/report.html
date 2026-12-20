@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusBot · Evaluations</title><link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/mark.svg"><script src="/js/report.js" defer></script></head>
+<body class="report"><main class="column">
+<a href="/">← Back to CampusBot</a>
+<h1>Evaluations</h1>
+<p id="date">Loading saved results…</p>
+<section id="live" hidden><h2>Operations · last 24 hours</h2><div class="tiles" id="metrics"></div><p id="usage"></p><button class="primary" id="refresh">Refresh metrics</button></section>
+<h2>Offline checks</h2>
+<p>Answers pass when they contain the expected facts and cite the expected page. Unknown questions must be declined without a citation. These examples are regression checks, including repeated templates, and don't estimate performance on unseen questions.</p>
+<div id="summary" class="tiles"></div>
+<h2>Page retrieval</h2>
+<p>Measured on the search questions only. Each question has one labelled page. Precision counts matching passages within the first five. Recall counts questions where the page appears. MRR rewards higher ranks.</p>
+<div id="quality" class="tiles"></div>
+<h2>Question results</h2>
+<label for="filter">Show</label>
+<select id="filter"><option value="">All questions</option><option value="fail">Failed checks</option><option value="search">Search</option><option value="unknown">Unknown</option><option value="admissions">Admissions</option><option value="tables">Placement tables</option></select>
+<div id="cases"></div>
+</main></body></html>
