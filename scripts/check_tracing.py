@@ -40,6 +40,20 @@ def run():
         trace.wait_for_url("**/auth/sign-in**", timeout=16000)
         expect(trace.locator("input[type=password]")).to_be_visible()
         print("Saved chat reopens with the same protected trace link.")
+        tab.goto("http://127.0.0.1:8000/report.html")
+        guide = tab.locator("#trace-guide")
+        expect(guide).to_be_visible()
+        expect(guide.get_by_role("link", name="Open all traces")).to_have_attribute(
+            "href", BASE + "/project/campusbot/traces"
+        )
+        for width in (360, 1024, 1440):
+            tab.set_viewport_size({"width": width, "height": 800})
+            labels = guide.locator("b")
+            expect(labels.first).to_be_visible()
+            for label in labels.all():
+                expect(label).to_have_css("display", "inline")
+            assert tab.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print("Trace guide labels and layout verified on mobile and desktop.")
         browser.close()
     with httpx.Client(
         base_url=BASE,

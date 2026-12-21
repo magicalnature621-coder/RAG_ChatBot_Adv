@@ -18,7 +18,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:0 34px;height:72px;flex:none;font-size:14px}
 .divider{color:#a8b6ae}.muted,footer,.quick button{color:var(--muted)}
 #toggle,#closeRail{display:none}#model{margin-left:auto;border:1px solid var(--line);border-radius:40px;font-size:12px;gap:7px;padding:6px 12px}
-b{display:inline-block;background:#328758;border-radius:50%;height:7px;width:7px}
+#model .model-dot{flex:none;background:#328758;border-radius:50%;height:7px;width:7px}
 #scroll{overflow-y:auto;flex:1;display:flex;flex-direction:column;scrollbar-width:thin}
 .column{width:min(810px,91%);margin:0 auto}#scroll .column{margin:auto;padding:28px 0}
 .scene{background:#eaf0db url(../campus.svg) right bottom/auto 100% no-repeat;border-radius:23px;padding:36px 38px;min-height:260px}
@@ -63,3 +63,10 @@ dialog p,dialog label{display:block;color:#53675f;font-size:14px;margin:12px 0}d
 #ragas details{margin-top:12px}#ragas summary{cursor:pointer;color:#175949;font-weight:600}#ragas .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,164px),1fr))}#ragas .tiles section{font-size:14px}
 
 .actions .trace-link{font-size:13px;color:#175949;text-decoration:underline;text-underline-offset:3px;align-self:center;padding:5px 7px}
+
+#trace-guide{margin-top:26px}
+#trace-guide .trace-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+#trace-guide h2{margin:0}
+#trace-guide p{margin-top:10px}
+#trace-guide b{color:#193d34}
+#trace-guide a{text-underline-offset:3px}
