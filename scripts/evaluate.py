@@ -62,11 +62,11 @@ def cases():
         "How much is bitcoin worth?",
         "Who will win the world cup?",
         "What is the hostel curfew?",
-        "How much does a PhD cost?",
+        "How much does a PhD cost in 2029?",
         "What is the minimum salary?",
         "Nearest airport?",
         "Which company paid the highest salary?",
-        "M.Tech fee",
+        "M.Tech fee for 2029",
         "What is the B.Tech 2029 cutoff?",
     ]:
         yield "unknown", q, None, []
@@ -89,7 +89,12 @@ def evaluate():
         result = app.query(q)
         ms = round((time.perf_counter() - start) * 1000, 1)
         source = [s["url"] for s in result["sources"]]
-        citation = BASE + route in source if route else not source
+        allowed = {BASE + route} if route else set()
+        if route == "phd_home":
+            allowed.add("https://phd.iiitkottayam.ac.in/")
+        if route in {"mtech_home", "mtech_cyber"}:
+            allowed.add("https://mtech.iiitkottayam.ac.in/")
+        citation = bool(allowed.intersection(source)) if route else not source
         ok = (
             (
                 not result["refused"]

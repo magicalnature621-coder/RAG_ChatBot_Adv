@@ -7,7 +7,7 @@ COPY scripts/models.py scripts/models.py
 RUN python scripts/models.py
 COPY backend/ backend/
 COPY frontend/ frontend/
-COPY data/structured.json data/vector_index.json data/
+COPY data/halls.json data/programmes.json data/structured.json data/vector_index.json data/
 COPY scripts/manage.py scripts/manage.py
 RUN mkdir .runtime && chown 10001:10001 .runtime
 USER 10001:10001

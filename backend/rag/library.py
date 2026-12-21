@@ -1,0 +1,173 @@
+"""Passage lookup across the locally collected site, including faculty profile pages."""
+
+from collections import Counter, defaultdict
+import json, math, re
+from backend.crawler.crawler import DATA
+
+
+PATH = DATA.parent / ".runtime" / "library.json"
+STOP = set(
+    "the that this and with for from about which give does what who how say why where are was can here click information there their page show find into has his she her have its you under listed mention mentions related details view website section tell describe list were when more look specific following iiit kottayam".split()
+)
+
+
+def tokens(s):
+    return [
+        w for w in re.findall(r"[a-z0-9]+", s.lower()) if len(w) > 1 and w not in STOP
+    ]
+
+
+def normtext(s):
+    return " ".join(re.findall(r"\w+", s.lower()))
+
+
+def phrases(s):
+    return [
+        normtext(x) for x in re.findall(r'["“]([^"”]{2,150})["”]', s) if normtext(x)
+    ]
+
+
+def quote_context(text, phrase):
+    """Include surrounding words from up to three distinct occurrences."""
+    pattern = r"(?<!\w)" + r"\W+".join(map(re.escape, phrase.split())) + r"(?!\w)"
+    spans = []
+    for match in re.finditer(pattern, text, re.I):
+        start = max(
+            match.start() - 200, text.rfind(" ", 0, max(0, match.start() - 170)), 0
+        )
+        end = text.find(" ", match.end() + 170)
+        end = min(match.end() + 200, len(text) if end == -1 else end)
+        if spans and start <= spans[-1][1] and end - spans[-1][0] <= 650:
+            spans[-1] = (spans[-1][0], end)
+        else:
+            spans.append((start, end))
+    prefix = ""
+    if len(spans) > 3:
+        prefix = "This phrase occurs throughout the page. Here are three excerpts. Add a name or a longer quote to narrow the results.\n\n"
+        spans = [spans[0], spans[len(spans) // 2], spans[-1]]
+    return prefix + "\n\n…\n\n".join(text[a:b].strip() for a, b in spans)
+
+
+def passages(text):
+    words = text.split()
+    for i in range(0, len(words), 48):
+        yield " ".join(words[i : i + 82])
+        if i + 82 >= len(words):
+            break
+
+
+class Library:
+    def __init__(self, docs=None):
+        self.docs = (
+            docs
+            if docs is not None
+            else json.loads(PATH.read_text(encoding="utf8"))
+            if PATH.exists()
+            else {}
+        )
+        self.items = []
+        self.post = defaultdict(list)
+        self.labels = {}
+        for url, doc in self.docs.items():
+            label = doc["title"]
+            self.labels[url] = normtext(label)
+            for passage in passages(doc["text"]):
+                i = len(self.items)
+                self.items.append((url, passage, normtext(passage)))
+                counts = Counter(tokens(passage))
+                for w, c in counts.items():
+                    self.post[w].append((i, 1 + math.log(c) * 0.25))
+        self.idf = {
+            w: math.log(1 + len(self.items) / len(v)) for w, v in self.post.items()
+        }
+
+    def search(self, q, limit=5):
+        terms = set(tokens(q))
+        quotes = phrases(q)
+        norm = " " + normtext(q) + " "
+        scores = defaultdict(float)
+        if quotes and tokens(quotes[0]):
+            # Exact phrases must contain even their rarest searchable term.
+            anchor = min(tokens(quotes[0]), key=lambda t: len(self.post.get(t, ())))
+            for i, _ in self.post.get(anchor, []):
+                if all(" " + x + " " in " " + self.items[i][2] + " " for x in quotes):
+                    scores[i] = 0.0
+        for w in sorted(terms) if not quotes else ():
+            for i, tf in self.post.get(w, []):
+                scores[i] += self.idf[w] * tf
+        if not scores:
+            return []
+        titles = {
+            url
+            for url, label in self.labels.items()
+            if len(label) >= 3 and " " + label + " " in norm
+        }
+        explicit = {
+            url
+            for url in titles
+            if " " + self.labels[url] + " page " in norm
+            or norm.endswith(" in " + self.labels[url] + " ")
+        }
+        if explicit:
+            longest = max(len(self.labels[u]) for u in explicit)
+            explicit = {u for u in explicit if len(self.labels[u]) == longest}
+
+        def score(i):
+            url, _, line = self.items[i]
+            return (
+                url in explicit,
+                scores[i]
+                + sum(45 for phrase in quotes if phrase in line)
+                + (25 if url in titles else 0),
+            )
+
+        hits = []
+        for i in sorted(scores, key=score, reverse=True)[:limit]:
+            url, line, body = self.items[i]
+            if quotes:
+                if hits and any(h["url"] == url for h in hits):
+                    continue
+                line = quote_context(self.docs[url]["text"], quotes[0]) or line
+            hits.append(
+                dict(
+                    url=url,
+                    title=self.docs[url]["title"],
+                    snippet=line,
+                    coverage=len(terms.intersection(tokens(line))) / max(len(terms), 1),
+                    matched=bool(quotes and all(x in body for x in quotes)),
+                    title_match=url in titles,
+                )
+            )
+        return hits
+
+    def lookup(self, q):
+        hits = self.search(q)
+        if not hits:
+            return None
+        result = hits[0]
+        if phrases(q) and not result["matched"]:
+            return None
+        if (
+            not result["matched"]
+            and result["coverage"] < 0.6
+            and not (
+                result["title_match"]
+                and len(self.docs[result["url"]]["text"].split()) <= 35
+                and " page" in q.lower()
+            )
+        ):
+            return None
+        return result["snippet"] + " [1]", [result]
+
+    def targeted(self, q):
+        if not self.docs:
+            return False
+        if phrases(q) or re.search(r"\b(?:on|from) (?:the )?.{2,70} page\b", q, re.I):
+            return True
+        return bool(
+            re.search(
+                r"\b(publications?|published|papers?|journal|patents?|biography|profile|qualifications?|conference|authored|research interests)\b",
+                q,
+                re.I,
+            )
+        )

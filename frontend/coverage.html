@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusBot · Site coverage</title>
+<link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/mark.svg">
+<script src="/js/coverage.js" defer></script>
+</head>
+<body class="report"><main class="column">
+<a href="/report.html">← Evaluations</a>
+<h1>Site coverage</h1>
+<p id="run">Loading saved results…</p>
+<div class="tiles" id="totals"></div>
+<h2>How to read these results</h2>
+<p>Retrieval checks whether the answer cites every required page. Answer checks whether the expected words appear in the response. The last column counts questions that passed both checks.</p>
+<p>Direct questions cover the directories and programme portals. Short pages use five facts with three phrasings each. Passage checks give a page title and a quote, then check for nearby words omitted from the question. These automated checks measure extractive lookup. They do not measure factual accuracy on unseen questions.</p>
+<label for="filter">Filter by page</label>
+<input id="filter" class="filter" placeholder="Search by page name" type="search">
+<select id="mode" aria-label="Type of check"><option value="">All pages</option><option value="miss">With failures</option><option value="direct">Direct questions</option><option value="passage">Passage checks</option><option value="short">Short pages</option></select>
+<p id="count" aria-live="polite"></p>
+<div class="table-wrap"><table class="coverage"><thead><tr><th>Source page</th><th>Retrieval</th><th>Answer</th><th>Both</th></tr></thead><tbody id="pages"></tbody></table></div>
+<details><summary id="skipped"></summary><ul id="issues"></ul></details>
+</main></body></html>

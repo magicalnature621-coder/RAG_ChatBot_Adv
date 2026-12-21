@@ -13,3 +13,6 @@
 !requirements.txt
 **/__pycache__/
 **/*.pyc
+
+!data/halls.json
+!data/programmes.json

@@ -84,6 +84,7 @@ function library(){
  if(!stats)return
  modal("Knowledge base",el("p","IIIT Kottayam • Snapshot from "+stats.asof),
  el("p",stats.total_chunks+" excerpts from "+stats.total_documents+" pages, plus the faculty directory and placement tables."),
+ el("p",stats.catalogue+" searchable site views · "+stats.faculty+" faculty records, including former staff"),
  el("p","Placement years   "+stats.years.join(", ")),
  el("p","Search   "+stats.mode+" · Model   "+stats.provider),
  el("p","Snapshot   "+stats.version))
@@ -126,15 +127,40 @@ async function openChat(id,older=false){
  $("chat").prepend(frag);pageOffset+=data.messages.length
  if(!older){down();await list()}
 }
-function down(){$("scroll").scrollTop=$("scroll").scrollHeight}
+function down(){const a=$("chat").lastElementChild
+ if(a?.tagName==="ARTICLE" && a.offsetHeight>$("scroll").clientHeight*.7)a.scrollIntoView({block:"start"})
+ else $("scroll").scrollTop=$("scroll").scrollHeight}
 function render(m){
  if(m.role==="user"){lastQ=m.content;return el("div",m.content,"question")}
  const question=lastQ
  const item=el("article"),brand=el("strong","CampusBot"),logo=el("img")
  logo.src="/mark.svg";logo.width=29;logo.height=29;logo.alt="";brand.prepend(logo)
- item.append(brand,el("p",m.content))
+ item.append(brand)
+ if(m.content.includes("Cabin · ")&&m.content.includes("Email · ")){
+    const [title,...entries]=m.content.split("\n\n")
+    item.append(el("p",title))
+    const wrap=el("div",null,"directory"),cards=[]
+    let heading=""
+    for(let row of entries){
+       const parts=row.split("\n")
+       if(/^(Boys|Girls) — /.test(parts[0]))heading=parts.shift()
+       const card=el("section",null,"person")
+       if(heading)card.append(el("small",heading))
+       card.append(el("h3",parts.shift()))
+       for(const line of parts)card.append(el("div",line))
+       cards.push(card);wrap.append(card)
+    }
+    if(cards.length>3){
+      const search=el("input",null,"filter")
+      search.type="search";search.placeholder="Filter by name, hostel, role or cabin";search.setAttribute("aria-label",search.placeholder)
+      const count=el("small",cards.length+" records")
+      search.oninput=()=>{let total=0;for(const c of cards){c.hidden=!c.textContent.toLowerCase().includes(search.value.trim().toLowerCase());if(!c.hidden)total++}count.textContent=total+" of "+cards.length+" records"}
+      item.append(search,count)
+    }
+    item.append(wrap)
+ }else item.append(el("p",m.content))
  for(const [i,s] of (m.sources||[]).entries()){
-    if(!s.url.startsWith("https://iiitkottayam.ac.in/"))continue
+    if(!/^https:\/\/(?:(?:mtech|phd|imtech|emtech)\.)?iiitkottayam\.ac\.in\//.test(s.url))continue
     const card=el("details"),link=el("a","Open institute source ↗")
     link.href=s.url;link.target="_blank";link.rel="noopener noreferrer"
     card.append(el("summary","["+(i+1)+"]  "+s.title),el("p",s.snippet),link)
@@ -163,8 +189,8 @@ async function send(text){
  }
 }
 const groups=[
- [["cap","Which B.Tech branches are offered?"],["brief","What was the highest placement package?"],["home","What are the hostel facilities?"],["wallet","How much is B.Tech tuition?"]],
- [["cap","Tell me about M.Tech in Cyber Security"],["brief","Compare placement CTC across years"],["home","What is the campus internet speed?"],["book","What is Wildbeats?"]]
+ [["cap","Which B.Tech branches are offered?"],["brief","What was the highest placement package?"],["home","What are the hostel names and wardens?"],["wallet","How much is B.Tech tuition?"]],
+ [["cap","Which courses are offered in M.Tech and PhD?"],["brief","Compare placement CTC across years"],["home","What is the campus internet speed?"],["book","List faculty names, cabins and contacts"]]
 ]
 function ideas(){
  $("suggestions").replaceChildren(...groups[idea].map(([key,q])=>{const b=button(q,()=>send(q)),box=el("i");box.append(icon(key));b.prepend(box);b.append(icon("arrow"));return b}))

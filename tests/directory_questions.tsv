@@ -1,0 +1,97 @@
+campus/hostel|Anamudi Hostel;Nila Hostel;Pala Court Complex|Can you give me the hostel names
+campus/hostel|Maryland Panackal;MJ Apartment;Sahyadri|I want the names of the hostels
+campus/hostel|Anamudi;Sahyadri;Kanchan Lata|List the girls hostels and their wardens
+campus/hostel|Meenachil;Anna Residency;Manimala|Show all boys hostel names
+campus/hostel|Kanchan Lata Kashyap;BD 410|Who is the warden at Anamudi Hostel and which cabin?
+campus/hostel|Kanchan Lata Kashyap;Asha Sebastian|Show the warden and standby for Sahyadri
+campus/hostel|Ananth A;AB 208;AC 313|What is the Meenachil warden cabin?
+campus/hostel|Ananth A;Vengadeswaran|Who looks after Chittar hostel?
+campus/hostel|Sivaiah Bellamkonda;AA 104|Where can I meet the warden of Manimala?
+campus/hostel|Sivaiah;Koppala|MJ Apartment warden details
+campus/hostel|Santhos;BD 409|Contact details of the Nila hostel warden
+campus/hostel|Santhos;Venkatesh|Who are the wardens for Agasthya?
+campus/hostel|Jayakrushna;AA123|Kalapurakkal Hostel warden office
+campus/hostel|Jayakrushna;John Paul Martin|Which wardens oversee Cooptyre Arcade?
+campus/hostel|Susheel;BC 310|Who is in charge of Anna Residency?
+campus/hostel|Susheel;Murugan|KTM Building wardens
+campus/hostel|Susheel;Goutam Mali|Pala Court Complex assistant wardens
+campus/hostel|Victer Paul;AC 312|Who is the chief warden and where is his cabin?
+faculty|Ram Bilas Pachori;Ebin Deni Raj;Kala S|Can you give me the faculty names of IIIT Kottayam
+faculty|Current faculty;Cabin;Email|Show all faculty names cabins and contacts
+faculty|Former faculty|Who are the former faculty members?
+faculty|Ram Bilas Pachori;CAB 307|Where is the director's cabin?
+faculty|Ebin Deni Raj;AC 308;AA 117|Give me Dr Ebin Deni Raj cabin details
+faculty|AC 307;Ashok S|Which office is Prof Ashok S in?
+faculty|AA123;Jayakrushna Sahoo|Dr Jayakrushna Sahoo room
+faculty|Shajulin Benedict|Show contact details for Shajulin Benedict
+faculty|Bakkyaraj;AA 118|Bakkyaraj T office
+faculty|Kala S;AC 314|Faculty cabin of Dr Kala S
+faculty|Panchami;BD 416|Where is Dr Panchami V located?
+faculty|Victer Paul;AC 312|Find the room of P Victer Paul
+faculty|HOD;Computer Science|Who is the head of department of CSE?
+faculty|HOD;Electronics|Who is the HOD of ECE?
+faculty|HOD;Cyber Security|Cyber security HOD cabin
+faculty|Current faculty;directory|How many faculty members are there?
+mtech|AI & Data Science;Cyber Security;Machine Learning|Which M.Tech courses are offered?
+mtech|Six Semesters;three;five|How long is MTech?
+mtech|5,24,000|M.Tech fee
+mtech|12,000|What does MTech theory cost per credit?
+mtech|5,000|What is the MTech project fee per credit?
+mtech|60 credits|How many credits do MTech students need?
+mtech|60%;employed|Who can apply for MTech?
+mtech|MCA;MSc|M.Tech eligibility after MCA
+mtech|not eligible|M.Tech assistantship
+mtech|Industry experts|Who conducts MTech classes?
+mtech|prior appointments|Can MTech students visit campus?
+mtech|live online|Is MTech online?
+mtech|Big Data|Are there M.Tech specializations in machine learning?
+mtech|FinTech;confirm|Is FinTech offered in M.Tech programmes?
+mtech|Cyber Security|Tell me about M.Tech cyber security
+mtech,phd|Machine Learning;Digital Humanities;Management;Computational Mathematics|what courses are offered in Mtech or Phd
+phd|Management;Digital Humanities;Computational Mathematics;Cyber Security|Which programmes are offered in Ph.D.?
+phd|22,000|PhD tuition fee
+phd|1000;500|PhD application fee
+phd|14,000|PhD caution deposit fee
+phd|written test;interview|What is the PhD selection process?
+phd|EXTERNAL REGISTRANTS|What PhD categories exist?
+phd|INSPIRE|PhD scholarship holders
+phd|2 years|PhD sponsored project category
+phd|Quantum Computing;Graph theory|PhD computational mathematics research
+phd|Cultural Analytics|Digital humanities PhD areas
+phd|HRM|Management PhD research
+phd|Precision Agriculture|PhD CSE research
+phd|Signal Processing|Ph.D. electronics research areas
+phd|Network Security|PhD cyber security topics
+phd|60%;M.Sc.|PhD mathematics eligibility
+phd|Humanities;60%|What qualifications are required for Digital Humanities PhD?
+phd|MBA|PhD management eligibility
+emtech|Digital Forensics;Machine Learning|What courses are available in e-M.Tech?
+emtech|Data Science|Does eMTech offer data science?
+emtech|Cyber Security|Tell me about cyber security in e M.Tech
+emtech|Four semesters|How many semesters in e-M.Tech?
+emtech|minimum of two|How long is the eMTech programme?
+emtech|maximum of four|What is the maximum duration of e-MTech?
+emtech|5,000|e-M.Tech cost per credit
+emtech|3,00,000|What is the total eMTech tuition fee?
+emtech|60 credits|How many credits for eMTech?
+emtech|60%|e-MTech minimum marks
+emtech|4-year undergraduate|Who can apply to eMTech?
+emtech|MCA|e-MTech eligibility after MCA
+emtech|Friday;Sunday|e-MTech weekend schedule
+emtech|offline|Are e-M.Tech exams offline?
+emtech|IIIT Kottayam faculty|Who teaches e-M.Tech?
+imtech|AI & Data Science|Which course is offered for iMTech?
+imtech|BCA;MCA|List integrated M.Tech degrees
+imtech|12 semesters|How long is i-M.Tech?
+imtech|6 Years|Integrated M.Tech duration
+imtech|SEM VI|iMTech BCA exit
+imtech|SEM X|Integrated MTech MCA exit
+imtech|SEM XI;SEM XII|What are the integrated MTech levels?
+imtech|10+2|Who can apply for integrated M.Tech?
+imtech|Mathematics|iMTech eligibility after school
+imtech|Diploma|Can I apply with a diploma to iMTech?
+imtech|Instructor-led|Are integrated MTech classes online?
+imtech|Offline Mode|Is the final project review for iMTech offline?
+imtech|Trivandrum;Kochi|What are the i-M.Tech exam centres?
+imtech|1 week|Can I visit campus during iMTech?
+imtech|IIIT Kottayam faculty|Who conducts iMTech classes?

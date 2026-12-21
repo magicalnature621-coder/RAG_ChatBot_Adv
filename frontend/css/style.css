@@ -49,3 +49,12 @@ dialog p,dialog label{display:block;color:#53675f;font-size:14px;margin:12px 0}d
 @media(max-height:730px) and (min-width:611px){.scene{padding:21px 30px;min-height:auto}h1{font-size:39px;margin:11px 0}.quick{margin:10px 0 6px}#suggestions button{padding:10px 14px}#scroll .column{padding:15px 0}header{height:55px}}
 
 .report{height:auto;padding:40px 0 80px}.report h2{margin:26px 0 7px}.report p{color:#51685c}.report .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:18px}.tiles section{padding:16px;background:#e7efdd;border-radius:12px}.tiles strong{display:block;font:30px Georgia;color:#17483e}.report select{width:230px}.report #refresh{margin-top:15px}.report details{margin-top:7px}
+
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;max-height:52dvh;overflow:auto;margin-top:10px;scrollbar-width:thin}
+.person{padding:14px;border:1px solid #d5e1d4;border-radius:12px;background:#fff;font-size:13px;line-height:1.6}
+.person h3{font-size:14px;line-height:1.35;margin-bottom:9px;color:#175949}.person small{display:block;color:#697460;margin-bottom:7px;font-weight:600;font-size:12px}
+.filter{width:100%;padding:10px 15px;border:1px solid #c1d2c1;border-radius:10px;margin:12px 0 3px;background:white}
+
+.table-wrap{overflow:auto;margin:15px 0 26px}.coverage{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.coverage th,.coverage td{border-bottom:1px solid #d6e0d5;padding:12px 6px}.coverage tr>:first-child{text-align:left;overflow-wrap:anywhere}.coverage small{display:block;color:#51685c}.coverage .miss{background:#fff2df;color:#863f05}
+.report .tiles strong{font-size:clamp(20px,3.4vw,25px)}.report li,.person{overflow-wrap:anywhere}

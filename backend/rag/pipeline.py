@@ -1,12 +1,11 @@
+from backend.rag import directory, programmes, library
 import re
 from typing import Optional
 from backend.rag.vector_store import VectorStore, tokenize_cleaned, normalize_degrees
 from backend.rag.llm import LLMProvider
 from backend.rag.structured import (
     load_structured,
-    FACULTY_URL,
     PLACEMENT_URL,
-    match_faculty,
 )
 from backend.crawler.crawler import BASE, UNTRUSTED
 
@@ -111,6 +110,8 @@ class RAGPipeline:
     def __init__(self, vector_store=None):
         self.vector_store = vector_store or VectorStore()
         self.data = load_structured()
+        self.directory = directory.load(self.data)
+        self.library = library.Library()
         if (
             not self.vector_store.chunks
             or self.data.get("version") != self.vector_store.version
@@ -128,7 +129,8 @@ class RAGPipeline:
             **self.vector_store.get_stats(),
             "asof": self.data["asof"],
             "provider": self.llm.get_active_provider(),
-            "faculty": len(self.data["faculty"]),
+            "faculty": len(self.directory["people"]),
+            "catalogue": len(self.library.docs),
             "years": sorted(self.data["placements"]),
         }
 
@@ -168,52 +170,6 @@ class RAGPipeline:
                 f"{y} · Highest CTC {v['highest']} LPA · Average CTC {v['average']} LPA · {v['placed']} students placed · {v['offers']} offers"
             )
         return fact("Placement statistics", PLACEMENT_URL, "\n\n".join(lines))
-
-    def faculty(self, q):
-        former = bool(re.search(r"former|previous|retired", q))
-        label = (
-            "Former faculty" if former else "Directory entries excluding former staff"
-        )
-        records = [x for x in self.data["faculty"] if x["former"] == former]
-        if re.search(r"email|phone|contact|address|salary|age|home|mobile|personal", q):
-            return packet()
-        if re.search(r"\b(how many|count|total)\b", q) and not re.search(
-            r"department|cse|ece|professors|adjunct|lab", q
-        ):
-            return fact(
-                "Faculty directory",
-                FACULTY_URL,
-                f"{label} · {len(records)}. This counts directory entries, including different teaching roles.",
-            )
-        matches = match_faculty(
-            records,
-            re.sub(
-                r"\b(former|current|show|directory|name|names|members|list|all|find|works|working|researches)\b",
-                "",
-                q,
-            ),
-        )
-        if "machine learning" in q:
-            matches = [r for r in matches if "machine learning" in r["areas"].lower()]
-        if not matches and not re.fullmatch(
-            r"(?:list |show |all |current |former |the |give |me |faculty| members| directory| names|[? ])+",
-            q,
-        ):
-            return packet()
-        rows = matches or records
-        return fact(
-            "Faculty directory",
-            FACULTY_URL,
-            f"{label} · Showing {min(len(rows), 12)} of {len(rows)}\n\n"
-            + "\n\n".join(
-                x["name"]
-                + " — "
-                + x["designation"]
-                + (" · " + x["areas"][:150] if matches and x["areas"] else "")
-                for x in rows[:12]
-            )
-            + "\n\nOpen the directory for the full list.",
-        )
 
     def fees(self, q):
         if re.search(
@@ -256,46 +212,33 @@ class RAGPipeline:
             return packet(hello, provider="chitchat")
         q = resolve(user_question.strip(), history)
         if UNTRUSTED.search(q) or re.search(
-            r"\b(?:password|api key|private key|predict|forecast|personal|otp)\b", q
+            r"\b(?:password|api key|private key|predict|forecast|personal (?:data|details|contact|information|number|phone|email|address)|otp)\b",
+            q,
         ):
             return packet()
-        if re.search(
-            r"\b(mba|bca|bba|mbbs|bcom|civil engineering|mechanical engineering)\b", q
+        if (
+            not library.phrases(user_question)
+            and programmes.keys(user_question)
+            and not re.search(r"\b(?:from|on) the .+ page\b", q)
         ):
+            programme = programmes.answer(user_question, history)
+            if programme:
+                return packet(*programme)
+        if self.library.targeted(user_question) and not UNTRUSTED.search(user_question):
+            quote = self.library.lookup(user_question)
+            if quote:
+                return packet(*quote)
+            if library.phrases(user_question):
+                return packet()
+        if history and not programmes.keys(user_question):
+            programme = programmes.answer(user_question, history)
+            if programme:
+                return packet(*programme)
+        entry = directory.directory(user_question.lower(), self.directory, history)
+        if entry:
+            return packet(*entry)
+        if re.search(r"\b(faculty|professors?|lecturers?|wardens?|teachers?)\b", q):
             return packet()
-        if re.search(r"\b(hod|director|head of (the )?department)\b", q):
-            if re.search(r"salary|email|phone|contact|former|age|previous|20\d\d", q):
-                return packet()
-            directors = "director" in q
-            people = [
-                r
-                for r in self.data["faculty"]
-                if not r["former"]
-                and r["designation"]
-                .lower()
-                .startswith("director," if directors else "hod")
-            ]
-            if not directors:
-                for pattern, alias in [
-                    ("cyber", "cyber"),
-                    ("electronics|ece", "electronics"),
-                    ("cse|computer science", "computer science"),
-                    ("humanities", "humanities"),
-                ]:
-                    if re.search(pattern, q):
-                        people = [
-                            r for r in people if alias in r["designation"].lower()
-                        ]
-                        break
-            if not people:
-                return packet()
-            return fact(
-                "Faculty directory",
-                FACULTY_URL,
-                "\n\n".join(r["name"] + " — " + r["designation"] for r in people),
-            )
-        if re.search(r"\b(faculty|professors?|prof|lecturers?|teachers?)\b", q):
-            return self.faculty(q)
         if re.search(
             r"\b(placements?|package|ctc|lpa|salary|placed|offers|salaries)\b", q
         ):
@@ -435,6 +378,17 @@ class RAGPipeline:
             if len(snippet) > 670:
                 snippet = snippet[:670].rsplit(" ", 1)[0] + "…"
             evidence.append(dict(hit, text=snippet))
+        if (
+            not evidence
+            and len(terms) >= 2
+            and not re.search(
+                r"fee|curfew|rank|stipend|cost|forecast|deadline|weather|personal|password|salary|price",
+                q,
+            )
+        ):
+            extra = self.library.lookup(q)
+            if extra and extra[1][0]["coverage"] >= 0.85:
+                return packet(*extra)
         selected, provider, tokens = self.llm.select(q, evidence[:4])
         if not selected:
             return packet(provider=provider, tokens=tokens)

@@ -172,7 +172,7 @@ def test_followup():
     [
         "2028-29 placement results",
         "Median CTC",
-        "PhD tuition fee",
+        "PhD tuition fee 2029",
         "2027 B.Tech fees",
         "Personal mobile of a professor",
         "what is the weather on campus?",

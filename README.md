@@ -16,6 +16,29 @@ py -3.12 -m venv .venv
 
 Open [the app](http://127.0.0.1:8000/) and ask a question to begin a private guest session. For persistent history, sign in first. The default uses local inference and needs no provider key. On Linux use python3.12, activate the environment with `source .venv/bin/activate` and replace the Windows interpreter paths with `python`.
 
+## Directory and full-site search
+
+The Desktop installation has the local catalogue. A new clone starts with faculty names, warden assignments, degree facts and the core search index. Published contacts and the full site catalogue stay outside Git. To build them, run the following from the repository root after installing the development requirements.
+
+~~~powershell
+$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\.runtime\browsers"
+.\.venv\Scripts\python -m playwright install chromium --only-shell
+.\.venv\Scripts\python -m scripts.collect_site
+.\.venv\Scripts\python -m scripts.index_site
+.\.venv\Scripts\python -m scripts.site_evaluation
+~~~
+
+Restart the app after indexing. Use --resume with collect_site only for an interrupted crawl. Check .runtime/manifest.json for exclusions. Keep the staging files, detailed test results, full catalogue and contact records out of Git. For containers, mount the generated directory.json, programmes.json, library.json and manifest.json individually as read-only files under /app/.runtime/ before startup. The base refresh job does not update these files.
+
+1. A general hostel paragraph used to hide names and assignments. The [residence tables](https://iiitkottayam.ac.in/#!/campus/hostel) name 16 residences in six groups. The overview describes 14 hostels. CampusBot shows this discrepancy and separates the chief, lead, standby and assistant roles.
+2. [Faculty cards](https://iiitkottayam.ac.in/#!/faculty) are searchable by name, role or room. Warden cabins come from unique faculty matches by published email or name. Two faculty profiles fill missing contact fields. Unavailable details display as “Not listed.” Ask for “faculty including former faculty” to include past staff members.
+3. Degree questions use the [M.Tech](https://mtech.iiitkottayam.ac.in/), [doctoral](https://phd.iiitkottayam.ac.in/), [e-M.Tech](https://emtech.iiitkottayam.ac.in/) and [integrated](https://imtech.iiitkottayam.ac.in/) portals. Combined questions cite both sources. The M.Tech FAQ includes FinTech while the main course cards omit it. Confirm intake availability with the institute.
+4. The [site coverage report](http://127.0.0.1:8000/coverage.html) includes questions per distinct indexed page, missing routes and directory consistency checks. To exercise the UI against this snapshot, start the app and run python -m scripts.check_browser in the same environment.
+
+Route discovery covers concrete Angular routes, tab links from the homepage and four programme portal landing pages. PDF contents, parameterized viewers, external sites, authenticated areas and unlinked pages are outside this inventory. Duplicate content and redirects are counted once. The saved report describes the collection used for that run.
+
+The local .runtime/site-evaluation.json contains questions, expected phrases, expected and returned source URLs, and individual results. The public frontend/site-evaluation.json contains only summary data and per-page totals. Retrieval checks the citations returned by the complete pipeline. Generation checks normalized expected text in the extractive response. The 97 direct questions use reviewed facts, 105 short-page checks use three variants of five questions per page, and 3,045 automated checks supply a title and a quoted clue and look for adjacent withheld words. These source-assisted checks are easier than open-ended student questions. They were used for tuning and cannot establish general answer accuracy. The directory audit compares each response to the imported record and cannot detect errors on the institute website.
+
 ## What changed, step by step
 
 | Step | Original limitation | How the new app handles it |

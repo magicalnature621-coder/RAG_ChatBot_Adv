@@ -1,0 +1,1992 @@
+{
+  "audit": {
+    "faculty": 180,
+    "total_faculty": 180,
+    "chief": true,
+    "residences": 16,
+    "total_residences": 16
+  },
+  "version": "999d803c79b691fc",
+  "collected": "2026-12-21T09:40:23.848343+00:00",
+  "issues": {
+    "campus": "Same content as campus/hostel",
+    "gender": "Navigation only, no page content",
+    "Research": "Same content as IDY",
+    "faculty/sudhakar": "Navigation only, no page content",
+    "faculty/anoop": "Navigation only, no page content",
+    "faculty/shajulin": "Navigation only, no page content",
+    "idy2020": "Same content as IDY",
+    "congratulations": "Navigation only, no page content",
+    "admission19": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "admission20": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "admission21": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "admission22": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "admission23": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "admission24": "Redirect to https://www.iiitkottayam.ac.in/#!/admission25",
+    "recruitment_staff": "Navigation only, no page content",
+    "recruitment_faculty": "Navigation only, no page content",
+    "recruitment_faculty_hr_eng": "Navigation only, no page content",
+    "recruitment_faculty_mathematics": "Navigation only, no page content",
+    "messageDisplay": "Navigation only, no page content",
+    "students/batch15": "Same content as students",
+    "executivemtech/mtech_batch25": "Same content as executivemtech",
+    "campus/security": "Same content as campus/hostel",
+    "campus/internet": "Same content as campus/hostel",
+    "campus/gymnasium": "Same content as campus/hostel",
+    "campus/sports": "Same content as campus/hostel",
+    "campus/atm": "Same content as campus/hostel",
+    "campus/medical": "Same content as campus/hostel",
+    "tenders/liveTenders": "Same content as tenders",
+    "tenders/closedTenders": "Same content as tenders",
+    "tenders/cancelledTenders": "Same content as tenders"
+  },
+  "discovered": 246,
+  "indexed": 216,
+  "run": "2026-12-21T09:45:35.715521+00:00",
+  "pages": [
+    {
+      "slug": "campus/hostel",
+      "url": "https://iiitkottayam.ac.in/#!/campus/hostel",
+      "kind": "direct",
+      "count": 18,
+      "retrieved": 18,
+      "generated": 18,
+      "passed": 18
+    },
+    {
+      "slug": "mtech",
+      "url": "https://mtech.iiitkottayam.ac.in/",
+      "kind": "direct",
+      "count": 16,
+      "retrieved": 16,
+      "generated": 16,
+      "passed": 16
+    },
+    {
+      "slug": "phd",
+      "url": "https://phd.iiitkottayam.ac.in/",
+      "kind": "direct",
+      "count": 17,
+      "retrieved": 17,
+      "generated": 17,
+      "passed": 17
+    },
+    {
+      "slug": "emtech",
+      "url": "https://emtech.iiitkottayam.ac.in/",
+      "kind": "direct",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "imtech",
+      "url": "https://imtech.iiitkottayam.ac.in/",
+      "kind": "direct",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty",
+      "url": "https://iiitkottayam.ac.in/#!/faculty",
+      "kind": "direct",
+      "count": 16,
+      "retrieved": 16,
+      "generated": 16,
+      "passed": 16
+    },
+    {
+      "slug": "mtech_home",
+      "url": "https://iiitkottayam.ac.in/#!/mtech_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "phd_home",
+      "url": "https://iiitkottayam.ac.in/#!/phd_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtech_cyber",
+      "url": "https://iiitkottayam.ac.in/#!/mtech_cyber",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "placement",
+      "url": "https://iiitkottayam.ac.in/#!/placement",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "home",
+      "url": "https://iiitkottayam.ac.in/#!/home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "btech_cs_home",
+      "url": "https://iiitkottayam.ac.in/#!/btech_cs_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "btech_ec_home",
+      "url": "https://iiitkottayam.ac.in/#!/btech_ec_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "btech_cyber_home",
+      "url": "https://iiitkottayam.ac.in/#!/btech_cyber_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "btech_ai_home",
+      "url": "https://iiitkottayam.ac.in/#!/btech_ai_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "btech_MnC_home",
+      "url": "https://iiitkottayam.ac.in/#!/btech_MnC_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "researchPublication",
+      "url": "https://iiitkottayam.ac.in/#!/researchPublication",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "studentPublication",
+      "url": "https://iiitkottayam.ac.in/#!/studentPublication",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "sitemap",
+      "url": "https://iiitkottayam.ac.in/#!/sitemap",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "students",
+      "url": "https://iiitkottayam.ac.in/#!/students",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "technical",
+      "url": "https://iiitkottayam.ac.in/#!/technical",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "dept_head",
+      "url": "https://iiitkottayam.ac.in/#!/dept_head",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "professional",
+      "url": "https://iiitkottayam.ac.in/#!/professional",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "adminstaff",
+      "url": "https://iiitkottayam.ac.in/#!/adminstaff",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "media",
+      "url": "https://iiitkottayam.ac.in/#!/media",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "FacInCharge",
+      "url": "https://iiitkottayam.ac.in/#!/FacInCharge",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "executivemtech",
+      "url": "https://iiitkottayam.ac.in/#!/executivemtech",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "phdII",
+      "url": "https://iiitkottayam.ac.in/#!/phdII",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "lmsredirect",
+      "url": "https://iiitkottayam.ac.in/#!/lmsredirect",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "innovations",
+      "url": "https://iiitkottayam.ac.in/#!/innovations",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtech20aug",
+      "url": "https://iiitkottayam.ac.in/#!/mtech20aug",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "phd20select",
+      "url": "https://iiitkottayam.ac.in/#!/phd20select",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "phd2021info",
+      "url": "https://iiitkottayam.ac.in/#!/phd2021info",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtechspot",
+      "url": "https://iiitkottayam.ac.in/#!/mtechspot",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtech20final",
+      "url": "https://iiitkottayam.ac.in/#!/mtech20final",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtech21final",
+      "url": "https://iiitkottayam.ac.in/#!/mtech21final",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mtech21selected",
+      "url": "https://iiitkottayam.ac.in/#!/mtech21selected",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "academics",
+      "url": "https://iiitkottayam.ac.in/#!/academics",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "admission",
+      "url": "https://iiitkottayam.ac.in/#!/admission",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "institute",
+      "url": "https://iiitkottayam.ac.in/#!/institute",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "admin",
+      "url": "https://iiitkottayam.ac.in/#!/admin",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "career",
+      "url": "https://iiitkottayam.ac.in/#!/career",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "IDY",
+      "url": "https://iiitkottayam.ac.in/#!/IDY",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "webinar",
+      "url": "https://iiitkottayam.ac.in/#!/webinar",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "fdp",
+      "url": "https://iiitkottayam.ac.in/#!/fdp",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "fdp_webinar",
+      "url": "https://iiitkottayam.ac.in/#!/fdp_webinar",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "events",
+      "url": "https://iiitkottayam.ac.in/#!/events",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "contact",
+      "url": "https://iiitkottayam.ac.in/#!/contact",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "tenders",
+      "url": "https://iiitkottayam.ac.in/#!/tenders",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "researchScholar",
+      "url": "https://iiitkottayam.ac.in/#!/researchScholar",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "whyIIITK",
+      "url": "https://iiitkottayam.ac.in/#!/whyIIITK",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "news",
+      "url": "https://iiitkottayam.ac.in/#!/news",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "nirf_home",
+      "url": "https://iiitkottayam.ac.in/#!/nirf_home",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ebin",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ebin",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ranjithabraham",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ranjithabraham",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/renjith",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/renjith",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mani",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mani",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/arun",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/arun",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/panchami",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/panchami",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bini",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bini",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bakky",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bakky",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/unnikrishnan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/unnikrishnan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ashok",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ashok",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/manjith",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/manjith",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/kgura",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/kgura",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bhushan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bhushan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/divya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/divya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/dhanya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/dhanya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/resmi",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/resmi",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/keshab",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/keshab",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/christina",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/christina",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/lincy",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/lincy",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/amit",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/amit",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/santhos",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/santhos",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/lidiya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/lidiya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ananth",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ananth",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/suchithra",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/suchithra",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/anoopb",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/anoopb",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/balu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/balu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/avinash",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/avinash",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/samson",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/samson",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ragesh",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ragesh",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/lekshmi",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/lekshmi",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/lavanya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/lavanya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/susheel",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/susheel",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sivaiah",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sivaiah",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/kanand",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/kanand",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/cinu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/cinu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/chavhan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/chavhan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/vengadeswaran",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/vengadeswaran",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mirza",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mirza",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/manu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/manu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/oswald",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/oswald",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/silambarasan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/silambarasan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/annamalai",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/annamalai",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bibal",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bibal",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sahoo",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sahoo",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/victer",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/victer",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/kala",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/kala",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jobish",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jobish",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/damu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/damu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/john",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/john",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/selvi",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/selvi",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/nandini",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/nandini",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bhanu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bhanu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/goutam",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/goutam",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/nilotpal",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/nilotpal",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/venkatesh",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/venkatesh",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/narendrakumar",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/narendrakumar",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jositmariya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jositmariya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/della",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/della",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/rajesh",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/rajesh",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/minupillai",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/minupillai",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/gayathri",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/gayathri",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sugirtha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sugirtha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/milind",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/milind",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/asha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/asha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/murugan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/murugan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/abinphilip",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/abinphilip",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/leenamary",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/leenamary",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sweety",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sweety",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/suriyapriya",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/suriyapriya",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/riyasudheen",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/riyasudheen",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sujamol",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sujamol",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jobin",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jobin",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/bala",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/bala",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jalaja",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jalaja",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/priyadharshini",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/priyadharshini",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/athirab",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/athirab",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/lakshmins",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/lakshmins",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/chakradhar",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/chakradhar",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mgopal",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mgopal",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/debarati",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/debarati",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/emy",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/emy",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/raviajmeera",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/raviajmeera",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sreeja",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sreeja",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/kanchanlata",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/kanchanlata",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/deepak",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/deepak",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/vineeth",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/vineeth",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/dhakshayani",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/dhakshayani",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jaiganesh",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jaiganesh",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/binum",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/binum",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/krishnendhu",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/krishnendhu",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jeenathomas",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jeenathomas",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/renudaniel",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/renudaniel",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/fasilaka",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/fasilaka",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/akarshkn",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/akarshkn",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sushitha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sushitha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sreelakshmy",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sreelakshmy",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sara",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sara",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/angelthomas",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/angelthomas",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/rajusebastian",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/rajusebastian",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mathewcd",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mathewcd",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/anumaria",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/anumaria",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sairaj",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sairaj",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mahima",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mahima",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/anandhum",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/anandhum",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/rosebell",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/rosebell",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/nayanapg",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/nayanapg",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/reethathomas",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/reethathomas",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/gayathrivarma",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/gayathrivarma",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/ansiths",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/ansiths",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jishamj",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jishamj",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/syamala",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/syamala",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/alkha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/alkha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/kumaresan",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/kumaresan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/sridhar",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/sridhar",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mirothali",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mirothali",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/prajeesh",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/prajeesh",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/jaisooraj",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/jaisooraj",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/nisha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/nisha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/mathewjoseph",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/mathewjoseph",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/anitha",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/anitha",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/chinju",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/chinju",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "faculty/debabrata",
+      "url": "https://iiitkottayam.ac.in/#!/faculty/debabrata",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "culturalClub",
+      "url": "https://iiitkottayam.ac.in/#!/culturalClub",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "socialClub",
+      "url": "https://iiitkottayam.ac.in/#!/socialClub",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "cybersecurityClub",
+      "url": "https://iiitkottayam.ac.in/#!/cybersecurityClub",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mindquest",
+      "url": "https://iiitkottayam.ac.in/#!/mindquest",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "magazine",
+      "url": "https://iiitkottayam.ac.in/#!/magazine",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "ieee",
+      "url": "https://iiitkottayam.ac.in/#!/ieee",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "acm",
+      "url": "https://iiitkottayam.ac.in/#!/acm",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "sportsClub",
+      "url": "https://iiitkottayam.ac.in/#!/sportsClub",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "codingClub",
+      "url": "https://iiitkottayam.ac.in/#!/codingClub",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "studMess",
+      "url": "https://iiitkottayam.ac.in/#!/studMess",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "idy2019",
+      "url": "https://iiitkottayam.ac.in/#!/idy2019",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "reach",
+      "url": "https://iiitkottayam.ac.in/#!/reach",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "admission25",
+      "url": "https://iiitkottayam.ac.in/#!/admission25",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "admission26",
+      "url": "https://iiitkottayam.ac.in/#!/admission26",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "admission25copy",
+      "url": "https://iiitkottayam.ac.in/#!/admission25copy",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "researchProject",
+      "url": "https://iiitkottayam.ac.in/#!/researchProject",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "researchGroups",
+      "url": "https://iiitkottayam.ac.in/#!/researchGroups",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "researchActivities",
+      "url": "https://iiitkottayam.ac.in/#!/researchActivities",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "contest",
+      "url": "https://iiitkottayam.ac.in/#!/contest",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mou",
+      "url": "https://iiitkottayam.ac.in/#!/mou",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "mou1",
+      "url": "https://iiitkottayam.ac.in/#!/mou1",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "collaboration",
+      "url": "https://iiitkottayam.ac.in/#!/collaboration",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "scholarship",
+      "url": "https://iiitkottayam.ac.in/#!/scholarship",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "loan",
+      "url": "https://iiitkottayam.ac.in/#!/loan",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "awards",
+      "url": "https://iiitkottayam.ac.in/#!/awards",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "antiragging",
+      "url": "https://iiitkottayam.ac.in/#!/antiragging",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "internal_complaints_committee",
+      "url": "https://iiitkottayam.ac.in/#!/internal_complaints_committee",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "nationalScholarship",
+      "url": "https://iiitkottayam.ac.in/#!/nationalScholarship",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "jrf_advt",
+      "url": "https://iiitkottayam.ac.in/#!/jrf_advt",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "rti",
+      "url": "https://iiitkottayam.ac.in/#!/rti",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "iem",
+      "url": "https://iiitkottayam.ac.in/#!/iem",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "reservation",
+      "url": "https://iiitkottayam.ac.in/#!/reservation",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "extra/syamala/internship_Gallery",
+      "url": "https://iiitkottayam.ac.in/#!/extra/syamala/internship_Gallery",
+      "kind": "short",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "fee_detailed_view",
+      "url": "https://iiitkottayam.ac.in/#!/fee_detailed_view",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "recruitment_staff_2025",
+      "url": "https://iiitkottayam.ac.in/#!/recruitment_staff_2025",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "instituteInternship",
+      "url": "https://iiitkottayam.ac.in/#!/instituteInternship",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "convocation_2025",
+      "url": "https://iiitkottayam.ac.in/#!/convocation_2025",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "internship",
+      "url": "https://iiitkottayam.ac.in/#!/internship",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "page_test",
+      "url": "https://iiitkottayam.ac.in/#!/page_test",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "imtechStudents/imtech_batch26",
+      "url": "https://iiitkottayam.ac.in/#!/imtechStudents/imtech_batch26",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    },
+    {
+      "slug": "emtechStudents/emtech_batch26",
+      "url": "https://iiitkottayam.ac.in/#!/emtechStudents/emtech_batch26",
+      "kind": "passage",
+      "count": 15,
+      "retrieved": 15,
+      "generated": 15,
+      "passed": 15
+    }
+  ]
+}

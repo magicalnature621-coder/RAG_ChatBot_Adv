@@ -1,0 +1,178 @@
+{
+  "halls": [
+    {
+      "gender": "Girls",
+      "names": [
+        "Anamudi Hostel",
+        "Sahyadri"
+      ],
+      "staff": [
+        {
+          "name": "Dr. Kanchan Lata Kashyap",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. Asha Sebastian",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Suriyapriya K",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Dhakshayani J",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Ms. Anu Maria Sebastian",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Gayathri G R",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Jeena Thomas",
+          "designation": "Assistant Warden"
+        }
+      ]
+    },
+    {
+      "gender": "Boys",
+      "names": [
+        "Meenachil Hostel",
+        "Chittar Hostel"
+      ],
+      "staff": [
+        {
+          "name": "Dr Ananth A",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. Vengadeswaran S",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Jai Ganesh",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Mirothali Chand C",
+          "designation": "Assistant Warden"
+        }
+      ]
+    },
+    {
+      "gender": "Boys",
+      "names": [
+        "Manimala Hostel",
+        "MJ Apartment"
+      ],
+      "staff": [
+        {
+          "name": "Dr. Sivaiah Bellamkonda",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. Koppala Guravaiah",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Balasubramanian",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Sridhar Raj S",
+          "designation": "Assistant Warden"
+        }
+      ]
+    },
+    {
+      "gender": "Boys",
+      "names": [
+        "Nila Hostel",
+        "Agasthya Hostel"
+      ],
+      "staff": [
+        {
+          "name": "Dr. Santhos Kumar A.",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. Venkatesh S",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Balu A",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. E.Silambarasan",
+          "designation": "Assistant Warden"
+        }
+      ]
+    },
+    {
+      "gender": "Boys",
+      "names": [
+        "Kalapurakkal Hostel",
+        "Cooptyre Arcade",
+        "Kalapurakkal Apartment",
+        "Sunshine Apartment"
+      ],
+      "staff": [
+        {
+          "name": "Dr Jayakrushna Sahoo",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. John Paul Martin",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Amit Kumar Roy",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. A V Prajeesh",
+          "designation": "Assistant Warden"
+        }
+      ]
+    },
+    {
+      "gender": "Boys",
+      "names": [
+        "Anna Residency",
+        "Maryland Panackal Residency",
+        "KTM Building",
+        "Pala Court Complex"
+      ],
+      "staff": [
+        {
+          "name": "Dr Susheel Kumar Joshi",
+          "designation": "Warden"
+        },
+        {
+          "name": "Dr. Murugan D",
+          "designation": "Standby Warden"
+        },
+        {
+          "name": "Dr. Goutam Mali",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. R Tharaniya Sairaj",
+          "designation": "Assistant Warden"
+        },
+        {
+          "name": "Dr. Anandhu Mohan",
+          "designation": "Assistant Warden"
+        }
+      ]
+    }
+  ],
+  "chief": {
+    "name": "Dr. P. Victer Paul",
+    "designation": "Chief Warden"
+  }
+}
