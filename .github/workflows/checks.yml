@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -U pip
       - run: pip install -c constraints.txt -r requirements-dev.txt
-      - run: pip check && ruff check --select F backend scripts tests && node --check frontend/js/app.js && node --check frontend/js/report.js && node --check frontend/js/coverage.js
+      - run: pip check && ruff check --select F backend scripts tests && node --check frontend/js/app.js && node --check frontend/js/report.js && node --check frontend/js/coverage.js && node --check frontend/js/ragas.js
       - run: python scripts/models.py
       - run: python -m pytest -q --cov=backend --cov-report=term-missing
       - run: python -m pytest -q

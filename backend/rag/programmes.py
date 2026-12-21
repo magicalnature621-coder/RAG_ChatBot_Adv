@@ -108,6 +108,66 @@ def keys(q):
     )
 
 
+def phd_excerpt(kind, text, q):
+    if kind == "fees":
+        if re.search(r"application|applying", q):
+            return text.split("PROGRAMME FEE")[0].strip()
+        rows = []
+        for pattern, field in [
+            (r"tuition", "Tuition Fee"),
+            (r"caution|deposit", "Caution Deposit"),
+            (r"mess", "Mess Advance"),
+            (r"hostel|maintenance", "Hostel/facility"),
+        ]:
+            if re.search(pattern, q):
+                for line in text.splitlines():
+                    if line.startswith(field):
+                        name, *amounts = [x.strip() for x in line.split("|")]
+                        if len(amounts) == 6 and len(set(amounts)) == 1:
+                            rows.append(
+                                f"{name} · ₹{amounts[0]} per semester (semesters 1–6)"
+                            )
+                        elif len(amounts) == 6:
+                            rows.append(
+                                name
+                                + " · Semesters 1–6 in order · "
+                                + " / ".join(amounts)
+                            )
+                        else:
+                            rows.append(line)
+        if rows:
+            return "\n".join(rows)
+    if kind == "categories":
+        headings = [
+            "SCHOLARSHIP HOLDERS (FULL-TIME)",
+            "SPONSORED (FULL-TIME)",
+            "SELF-FINANCED (FULL-TIME)",
+            "EXTERNAL REGISTRANTS",
+            "Ph.D. THROUGH SPONSORED PROJECT",
+        ]
+        if not all(h in text for h in headings):
+            return text
+        sections = [
+            text.split(h, 1)[1].split(headings[i + 1], 1)[0].strip()
+            if i + 1 < len(headings)
+            else text.split(h, 1)[1].strip()
+            for i, h in enumerate(headings)
+        ]
+        which = []
+        if re.search("scholarship|fellowship|assistantship|stipend", q):
+            which.append(0)
+        if "sponsor" in q:
+            which.append(4 if "project" in q else 1)
+        if re.search("self.financed", q):
+            which.append(2)
+        if "external" in q:
+            which.append(3)
+        if which:
+            return "\n\n".join(headings[i] + "\n" + sections[i] for i in which)
+        return "\n".join("• " + h for h in headings)
+    return text
+
+
 def answer(question, history):
     q = question.lower()
     which = keys(q)
@@ -125,7 +185,7 @@ def answer(question, history):
         )
         which = keys(prev)
     if not which or re.search(
-        r"placements?|internships?|package|salary|cutoff|deadline|202[0-9]|hostel names|personal|warden|b\.?tech branches",
+        r"placements?|internships?|package|salary|cutoff|deadline|20\d\d|hostel names|personal|warden|b\.?tech branches",
         q,
     ):
         return None
@@ -165,7 +225,9 @@ def answer(question, history):
         else:
             kind = "subjects"
         text = row.get(kind)
+        original = text
         if key == "phd":
+            text = phd_excerpt(kind, text, q)
             matches = []
             for pattern, subject in [
                 ("cyber", "CSE - Cyber Security"),
@@ -187,6 +249,36 @@ def answer(question, history):
                     s + " — " + row["fields"][s][field]
                     for s in (matches or row["fields"])
                 )
+        elif kind == "eligible" and text and "minimum marks" in q:
+            threshold = re.search(r"at least (\d+%) aggregate", text)
+            if threshold:
+                text = (
+                    "Minimum aggregate in the qualifying examination · "
+                    + threshold[1]
+                    + ". Other eligibility conditions apply."
+                )
+        elif kind == "fees" and text:
+            if re.search(
+                "how many credits|credits.*(?:need|required)|minimum credits|tech credits$",
+                q,
+            ):
+                match = re.search(r"(?i)minimum of (\d+) credits", text)
+                if match:
+                    text = f"The degree requires a minimum of {match[1]} credits."
+            elif "per credit" in q:
+                rates = text.split(". ")[0].split(" and Rs ")
+                if len(rates) == 2 and "project" in q:
+                    text = "Rs " + rates[1] + "."
+                elif len(rates) == 2 and re.search(r"theory|lab", q):
+                    text = rates[0] + "."
+                else:
+                    text = text.split(". ")[0] + "."
+            elif not re.search(
+                "breakdown|credit|structure|details|project|theory|lab", q
+            ):
+                fee = re.search(r"total of (?:₹|Rs.?)?\s*([\d,]+)", text)
+                if fee:
+                    text = "Total course fee · ₹" + fee[1] + "."
         elif kind == "subjects":
             text += "\n\n" + row["duration"]
         if not text:
@@ -201,5 +293,6 @@ def answer(question, history):
         ):
             return None
         out.append(label + " [" + str(len(sources) + 1) + "]\n" + text)
-        sources.append(dict(title=label, url=portal(key), snippet=text[:300]))
+        evidence = original if key != "phd" and kind in {"eligible", "fees"} else text
+        sources.append(dict(title=label, url=portal(key), snippet=evidence))
     return "\n\n".join(out), sources

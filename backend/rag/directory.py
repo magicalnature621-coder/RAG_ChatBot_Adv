@@ -218,18 +218,33 @@ def directory(q, data, history=None):
                 "I couldn't match a single residence. Here are the published assignments. "
                 + intro
             )
+        if selected and (len(selected) > 1 or re.search("names?|list", q)):
+            intro += "\n" + "\n".join(
+                h["gender"] + " · " + ", ".join(h["names"]) for h in selected
+            )
         if count == 16:
-            intro += " The summary says 14 hostels. The assignment tables separately name 16 residences, including apartments."
+            intro += "\nThe summary says 14 hostels. The assignment tables separately name 16 residences, including apartments."
+        # Preserve the two provenances: appointments come from residence tables,
+        # room matches from faculty records. Don't repeat phone/email lists.
+        chief = [data["chief"]] if "chief" in q or len(selected) > 1 else []
+        staff = chief + [p for group in selected for p in group["staff"]]
+        assignments = [p["designation"] + " · " + p["name"] for p in chief]
+        for group in selected:
+            roles = ", ".join(
+                p["name"] + " (" + p["designation"] + ")" for p in group["staff"]
+            )
+            assignments.append(" / ".join(group["names"]) + " — " + roles)
+        rooms = [p["name"] + " · " + p["room"] for p in staff if p.get("room")]
         return "\n\n".join([intro, *parts]), [
             source(
                 "Hostel and warden assignments",
                 CAMPUS,
-                "Grouped by the institute's halls of residence tables.",
+                "\n".join(assignments),
             ),
             source(
                 "Faculty office directory",
                 FACULTY_URL,
-                "Room numbers matched by published email or unique full name.",
+                "\n".join(rooms) or "No office matches in this snapshot.",
             ),
         ]
     named = [
@@ -297,19 +312,38 @@ def directory(q, data, history=None):
         lines = []
         for i, p in enumerate(rows, 1):
             body = card(p)
-            if p.get("areas") and (named or len(rows) <= 12):
+            if (
+                p.get("areas")
+                and not detail
+                and not re.search(r"\b(?:hod|head of department)\b", q)
+                and (named or len(rows) <= 12)
+            ):
                 body += "\nResearch · " + p["areas"]
             lines.append(f"{i}. {body}")
         text = title + "\n\n" + "\n\n".join(lines)
-    sources = [
-        source(
-            "Faculty directory",
-            FACULTY_URL,
-            "Published roles and office details. Missing fields are marked Not listed.",
-        )
-    ]
-    for url in sorted({r["profile"] for r in rows if r.get("profile")}):
-        sources.append(
-            source("Faculty profile", url, "Additional published contact details.")
-        )
+    note = title
+    if text != title:
+        if len(rows) > 12:
+            note += "\n" + ", ".join(p["name"] for p in rows)
+        else:
+            note += "\n" + "\n".join(
+                p["name"]
+                + " · "
+                + p["designation"]
+                + " · "
+                + (p.get("room") or "Cabin not listed")
+                for p in rows
+            )
+        note += "\nCabin, phone and email appear on the cards when published."
+    sources = [source("Faculty directory", FACULTY_URL, note)]
+    if text != title:
+        for url in sorted({r["profile"] for r in rows if r.get("profile")}):
+            names = ", ".join(r["name"] for r in rows if r.get("profile") == url)
+            sources.append(
+                source(
+                    "Faculty profile",
+                    url,
+                    names + " · Additional published contact details.",
+                )
+            )
     return text, sources

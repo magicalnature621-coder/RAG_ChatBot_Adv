@@ -1,10 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusBot · Evaluations</title><link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/mark.svg"><script src="/js/report.js" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusBot · Evaluations</title><link rel="stylesheet" href="/css/style.css"><link rel="icon" href="/mark.svg"><script src="/js/report.js" defer></script><script src="/js/ragas.js" defer></script></head>
 <body class="report"><main class="column">
 <a href="/">← Back to CampusBot</a>
 <h1>Evaluations</h1>
 <a href="/coverage.html">Browse site coverage and per-page results →</a>
 <p id="date">Loading saved results…</p>
 <section id="live" hidden><h2>Operations · last 24 hours</h2><div class="tiles" id="metrics"></div><p id="usage"></p><button class="primary" id="refresh">Refresh metrics</button></section>
+<section id="ragas">
+<h2>RAGAS evaluation</h2>
+<p id="ragas-status" role="status">Loading local results…</p>
+<div id="ragas-content" hidden>
+<div class="score-filters">
+<label>Question type<select id="ragas-group"><option value="">All questions</option><option value="direct">Direct questions</option><option value="short">Short pages</option><option value="passage">Passage checks</option></select></label>
+<label>Source page<select id="ragas-page"><option value="">All pages</option></select></label>
+</div>
+<p id="ragas-count" aria-live="polite"></p>
+<div id="ragas-scores" class="tiles"></div>
+<p id="ragas-gaps"></p>
+<details open><summary>What the scores measure</summary>
+<p>Context precision and recall compare cited page IDs with the labelled pages. Additional sources, including office locations and faculty profiles, lower precision if the test only lists one page.</p>
+<p>Semantic similarity compares answer and reference embeddings. It measures text similarity, not factual correctness. Fact coverage uses RAGAS StringPresence on normalized expected phrases, averaged per question. Evidence coverage checks those phrases in the citation excerpts.</p>
+<p>Most questions supply a page title and a quote. Passage references use the original surrounding text. Other references are short fact labels. Long, correct answers can have low similarity. These checks do not measure LLM-judged faithfulness, answer relevancy or answer correctness.</p>
+</details>
+<details id="ragas-comparison" hidden><summary>Before and after fixes · all questions</summary>
+<div class="table-wrap"><table class="coverage"><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody id="ragas-deltas"></tbody></table></div>
+</details>
+</div>
+</section>
 <h2>Offline checks</h2>
 <p>Answers pass when they contain the expected facts and cite the expected page. Unknown questions must be declined without a citation. These examples are regression checks, including repeated templates, and don't estimate performance on unseen questions.</p>
 <div id="summary" class="tiles"></div>

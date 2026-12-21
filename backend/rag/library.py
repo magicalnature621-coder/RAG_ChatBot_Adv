@@ -48,6 +48,66 @@ def quote_context(text, phrase):
     return prefix + "\n\n…\n\n".join(text[a:b].strip() for a, b in spans)
 
 
+def short_answer(q, text):
+    """Preserve row boundaries and prefer the most relevant item on compact link pages."""
+    lines = list(
+        dict.fromkeys(
+            l.strip()
+            for l in text.splitlines()
+            if l.strip() and l.strip() not in {"arrow_back", "file_download"}
+        )
+    )
+    if not lines:
+        return text
+    subject = re.split(r"\bpage\b", q.lower(), maxsplit=1)[-1]
+    terms = set(tokens(subject))
+    if "guardians" in terms:
+        terms.add("parent")
+    if "students" in terms:
+        terms.add("student")
+    labels = [line for line in lines if "https://" not in line]
+    if not labels:
+        return "\n".join(lines)
+    if any("/gallery/" in line for line in lines):
+        projects = [
+            line.split("?")[0].rsplit("/", 1)[-1].replace("-", " ")
+            for line in lines
+            if "/gallery/" in line
+        ]
+        scores = [len(terms.intersection(tokens(label))) for label in projects]
+        if max(scores) > 0:
+            return "\n".join(
+                label for label, n in zip(projects, scores) if n == max(scores)
+            )
+        return "\n".join(projects)
+    if " | " in text:
+        return "\n".join(lines)
+    if re.search(
+        r"\b(website|url|link|links|portal|domain|download|file|pdf|route|apply|where|government)\b",
+        subject,
+    ):
+        urls = [line for line in lines if "https://" in line]
+        if "pdf" in terms or "file" in terms:
+            pdfs = [line for line in urls if ".pdf" in line.lower()]
+            if pdfs:
+                return "\n".join(pdfs)
+        return "\n".join(lines)
+    people = [l for l in labels if re.match(r"^(?:Dr|Prof|Mrs?|Ms)\. ", l)]
+    if people:
+        if "first" in terms:
+            return people[0]
+        if "second" in terms and len(people) >= 2:
+            return people[1]
+        if "who" in subject:
+            return "\n".join(people)
+    scores = [len(terms.intersection(tokens(label))) for label in labels]
+    if max(scores) > 0:
+        return "\n".join(l for l, n in zip(labels, scores) if n == max(scores))
+    if len(labels) == 1:
+        return labels[0]
+    return "\n".join(lines)
+
+
 def passages(text):
     words = text.split()
     for i in range(0, len(words), 48):
@@ -157,7 +217,16 @@ class Library:
             )
         ):
             return None
-        return result["snippet"] + " [1]", [result]
+        answer = result["snippet"]
+        text = self.docs[result["url"]]["text"]
+        if (
+            not phrases(q)
+            and result["title_match"]
+            and " page" in q.lower()
+            and len(text.split()) <= 35
+        ):
+            answer = short_answer(q, text)
+        return answer + " [1]", [result]
 
     def targeted(self, q):
         if not self.docs:

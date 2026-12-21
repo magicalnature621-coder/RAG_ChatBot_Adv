@@ -1,0 +1,2 @@
+# Separate offline environment. Do not install in the serving environment.
+ragas==0.4.4

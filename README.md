@@ -39,6 +39,26 @@ Route discovery covers concrete Angular routes, tab links from the homepage and 
 
 The local .runtime/site-evaluation.json contains questions, expected phrases, expected and returned source URLs, and individual results. The public frontend/site-evaluation.json contains only summary data and per-page totals. Retrieval checks the citations returned by the complete pipeline. Generation checks normalized expected text in the extractive response. The 97 direct questions use reviewed facts, 105 short-page checks use three variants of five questions per page, and 3,045 automated checks supply a title and a quoted clue and look for adjacent withheld words. These source-assisted checks are easier than open-ended student questions. They were used for tuning and cannot establish general answer accuracy. The directory audit compares each response to the imported record and cannot detect errors on the institute website.
 
+## RAGAS on the local benchmark
+
+Open [Evaluations](http://127.0.0.1:8000/report.html#ragas). Choose a question type or a page and expand the comparison table to see what changed. The app only serves aggregate scores. The local export includes real questions, excerpts, answers and directory details. Treat those files as private. No external trace collector is configured.
+
+Build the site catalogue and run the site evaluation first. The app environment runs the pipeline and pinned MiniLM encoder. A second environment keeps RAGAS dependencies out of the web service. From the project root, run these PowerShell commands for a fresh evaluator.
+
+~~~powershell
+.\.venv\Scripts\python -m venv .runtime\ragas-env
+.\.runtime\ragas-env\Scripts\python -m pip install -r requirements-ragas.txt
+.\.venv\Scripts\python -m scripts.ragas_export current
+.\.runtime\ragas-env\Scripts\python -m scripts.ragas_score current
+~~~
+
+For another comparison, capture both commands with the label **baseline** before changing code, then repeat with **current** after changes. Archive the previous .runtime/ragas folder first to preserve past runs. The exporter freezes the original labels and checks the snapshot ID. The scorer validates the questions and exported answers, skips external tracing, and publishes frontend/ragas.json only on completion. For a question-level review, join scores.json and answers.json in .runtime/ragas/current by id.
+
+- [RAGAS ID-based precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) and [recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/) measure the final cited page set. They do not measure top-k ranking. Some residence and directory answers cite a useful second source outside the original labels. Both ID metrics use the legacy API in 0.4.4. Review them before upgrading to 1.0.
+- SemanticSimilarity compares the response embedding with a reference embedding. The 3,045 passage references use the source span around the clue and held-out phrase. The other 202 references are short fact labels. The encoder processes long answers in chunks, then averages vectors by chunk length. Low similarity to a single number or name can occur even when a longer answer contains it.
+- StringPresence checks each expected phrase in the response and again in the citation excerpts. Token normalization removes punctuation and case. Scores average first per question and then over the selected set. This measures expected phrase coverage, including punctuation-insensitive matches. No external LLM judge was used. Faithfulness, AnswerRelevancy and AnswerCorrectness require separate judge-based evaluation and are not implied by these scores.
+- The first comparison used the same 3,247 questions before and after fixes. These were used during development. For release decisions, collect independent student questions with complete model answers and review real failures.
+
 ## What changed, step by step
 
 | Step | Original limitation | How the new app handles it |
