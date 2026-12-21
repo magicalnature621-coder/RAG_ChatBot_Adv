@@ -25,7 +25,6 @@ Return a JSON object with a parts array. Each part has a one-based source ID
 and a short answer paragraph grounded only in that source. Use each relevant
 source once. For a combined question cover all requested programmes.
 Preserve all programme names, list items, numbers, restrictions and caveats.
-If FinTech is mentioned, retain the warning about confirming availability.
 Keep numbers in their original notation. No Markdown, links, contact details
 or citation markers. The server adds citations. Return an empty parts array
 if the sources do not answer the question."""
@@ -75,6 +74,12 @@ def key():
     return ""
 
 
+# The FAQ and course cards disagree. Keep this qualification separate from
+# the list the model can paraphrase, then restore the original wording.
+_FAQ_NOTE = re.compile(r"^The degree FAQ [^\n]*FinTech[^\n]*$", re.M | re.I)
+_FINTECH = re.compile(r"\bfin[\s-]*tech\b|\bfinancial technology\b", re.I)
+
+
 def prompt_for(question, sources):
     if not sources or LOCAL_ONLY.search(question) or len(question) > 500:
         return None
@@ -89,6 +94,11 @@ def prompt_for(question, sources):
             or UNTRUSTED.search(field)
         ):
             return None
+    for passage in passages:
+        if _FAQ_NOTE.search(passage["text"]):
+            if _FINTECH.search(question):
+                return None
+            passage["text"] = _FAQ_NOTE.sub("", passage["text"])
     prompt = json.dumps({"question": question, "sources": passages}, ensure_ascii=False)
     return prompt if len(prompt.encode()) <= 6000 else None
 
@@ -166,10 +176,13 @@ def validate(raw, sources, require_all):
         for item in re.findall(r"^•\s*(.+)$", evidence, re.M):
             if " ".join(item.casefold().split()) not in normalized:
                 raise ValueError("Missing programme")
-        if "fintech" in evidence.casefold() and not (
-            "fintech" in normalized and "confirm" in normalized
-        ):
-            raise ValueError("Missing caveat")
+        note = _FAQ_NOTE.search(evidence)
+        if note:
+            if _FINTECH.search(text):
+                raise ValueError("Unconfirmed programme in course list")
+            text += "\n\n" + note.group()
+        elif _FINTECH.search(text) and not _FINTECH.search(evidence):
+            raise ValueError("Unsupported programme")
         cited.append(source)
         lines.append(f"{text} [{len(cited)}]")
     return "\n\n".join(lines), cited

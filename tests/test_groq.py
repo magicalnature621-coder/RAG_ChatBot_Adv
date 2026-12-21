@@ -121,9 +121,7 @@ def test_bad_answers_fall_back(enabled, monkeypatch, raw):
 
 def test_missing_phd_and_programme_caveat(enabled, monkeypatch):
     def incomplete(*args):
-        text = (
-            "AI & Data Science, Cyber Security, CSE with Big Data and Machine Learning"
-        )
+        text = "AI & Data Science, Cyber Security, CSE with Big Data and Machine Learning, and CSE with FinTech (confirm availability)."
         return json.dumps({"parts": [{"source": 1, "text": text}]}), 66
 
     monkeypatch.setattr(groq, "request", incomplete)
@@ -202,3 +200,21 @@ def test_hybrid_sources_are_renumbered(enabled, monkeypatch):
     assert result["sources"] == [second]
     assert result["generation_sources"] == [first, second]
     assert result["answer"].endswith(" [1]")
+
+
+def test_faq_note_kept_separate_from_course_list(enabled, monkeypatch):
+    captured = []
+
+    def reply(key, model, prompt):
+        captured.append(prompt)
+        text = "M.Tech options include AI & Data Science, Cyber Security and CSE with Big Data and Machine Learning."
+        return json.dumps({"parts": [{"source": 1, "text": text}]}), 50
+
+    monkeypatch.setattr(groq, "request", reply)
+    result = pipeline.query("MTech courses")
+    assert result["provider"] == "groq"
+    assert "FinTech" not in captured[0]
+    assert result["answer"].count("FinTech") == 1
+    assert "\n\nThe degree FAQ also mentions CSE with FinTech." in result["answer"]
+    assert "absent from the course cards" in result["answer"]
+    assert groq.prompt_for("MTech FinTech availability", result["sources"]) is None
