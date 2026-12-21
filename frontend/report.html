@@ -5,6 +5,13 @@
 <a href="/coverage.html">Browse site coverage and per-page results →</a>
 <p id="date">Loading saved results…</p>
 <section id="live" hidden><h2>Operations · last 24 hours</h2><div class="tiles" id="metrics"></div><p id="usage"></p><button class="primary" id="refresh">Refresh metrics</button></section>
+<section id="trace-guide" hidden>
+<h2>Live question traces</h2>
+<p>Ask a question in <a href="/">CampusBot</a> and choose <b>View trace ↗</b> under the answer. Sign in to local Langfuse with the owner account. Allow a few seconds for ingestion. In the trace list, filter <b>Is Root Observation</b> to <b>True</b> for one row per question.</p>
+<p><b>Retrieval</b> shows the search query, candidates and cited evidence. <b>Generation</b> shows the selected sources, response, provider and elapsed time. Local answers use templates or excerpts. Remote token counts appear only when reported.</p>
+<a href="http://127.0.0.1:3000/project/campusbot/traces" target="_blank" rel="noopener noreferrer">Open all traces in Langfuse ↗</a>
+<p>Traces stay in your local Langfuse database until deleted separately. You can check <b>Scores</b> for Helpful votes. A live trace has no reference answer, so the RAGAS scores below come from offline tests.</p>
+</section>
 <section id="ragas">
 <h2>RAGAS evaluation</h2>
 <p id="ragas-status" role="status">Loading local results…</p>

@@ -1,0 +1,128 @@
+name: campusbot-lf
+x-local: &local
+  restart: unless-stopped
+  logging:
+    driver: local
+    options:
+      max-size: "8m"
+      max-file: "2"
+
+x-connection: &connection
+  NEXTAUTH_URL: http://127.0.0.1:3000
+  DATABASE_URL: postgresql://postgres:${PG_PASS:?}@postgres:5432/postgres
+  SALT: ${SALT:?}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+  TELEMETRY_ENABLED: "false"
+  NEXT_TELEMETRY_DISABLED: "1"
+  LANGFUSE_AI_GATEWAY_ENABLED: "false"
+  LANGFUSE_IN_APP_AGENT_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CH_PASS:?}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${REDIS_PASS:?}
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: campusbot
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${S3_PASS:?}
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: campusbot
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${S3_PASS:?}
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  DATABASE_CONNECTION_LIMIT: "5"
+  NODE_OPTIONS: --max-old-space-size=850
+x-ready: &ready
+  postgres: {condition: service_healthy}
+  redis: {condition: service_healthy}
+  minio: {condition: service_healthy}
+  clickhouse: {condition: service_healthy}
+
+services:
+  langfuse-web:
+    <<: *local
+    image: docker.langfuse.com/langfuse/langfuse@sha256:4992628a2ba61e49224819c66a7de2aac7a0c7255ee51e1023ee492480ca0a47
+    depends_on: *ready
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      <<: *connection
+      NEXTAUTH_SECRET: ${AUTH_SECRET:?}
+      AUTH_DISABLE_SIGNUP: "true"
+      LANGFUSE_DISABLE_SIGNUP_ONBOARDING: "true"
+      LANGFUSE_INIT_ORG_ID: campusbot-local
+      LANGFUSE_INIT_ORG_NAME: CampusBot Local
+      LANGFUSE_INIT_PROJECT_ID: campusbot
+      LANGFUSE_INIT_PROJECT_NAME: CampusBot
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LF_PUBLIC:?}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LF_SECRET:?}
+      LANGFUSE_INIT_USER_EMAIL: owner@campusbot.local
+      LANGFUSE_INIT_USER_NAME: CampusBot Owner
+      LANGFUSE_INIT_USER_PASSWORD: ${OWNER_PASSWORD:?}
+  langfuse-worker:
+    <<: *local
+    image: docker.langfuse.com/langfuse/langfuse-worker@sha256:870d9eda1a14f7667a13c2078a966a5968e932ac156f23651737d488a7729a85
+    depends_on: *ready
+    environment: *connection
+  postgres:
+    <<: *local
+    image: postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASS:?}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  clickhouse:
+    <<: *local
+    image: clickhouse/clickhouse-server@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CH_PASS:?}
+    volumes: ["ch:/var/lib/clickhouse"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  redis:
+    <<: *local
+    image: redis@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
+    command: ["--requirepass", "${REDIS_PASS:?}", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  minio:
+    <<: *local
+    image: cgr.dev/chainguard/minio@sha256:c20251e189233dc49ed79646784d8ffa01ce5571f9a77754d2a53af0447ab904
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: campusbot
+      MINIO_ROOT_PASSWORD: ${S3_PASS:?}
+    volumes: ["s3:/data"]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+volumes:
+  pg:
+  ch:
+  s3:
+  redis:

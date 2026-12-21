@@ -1,6 +1,7 @@
 """Local directory. Contacts stay out of hosted LLM prompts and version control."""
 
 import re, json
+from backend.tracing import retrieved
 from backend.crawler.crawler import BASE, DATA
 from backend.crawler.dynamic_pages import (
     extract_faculty,
@@ -189,6 +190,7 @@ def directory(q, data, history=None):
             r"\b(all|including|other|standby|assistant)\b", q
         ):
             selected = []
+        retrieved("residence directory", q)
         parts = []
         if "chief" in q or len(selected) > 1:
             parts.append(card(data["chief"]))
@@ -296,6 +298,7 @@ def directory(q, data, history=None):
                 rows = [r for r in rows if "machine learning" in r["areas"].lower()]
     if not rows:
         return
+    retrieved("faculty directory", q)
     label = (
         "Matching"
         if named or "including former" in q

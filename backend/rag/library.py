@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 import json, math, re
+from backend.tracing import retrieved
 from backend.crawler.crawler import DATA
 
 
@@ -202,6 +203,7 @@ class Library:
 
     def lookup(self, q):
         hits = self.search(q)
+        retrieved("site catalogue", q, hits)
         if not hits:
             return None
         result = hits[0]

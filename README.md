@@ -16,6 +16,10 @@ py -3.12 -m venv .venv
 
 Open [the app](http://127.0.0.1:8000/) and ask a question to begin a private guest session. For persistent history, sign in first. The default uses local inference and needs no provider key. On Linux use python3.12, activate the environment with `source .venv/bin/activate` and replace the Windows interpreter paths with `python`.
 
+## Inspect a local question with Langfuse
+
+For optional local monitoring, start Docker Desktop and double-click **Start Langfuse.cmd** before **Start CampusBot.cmd**. Open [Langfuse](http://127.0.0.1:3000/project/campusbot/traces) with the account in .runtime/Langfuse-login.txt. Ask a new question and select **View trace ↗**. See the [monitoring guide](LANGFUSE.md) for retrieval, answer generation, privacy, test instructions and how to turn tracing off.
+
 ## Directory and full-site search
 
 The Desktop installation has the local catalogue. A new clone starts with faculty names, warden assignments, degree facts and the core search index. Published contacts and the full site catalogue stay outside Git. To build them, run the following from the repository root after installing the development requirements.

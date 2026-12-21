@@ -1,6 +1,7 @@
 """Programmes are separate from student rosters and older departmental summaries."""
 
 import json, re
+from backend.tracing import retrieved
 from backend.crawler.crawler import DATA
 from backend.rag.vector_store import normalize_degrees
 
@@ -292,6 +293,8 @@ def answer(question, history):
             )
         ):
             return None
+        if not out:
+            retrieved("programme portals", q)
         out.append(label + " [" + str(len(sources) + 1) + "]\n" + text)
         evidence = original if key != "phd" and kind in {"eligible", "fees"} else text
         sources.append(dict(title=label, url=portal(key), snippet=evidence))

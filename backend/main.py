@@ -18,6 +18,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, ConfigDict
 from backend import database as db, auth, monitor
 from backend.rag.pipeline import RAGPipeline
+from backend.tracing import monitor as traces
 
 ROOT = Path(__file__).resolve().parents[1]
 origin = os.environ.get("APP_ORIGIN", "").rstrip("/")
@@ -34,6 +35,7 @@ log = logging.getLogger("uvicorn.error")
 @asynccontextmanager
 async def lifespan(app):
     db.retention()
+    traces.start()
 
     async def maintenance():
         while True:
@@ -48,6 +50,7 @@ async def lifespan(app):
         yield
     finally:
         job.cancel()
+        traces.close()
 
 
 app = FastAPI(
@@ -156,7 +159,7 @@ def ready():
 
 @app.get("/api/status")
 def status():
-    return pipeline.stats()
+    return {**pipeline.stats(), "local_tracing": traces.active}
 
 
 @app.post("/api/auth/register")
@@ -221,7 +224,7 @@ def owned(session_id: str, user=Depends(auth.get_current_user)):
 def history(chat=Depends(owned), offset: int = Query(0, ge=0, le=100000)):
     return {
         "session": chat,
-        "messages": db.get_session_messages(chat["id"], 50, offset),
+        "messages": traces.annotate(db.get_session_messages(chat["id"], 50, offset)),
     }
 
 
@@ -246,6 +249,7 @@ def rate(message_id: str, body: Vote, user=Depends(auth.get_current_user)):
         message_id,
         int(body.helpful),
     )
+    traces.feedback(message_id, body.helpful)
     return {"status": "saved"}
 
 
@@ -253,42 +257,54 @@ def answer(ref, chat, question):
     start = time.monotonic()
     sid = chat["id"]
     try:
-        previous = db.get_session_messages(sid, 8)
-        result = pipeline.query(question, history=previous)
-        msg = dict(
-            id=str(uuid.uuid4()),
-            role="assistant",
-            content=result["answer"],
-            sources=result["sources"],
-        )
-        with db.transaction() as c:
-            # Serialize writers to this session. Windows wall-clock timestamps can tie.
-            c.execute("UPDATE sessions SET updated_at=? WHERE id=?", (db._now(), sid))
-            last = c.execute(
-                "SELECT COALESCE(MAX(ordinal),0) AS last_pos FROM messages WHERE session_id=?",
-                (sid,),
-            ).fetchone()["last_pos"]
-            for item in [
-                dict(id=str(uuid.uuid4()), role="user", content=question, sources=[]),
-                msg,
-            ]:
-                last += 1
+        with traces.question(
+            ref, sid, question, pipeline.vector_store.version
+        ) as trace:
+            previous = db.get_session_messages(sid, 8)
+            result = pipeline.query(question, history=previous)
+            if trace is not None:
+                trace.update(result=result, end=time.perf_counter_ns())
+            msg = dict(
+                id=str(uuid.uuid4()),
+                role="assistant",
+                content=result["answer"],
+                sources=result["sources"],
+            )
+            with db.transaction() as c:
+                # Serialize writers to this session. Windows wall-clock timestamps can tie.
                 c.execute(
-                    "INSERT INTO messages(id,session_id,role,content,sources_json,created_at,ordinal) VALUES (?,?,?,?,?,?,?)",
-                    (
-                        item["id"],
-                        sid,
-                        item["role"],
-                        item["content"],
-                        json.dumps(item["sources"]),
-                        db._now(),
-                        last,
+                    "UPDATE sessions SET updated_at=? WHERE id=?", (db._now(), sid)
+                )
+                last = c.execute(
+                    "SELECT COALESCE(MAX(ordinal),0) AS last_pos FROM messages WHERE session_id=?",
+                    (sid,),
+                ).fetchone()["last_pos"]
+                for item in [
+                    dict(
+                        id=str(uuid.uuid4()), role="user", content=question, sources=[]
                     ),
-                )
-            if last == 2:
-                c.execute(
-                    "UPDATE sessions SET title=? WHERE id=?", (question[:60], sid)
-                )
+                    msg,
+                ]:
+                    last += 1
+                    c.execute(
+                        "INSERT INTO messages(id,session_id,role,content,sources_json,created_at,ordinal) VALUES (?,?,?,?,?,?,?)",
+                        (
+                            item["id"],
+                            sid,
+                            item["role"],
+                            item["content"],
+                            json.dumps(item["sources"]),
+                            db._now(),
+                            last,
+                        ),
+                    )
+                if last == 2:
+                    c.execute(
+                        "UPDATE sessions SET title=? WHERE id=?", (question[:60], sid)
+                    )
+            if trace is not None:
+                trace["message"] = msg["id"]
+                msg["trace_id"] = ref
         elapsed = round((time.monotonic() - start) * 1000)
         category = "refusal" if result["refused"] else "answer"
         db.record(ref, category, elapsed, result["provider"], result["tokens"])

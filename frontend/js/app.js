@@ -79,6 +79,7 @@ $("profile").onclick=()=>{
 }
 $("privacy").onclick=()=>modal("Your privacy",el("p","Sending your first question starts an isolated guest session. Chats are stored on this server. Guests expire after 12 hours. Registered chats are removed after 30 days of inactivity during maintenance."),
  el("p","Avoid personal details. If a remote model is enabled it may receive your question and relevant excerpts. Voice dictation may use your browser’s speech service."),
+ ...(stats?.local_tracing?[el("p","Local Langfuse records each new question, answer and retrieved excerpts for debugging. Common contact details and secrets are masked. Langfuse stores traces separately until an owner deletes them. Deleting a chat does not remove its traces.")]:[]),
  el("p","Delete a chat from the sidebar, or remove your account using the profile menu."))
 function library(){
  if(!stats)return
@@ -169,6 +170,13 @@ function render(m){
  const actions=el("div",null,"actions"),status=el("span")
  async function vote(helpful){await api("ratings/"+m.id,"POST",{helpful});status.textContent="Feedback saved"}
  actions.append(button("Helpful",()=>vote(true)),button("Not helpful",()=>vote(false)),button("Copy",async()=>{await navigator.clipboard.writeText(m.content);status.textContent="Copied"}),button("Ask again",()=>send(question)),status)
+ if(stats?.local_tracing && /^[a-f0-9]{32}$/.test(m.trace_id)){
+    const trace=el("a","View trace ↗","trace-link")
+    trace.href="http://127.0.0.1:3000/project/campusbot/traces/"+m.trace_id
+    trace.target="_blank";trace.rel="noopener noreferrer"
+    trace.title="Open this question’s retrieval and generation in local Langfuse"
+    actions.append(trace)
+ }
  item.append(actions);return item
 }
 async function send(text){

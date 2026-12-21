@@ -16,6 +16,7 @@ get("refresh").onclick=live
 async function show(){
  const d=await (await fetch("/evaluation.json")).json()
  const current=await (await fetch("/api/status")).json()
+ get("trace-guide").hidden=!current.local_tracing
  get("date").textContent=d.passed+" of "+d.count+" passed · "+new Date(d.tested_at).toLocaleString()+" · "+d.snapshot.mode+" · "+d.snapshot.version+(d.snapshot.version!==current.version?" · Active snapshot has changed":"")
  for(const key of Object.keys(d.groups)){
    const rows=d.cases.filter(c=>c.group===key)

@@ -1,3 +1,4 @@
+from backend.tracing import retrieved
 from backend.rag import directory, programmes, library
 import re
 from typing import Optional
@@ -62,6 +63,7 @@ def packet(answer=REFUSAL, sources=None, provider="local", tokens=0):
 
 
 def fact(title, url, text):
+    retrieved("indexed fact")
     return packet(text, [dict(title=title, url=url, snippet=text)], "local")
 
 
@@ -209,8 +211,10 @@ class RAGPipeline:
     def query(self, user_question, history=None):
         hello = _chitchat_reply(user_question)
         if hello:
+            retrieved("small talk")
             return packet(hello, provider="chitchat")
         q = resolve(user_question.strip(), history)
+        retrieved("routing", q)
         if UNTRUSTED.search(q) or re.search(
             r"\b(?:password|api key|private key|predict|forecast|personal (?:data|details|contact|information|number|phone|email|address)|otp)\b",
             q,
@@ -336,6 +340,7 @@ class RAGPipeline:
             "details",
         }
         if not terms:
+            retrieved("no search terms", q, [])
             return packet()
         for hit in hits:
             body = hit["text"]
@@ -389,6 +394,9 @@ class RAGPipeline:
             extra = self.library.lookup(q)
             if extra and extra[1][0]["coverage"] >= 0.85:
                 return packet(*extra)
+        retrieved(
+            "hybrid search" if self.vector_store.semantic else "lexical search", q, hits
+        )
         selected, provider, tokens = self.llm.select(q, evidence[:4])
         if not selected:
             return packet(provider=provider, tokens=tokens)
