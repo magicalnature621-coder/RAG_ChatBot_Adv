@@ -136,12 +136,14 @@ class LLMProvider:
         if self.blocked.get("groq", 0) > time.monotonic():
             return dict(fallback, fallback_reason="cooldown")
         try:
-            if not self._reserve(
-                len(prompt.encode()) + len(groq.POLICY.encode()) + 1600
-            ):
+            reserved = len(prompt.encode()) + len(groq.POLICY.encode()) + 1600
+            window = int(time.time()) // 86400
+            if not self._reserve(reserved):
                 return dict(fallback, fallback_reason="daily budget")
             model = os.getenv("GROQ_MODEL", MODELS["groq"])
-            raw, units = groq.request(key, model, prompt)
+            raw, units = self._completion(key, model, prompt)
+            if window == int(time.time()) // 86400:
+                db.reconcile_tokens(window, reserved, units)
         except Exception as e:
             log.warning("provider=groq state=failed type=%s", type(e).__name__)
             self.blocked["groq"] = time.monotonic() + 45
@@ -149,8 +151,17 @@ class LLMProvider:
             if isinstance(e, httpx.HTTPStatusError):
                 reason = f"Groq HTTP {e.response.status_code}"
             return dict(fallback, fallback_reason=reason)
+        return self._render(raw, units, sources, fallback, require_all, prompt)
+
+    def _completion(self, key, model, prompt):
+        return groq.request(key, model, prompt)
+
+    @staticmethod
+    def _render(raw, units, sources, fallback, require_all, prompt):
         try:
-            answer, cited = groq.validate(raw, sources, require_all)
+            answer, cited = groq.validate(
+                raw, sources, require_all, json.loads(prompt)["question"]
+            )
         except (ValueError, KeyError, TypeError, AttributeError):
             log.info("provider=groq state=unverified")
             return dict(

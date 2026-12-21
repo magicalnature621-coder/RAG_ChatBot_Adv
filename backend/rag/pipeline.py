@@ -236,6 +236,15 @@ class RAGPipeline:
         if self.library.targeted(user_question) and not UNTRUSTED.search(user_question):
             quote = self.library.lookup(user_question)
             if quote:
+                # Rewriting exact quotations changes neighbouring words. Link indexes
+                # need their original labels and URLs, which generation cannot return.
+                hit = quote[1][0]
+                if hit.get("matched") or (
+                    hit.get("title_match")
+                    and "https://" in hit["snippet"]
+                    and len(self.library.docs[hit["url"]]["text"].split()) <= 35
+                ):
+                    return packet(*quote)
                 return compose(packet(*quote))
             if library.phrases(user_question):
                 return packet()

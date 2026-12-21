@@ -169,6 +169,32 @@ def phd_excerpt(kind, text, q):
     return text
 
 
+def programme_levels(row, q):
+    """Resolve exit points from the programme timeline and published exit options."""
+    levels = re.findall(
+        r"(BCA|MCA|Integrated M\.Tech)\.?\s+level\s*\((SEM [IVX]+) through (SEM [IVX]+)\)",
+        row["duration"],
+        re.I,
+    )
+    if len(levels) != 3 or not re.search(
+        "BCA and MCA exit options", row["subjects"], re.I
+    ):
+        return None
+    selected = [
+        level
+        for level in levels
+        if re.search(r"\b" + level[0].lower() + r"\b", q)
+        and level[0].lower() in {"bca", "mca"}
+    ]
+    lines = []
+    for degree, start, end in selected or levels:
+        label = degree + (
+            " exit option" if degree.lower() in {"bca", "mca"} else " degree"
+        )
+        lines.append(f"{label} — {start} through {end}.")
+    return "\n".join(lines)
+
+
 def answer(question, history):
     q = question.lower()
     which = keys(q)
@@ -227,7 +253,13 @@ def answer(question, history):
             kind = "subjects"
         text = row.get(kind)
         original = text
-        if key == "phd":
+        if (
+            key == "imtech"
+            and kind in {"duration", "subjects"}
+            and re.search(r"\b(?:bca|mca|exits?|levels?|stages?|degrees)\b", q)
+        ):
+            text = programme_levels(row, q) or text
+        elif key == "phd":
             text = phd_excerpt(kind, text, q)
             matches = []
             for pattern, subject in [

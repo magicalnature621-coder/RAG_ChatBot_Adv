@@ -2,10 +2,8 @@
 (async function () {
   const el=id=>document.getElementById("ragas-"+id)
   const metrics=[
-    ["precision","Context precision"],
-    ["recall","Context recall"],
-    ["similarity","Semantic similarity"],
-    ["presence","Answer fact coverage"],
+    ["precision","Context precision"], ["recall","Context recall"],
+    ["similarity","Semantic similarity"], ["presence","Exact phrase coverage"],
     ["evidence","Evidence coverage"]
   ]
   function add(parent,tag,text=""){
@@ -14,22 +12,66 @@
     parent.append(child)
     return child
   }
-  const format=(k,v)=>k==="similarity"?v.toFixed(3):(v*100).toFixed(2)+"%"
+  const count=n=>n.toLocaleString("en-US")
+  const format=(k,v)=>k.startsWith("missing")?count(v):k==="similarity"?v.toFixed(5):(v*100).toFixed(3)+"%"
+  function change(k,a,b){
+    const d=b-a
+    if(k.startsWith("missing"))return (d>0?"+":"")+d
+    return (d>0?"+":"")+(k==="similarity"?d.toFixed(5):(d*100).toFixed(3)+" pp")
+  }
+  async function load(url){
+    const res=await fetch(url,{cache:"no-store"})
+    return res.ok?res.json():null
+  }
   try{
-    const res=await fetch("/ragas.json",{cache:"no-store"})
-    if(!res.ok)throw Error("No saved RAGAS run")
-    const data=await res.json()
-    const group=el("group"),page=el("page")
+    const [data,trial]=await Promise.all([load("/ragas.json"),load("/ragas-groq.json").catch(()=>null)])
+    if(!data)throw Error("Missing evaluation")
+    const paired=trial&&["benchmark","version","encoder","ragas"].every(k=>trial[k]===data[k])&&
+      trial.previous_run===data.run&&trial.total.all.final.n===data.total.n
+    const group=el("group"),page=el("page"),route=el("route")
+    const amount=(slice,k)=>slice[k]?.final.n||0
+    function compare(slice){
+      const columns=paired?["Metric","Previous local","First run","After fixes","Change vs local"]:["Metric","Original","Local"]
+      el("head").replaceChildren()
+      for(const title of columns)add(el("head"),"th",title).scope="col"
+      el("deltas").replaceChildren()
+      for(const [key,label] of [...metrics,["missing_source","Missing required page"],["missing_fact","Missing answer phrase"],["missing_evidence","Missing evidence"]]){
+        const tr=add(el("deltas"),"tr")
+        add(tr,"td",label)
+        for(const row of paired?[slice.local,slice.trial,slice.final]:[data.before,data.total]){
+          add(tr,"td",format(key,row[key]))
+        }
+        if(paired){
+          const a=slice.local[key],b=slice.final[key]
+          const cell=add(tr,"td",change(key,a,b))
+          if(a!==b)cell.className=(key.startsWith("missing")?b<a:b>a)?"gain":"loss"
+        }
+      }
+      el("caption").textContent=paired?
+        "Each column uses the same "+count(slice.final.n)+" question IDs. Changes in percentages are in percentage points (pp). Similarity uses a 0 to 1 scale.":
+        "Original and updated local scores for the full set."
+    }
     function render(){
-      const row=data.pages[page.value]||data.groups[group.value]||data.total
-      el("count").textContent=row.n.toLocaleString()+" questions · "+(page.value||group.selectedOptions[0].text)
+      const label=page.value||group.selectedOptions[0].text
+      const subset=paired&&(trial.pages[page.value]||trial.groups[group.value]||trial.total)
+      if(paired){
+        for(const opt of route.options)opt.disabled=!subset[opt.value]
+        if(!subset[route.value])route.value="all"
+      }
+      const slice=paired&&subset[route.value]
+      const row=paired?slice.final:data.pages[page.value]||data.groups[group.value]||data.total
+      el("count").textContent=count(row.n)+(row.n===1?" question":" questions")+(group.value||page.value?" · "+label:"")+
+        (paired?" · "+route.selectedOptions[0].text:"")
       el("scores").replaceChildren()
-      for(const [key,label] of metrics){
+      for(const [key,title] of metrics){
         const box=add(el("scores"),"section")
         add(box,"strong",format(key,row[key]))
-        box.append(label)
+        box.append(title)
       }
-      el("gaps").textContent=row.missing_source+" missing required pages · "+row.extra_source+" with additional citations · "+row.missing_fact+" with missing answer facts · "+row.missing_evidence+" with missing evidence"
+      el("gaps").textContent=row.missing_source+" missing required pages · "+row.extra_source+
+        " with additional citations · "+row.missing_fact+" missing expected answer phrases · "+row.missing_evidence+" missing evidence"
+      el("comparison").hidden=!paired&&(!data.before||!!page.value||!!group.value)
+      if(!el("comparison").hidden)compare(slice)
     }
     function pages(){
       page.replaceChildren()
@@ -39,20 +81,25 @@
       }
       render()
     }
+    if(paired){
+      const t=trial.total
+      el("method").textContent="Groq GPT-OSS-120B generated "+count(amount(t,"groq"))+" answers. CampusBot handled "+
+        count(amount(t,"local"))+" locally by design. Validation fallbacks · "+count(amount(t,"fallback"))+
+        ". Choose “Generated by Groq” to compare only model answers."
+      el("mix").textContent="First run · "+trial.initial_generated+" Groq answers and "+trial.initial_rejected+
+        " rejected drafts. Final run · "+trial.replayed+" previously recorded model responses rechecked against the same prompts and "+
+        trial.live+" new calls. Quoted excerpts, directory records and link lists are returned directly. A fallback counts as a local answer."
+      for(const id of ["method","route-label","mix"])el(id).hidden=false
+    }
     group.onchange=pages
     page.onchange=render
+    route.onchange=render
     pages()
-    if(data.before){
-      for(const [key,label] of [...metrics,["missing_evidence","Questions missing evidence"]]){
-        const tr=add(el("deltas"),"tr")
-        add(tr,"td",label)
-        for(const row of [data.before,data.total])add(tr,"td",key==="missing_evidence"?row[key]:format(key,row[key]))
-      }
-      el("comparison").hidden=false
-    }
     el("content").hidden=false
-    el("status").textContent="RAGAS "+data.ragas+" · "+data.total.n.toLocaleString()+" questions across "+Object.keys(data.pages).length+" pages · Local MiniLM · "+new Date(data.run).toLocaleString()
-    const site=await fetch("/site-evaluation.json").then(r=>r.ok?r.json():null).catch(()=>null)
+    el("status").textContent="RAGAS "+data.ragas+" · "+count(data.total.n)+" questions across "+Object.keys(data.pages).length+" pages · "+
+      (paired?"Groq + local":"Local")+" · "+new Date(paired?trial.run:data.run).toLocaleString()
+    if(trial&&!paired)el("status").append(" · Groq comparison unavailable for this snapshot.")
+    const site=await load("/site-evaluation.json").catch(()=>null)
     if(site&&site.version!==data.version)el("status").append(" · The site snapshot has changed since this run.")
   }catch{
     el("status").textContent="No complete RAGAS report is available for this installation."

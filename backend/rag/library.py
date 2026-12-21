@@ -49,6 +49,29 @@ def quote_context(text, phrase):
     return prefix + "\n\n…\n\n".join(text[a:b].strip() for a, b in spans)
 
 
+def notice_date(question, text):
+    """Preserve the field name when the only date belongs to a tender deadline."""
+    if re.search("extend|extension|column|header", question, re.I):
+        return None
+    if not re.search(r"\b(?:date|when|deadline)\b", question, re.I):
+        return None
+    rows = [
+        [cell.strip() for cell in line.split("|")]
+        for line in text.splitlines()
+        if "|" in line
+    ]
+    if len(rows) != 2 or len(rows[1]) < 2:
+        return None
+    header, record = rows
+    if [x.casefold() for x in header[:2]] != ["title", "last date"]:
+        return None
+    if not re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", record[1]) or any(
+        re.search(r"\d{1,2}/\d{1,2}/\d{4}", c) for c in record[2:]
+    ):
+        return None
+    return f"{record[0]} — Last date for submissions {record[1]}."
+
+
 def short_answer(q, text):
     """Preserve row boundaries and prefer the most relevant item on compact link pages."""
     lines = list(
@@ -227,7 +250,11 @@ class Library:
             and " page" in q.lower()
             and len(text.split()) <= 35
         ):
-            answer = short_answer(q, text)
+            dated = notice_date(q, text)
+            if dated:
+                answer = result["snippet"] = dated
+            else:
+                answer = short_answer(q, text)
         return answer + " [1]", [result]
 
     def targeted(self, q):

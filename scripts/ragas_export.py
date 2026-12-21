@@ -99,7 +99,6 @@ def vectors(rows):
 
 
 def run(label):
-    import numpy as np
 
     OUT.mkdir(exist_ok=True)
     bench = freeze()
@@ -126,6 +125,12 @@ def run(label):
                 ms=elapsed,
             )
         )
+    save_export(label, bench, rows)
+
+
+def save_export(label, bench, rows):
+    import numpy as np
+
     dest = OUT / label
     dest.mkdir(exist_ok=True)
     print(label, len(rows), "responses", flush=True)

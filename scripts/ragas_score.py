@@ -77,6 +77,77 @@ def summarize(rows):
     )
 
 
+def compare_runs(report, scores, rows):
+    """Pair by immutable question ID and compare the same cases within every slice."""
+    previous = read(OUT / "current" / "scores.json")
+    trial = read(OUT / "groq-initial" / "scores.json")
+    old_answers = read(OUT / "current" / "answers.json")
+    trial_answers = read(OUT / "groq-initial" / "answers.json")
+    for other in [previous, trial]:
+        if any(
+            other[k] != report[k] for k in ("benchmark", "version", "encoder", "ragas")
+        ):
+            raise ValueError(
+                "RAGAS comparison needs a matching dataset, scorer and encoder"
+            )
+    pairs = []
+    for i, (prev, first, final, old, attempt, answer) in enumerate(
+        zip(
+            previous["scores"],
+            trial["scores"],
+            scores,
+            old_answers,
+            trial_answers,
+            rows,
+            strict=True,
+        ),
+        1,
+    ):
+        if any(
+            r["id"] != i or r["slug"] != final["slug"] or r["kind"] != final["kind"]
+            for r in [prev, first, final, old, attempt, answer]
+        ):
+            raise ValueError("Mismatched question IDs")
+        if any(
+            r["question"] != answer["question"] or r["reference"] != answer["reference"]
+            for r in [old, attempt]
+        ):
+            raise ValueError("Reference changed")
+        pairs.append((prev, first, final, answer))
+
+    def matched(items):
+        groups = {}
+        for route in ("all", "groq", "fallback", "local"):
+            subset = [p for p in items if route == "all" or p[3]["provider"] == route]
+            if not subset:
+                continue
+            groups[route] = {
+                name: summarize([p[n] for p in subset])
+                for n, name in enumerate(("local", "trial", "final"))
+            }
+        return groups
+
+    def split(key):
+        groups = {}
+        for item in pairs:
+            groups.setdefault(item[2][key], []).append(item)
+        return {name: matched(group) for name, group in groups.items()}
+
+    return dict(
+        **{k: report[k] for k in ("run", "benchmark", "version", "encoder", "ragas")},
+        previous_run=previous["run"],
+        initial_run=trial["run"],
+        total=matched(pairs),
+        groups=split("kind"),
+        pages=split("slug"),
+        token_usage=sum(r["tokens"] for r in rows),
+        replayed=sum(r["origin"] == "replay" for r in rows),
+        live=sum(r["origin"] == "live" for r in rows),
+        initial_rejected=sum(r["provider"] == "fallback" for r in trial_answers),
+        initial_generated=sum(r["provider"] == "groq" for r in trial_answers),
+    )
+
+
 async def evaluate(label):
     dest = OUT / label
     rows = read(dest / "answers.json")
@@ -156,6 +227,9 @@ async def evaluate(label):
     save(dest / "scores.json", dict(**report, scores=scores))
     print(label, report["total"])
     print(groups)
+    if label == "groq":
+        comparison = compare_runs(report, scores, rows)
+        save(ROOT / "frontend" / "ragas-groq.json", comparison)
     if label == "current":
         before = OUT / "baseline" / "scores.json"
         if before.exists():
@@ -170,5 +244,7 @@ async def evaluate(label):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("label", choices=["baseline", "current"])
+    parser.add_argument(
+        "label", choices=["baseline", "current", "groq-initial", "groq"]
+    )
     asyncio.run(evaluate(parser.parse_args().label))

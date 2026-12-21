@@ -14,7 +14,7 @@ KEY_FILE = Path(__file__).resolve().parents[2] / ".runtime" / "groq.env"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 LOCAL_ONLY = re.compile(
     r"\b(?:fees?|tuition|costs?|payments?|price|stipends?|scholarships?|charges?|"
-    r"eligib\w*|deadline\w*|cutoffs?|placements?|salary|ctc|job offers?|lpa|"
+    r"eligib\w*|who can apply|can i apply|minimum marks|qualifications?|deadline\w*|cutoffs?|placements?|salary|ctc|job offers?|lpa|"
     r"faculty|wardens?|professors?|cabin\w*|contacts?|phones?|emails?|credits?)\b",
     re.I,
 )
@@ -99,7 +99,19 @@ def prompt_for(question, sources):
             if _FINTECH.search(question):
                 return None
             passage["text"] = _FAQ_NOTE.sub("", passage["text"])
-    prompt = json.dumps({"question": question, "sources": passages}, ensure_ascii=False)
+    content = {"question": question, "sources": passages}
+    if any(s["text"].count("exit option — SEM") > 1 for s in passages):
+        content["format"] = (
+            "This is a progression through multiple levels. Include every line of the "
+            "timeline in order, preserving all exit options and each SEM range verbatim. "
+            "Do not answer with only the final level."
+        )
+    if any("Last date for submissions" in s["text"] for s in passages):
+        content["format"] = (
+            "The date is the submission deadline for a notice. State the notice "
+            "title and use the exact label 'last date for submissions' before the date."
+        )
+    prompt = json.dumps(content, ensure_ascii=False)
     return prompt if len(prompt.encode()) <= 6000 else None
 
 
@@ -144,7 +156,30 @@ def numbers(text):
     return digits.union(words)
 
 
-def validate(raw, sources, require_all):
+def _label(text):
+    """Match catalogue labels across ampersands, Unicode dashes and articles."""
+    words = re.findall(r"\w+", text.casefold().replace("&", " and "))
+    return " " + " ".join(w for w in words if w not in {"a", "an", "the"}) + " "
+
+
+def _requested_items(items, question):
+    # A focused question can be answered without reciting the entire list.
+    q = _label(question)
+    if not q.strip() or re.search(r"\b(all|list|other|every|compare|both)\b", q):
+        return items
+    matches = []
+    for item in items:
+        words = _label(item).split()
+        if any(
+            f" {a} {b} " in q
+            for a, b in zip(words, words[1:])
+            if a != "and" and b != "and"
+        ):
+            matches.append(item)
+    return matches if len(matches) == 1 else items
+
+
+def validate(raw, sources, require_all, question=""):
     """Reject broken citations and obvious unsupported edits. Not a truth proof."""
     parts = json.loads(raw)["parts"]
     if not isinstance(parts, list) or not 1 <= len(parts) <= len(sources):
@@ -169,18 +204,52 @@ def validate(raw, sources, require_all):
         ):
             raise ValueError("Unverified details")
         words = set(re.findall(r"[a-z]{4,}", text.lower()))
+        # Function words in a longer grammatical variant are not new facts.
+        words -= {
+            "that",
+            "this",
+            "these",
+            "those",
+            "which",
+            "from",
+            "with",
+            "have",
+            "there",
+        }
         shared = words.intersection(re.findall(r"[a-z]{4,}", evidence.lower()))
         if not shared or len(shared) < len(words) * 0.45:
             raise ValueError("Insufficient evidence overlap")
-        normalized = " ".join(text.casefold().split())
-        for item in re.findall(r"^•\s*(.+)$", evidence, re.M):
-            if " ".join(item.casefold().split()) not in normalized:
-                raise ValueError("Missing programme")
+        if "Last date for submissions" in evidence and (
+            not re.search(
+                r"\b(last date|deadline|due date|submit|submissions?)\b", text, re.I
+            )
+            or re.search(r"\bpurchase date\b", text, re.I)
+            or not numbers(evidence) <= numbers(text)
+        ):
+            raise ValueError("Unverified tender deadline")
+        # A matching total duration does not prove the intermediate exits.
+        for name, start, end in re.findall(
+            r"^(BCA|MCA|Integrated M\.Tech) (?:exit option|degree) — SEM ([IVX]+) through SEM ([IVX]+)",
+            evidence,
+            re.M,
+        ):
+            clause = re.search(re.escape(name) + r"\b[^.\n;]*", text, re.I)
+            if (
+                not clause
+                or not re.search(rf"\b{start}\b.*?\b{end}\b", clause.group(), re.I)
+                or (name in {"BCA", "MCA"} and "exit" not in text.lower())
+            ):
+                raise ValueError("Incomplete degree progression")
+        items = re.findall(r"^•\s*(.+)$", evidence, re.M)
+        required = _requested_items(items, question)
+        if any(_label(item) not in _label(text) for item in required):
+            raise ValueError("Missing programme")
         note = _FAQ_NOTE.search(evidence)
         if note:
             if _FINTECH.search(text):
                 raise ValueError("Unconfirmed programme in course list")
-            text += "\n\n" + note.group()
+            if required == items:
+                text += "\n\n" + note.group()
         elif _FINTECH.search(text) and not _FINTECH.search(evidence):
             raise ValueError("Unsupported programme")
         cited.append(source)

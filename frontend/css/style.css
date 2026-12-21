@@ -70,3 +70,13 @@ dialog p,dialog label{display:block;color:#53675f;font-size:14px;margin:12px 0}d
 #trace-guide p{margin-top:10px}
 #trace-guide b{color:#193d34}
 #trace-guide a{text-underline-offset:3px}
+
+#ragas-method{background:#edf3e6;border-left:3px solid var(--green);padding:12px 16px;margin-top:12px;color:#234a3d}
+#ragas-count{font-weight:600;color:#193d34}
+#ragas-comparison .table-wrap{margin:8px 0}
+#ragas-comparison th:not(:first-child),#ragas-comparison td:not(:first-child){white-space:nowrap}
+#ragas-comparison th:first-child,#ragas-comparison td:first-child{min-width:122px}
+#ragas-comparison td:nth-child(4){font-weight:650;color:#154b39}
+#ragas-comparison .gain{color:#17613e}
+#ragas-comparison .loss{color:#913f0b}
+#ragas-gaps{margin:12px 0}

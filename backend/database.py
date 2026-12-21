@@ -209,6 +209,19 @@ def execute(sql, *params):
         return conn.execute(sql, params).rowcount
 
 
+def reconcile_tokens(window, reserved, actual):
+    """Release unused estimated tokens only in the original daily bucket."""
+    if not (0 < actual < reserved):
+        return
+    key = hashlib.sha256(f"remote-budget/{window}".encode()).hexdigest()
+    execute(
+        "UPDATE limits SET amount=amount-? WHERE bucket=? AND amount>=?",
+        reserved - actual,
+        key,
+        reserved,
+    )
+
+
 def spend(name, seconds, limit, amount=1):
     # One conditional statement handles races across worker processes.
     if amount < 1 or amount > limit:
