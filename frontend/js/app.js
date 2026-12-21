@@ -190,7 +190,10 @@ async function send(text){
    if(control.signal.aborted)return
    if(!sid)sid=(await api("sessions","POST",{})).session.id
    const result=await api("sessions/"+sid+"/message","POST",{content:text},true)
-   if(!control.signal.aborted){$("chat").append(render(result.message));down();say(result.provider==="fallback"?"Remote service unavailable. Showing a local excerpt.":"")}
+   if(!control.signal.aborted){
+     $("chat").append(render(result.message));down()
+     say(result.provider==="fallback"?"Using a local answer because a verified remote answer was unavailable.":result.provider==="groq"?"Answered with Groq":"")
+   }
  }finally{
    busy=null;$("send").replaceChildren(icon("up"));$("send").setAttribute("aria-label","Send question")
    await list()
@@ -214,7 +217,7 @@ $("voice").hidden=!Speech
 $("voice").onclick=()=>{const rec=new Speech();rec.lang="en-IN";rec.onresult=e=>{$("input").value=e.results[0][0].transcript.slice(0,1200);resize();say("")};rec.onerror=()=>say("Voice input unavailable. Please type instead.");rec.start();say("Listening…")}
 ideas()
 run(async()=>{
- stats=await api("status");$("mode").textContent=stats.provider==="local"?"Local search":stats.provider
+ stats=await api("status");$("mode").textContent=stats.provider==="local"?"Local search":stats.provider==="groq"?"Groq configured":stats.provider
  try{user=(await api("auth/me")).user}catch(e){if(e.status!==401)throw e}
  await list()
 })

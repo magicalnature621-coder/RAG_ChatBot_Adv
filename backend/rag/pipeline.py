@@ -1,5 +1,5 @@
 from backend.tracing import retrieved
-from backend.rag import directory, programmes, library
+from backend.rag import directory, programmes, library, groq
 import re
 from typing import Optional
 from backend.rag.vector_store import VectorStore, tokenize_cleaned, normalize_degrees
@@ -220,6 +220,11 @@ class RAGPipeline:
             q,
         ):
             return packet()
+        key = groq.key()
+
+        def compose(local, candidates=None):
+            return self.llm.generate(key, q, local, candidates)
+
         if (
             not library.phrases(user_question)
             and programmes.keys(user_question)
@@ -227,17 +232,17 @@ class RAGPipeline:
         ):
             programme = programmes.answer(user_question, history)
             if programme:
-                return packet(*programme)
+                return compose(packet(*programme))
         if self.library.targeted(user_question) and not UNTRUSTED.search(user_question):
             quote = self.library.lookup(user_question)
             if quote:
-                return packet(*quote)
+                return compose(packet(*quote))
             if library.phrases(user_question):
                 return packet()
         if history and not programmes.keys(user_question):
             programme = programmes.answer(user_question, history)
             if programme:
-                return packet(*programme)
+                return compose(packet(*programme))
         entry = directory.directory(user_question.lower(), self.directory, history)
         if entry:
             return packet(*entry)
@@ -286,7 +291,9 @@ class RAGPipeline:
                     None,
                 )
                 if source:
-                    return fact(source["title"], source["source_url"], source["text"])
+                    return compose(
+                        fact(source["title"], source["source_url"], source["text"])
+                    )
         if (
             "btech" in q
             and re.search(
@@ -393,11 +400,14 @@ class RAGPipeline:
         ):
             extra = self.library.lookup(q)
             if extra and extra[1][0]["coverage"] >= 0.85:
-                return packet(*extra)
+                return compose(packet(*extra))
         retrieved(
             "hybrid search" if self.vector_store.semantic else "lexical search", q, hits
         )
-        selected, provider, tokens = self.llm.select(q, evidence[:4])
+        if key:
+            selected, provider, tokens = evidence[:4], "local", 0
+        else:
+            selected, provider, tokens = self.llm.select(q, evidence[:4])
         if not selected:
             return packet(provider=provider, tokens=tokens)
         sources = [
@@ -409,6 +419,9 @@ class RAGPipeline:
             )
             for x in selected
         ]
+        if key:
+            local = packet(sources[0]["snippet"] + " [1]", sources[:1])
+            return compose(local, sources)
         return packet(
             "\n\n".join(f"{c['snippet']} [{i}]" for i, c in enumerate(sources, 1)),
             sources,

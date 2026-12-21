@@ -16,6 +16,17 @@ py -3.12 -m venv .venv
 
 Open [the app](http://127.0.0.1:8000/) and ask a question to begin a private guest session. For persistent history, sign in first. The default uses local inference and needs no provider key. On Linux use python3.12, activate the environment with `source .venv/bin/activate` and replace the Windows interpreter paths with `python`.
 
+## Use Groq on the Desktop preview
+
+1. Create a key in the [Groq Console](https://console.groq.com/keys). Double-click **Configure Groq.cmd** in the project folder. It opens `.runtime/groq.env` in Notepad.
+2. Paste the key immediately after `GROQ_API_KEY=` on one line, save and close Notepad. Treat this local plaintext file as a password. It is excluded from Git and the frontend. Never paste the key into chat or a support ticket.
+3. Start **Start CampusBot.cmd** if needed. If CampusBot is already running, refresh [the local chat](http://127.0.0.1:8000/). **Groq configured** means a key is present. Ask “How long is the M.Tech programme?” and look for **Answered with Groq** to verify a successful response. In Langfuse, open **Generation → Metadata** to inspect the provider, token count or fallback_reason. A 401 indicates an authentication problem. A 429 indicates rate limiting. Allow 45 seconds for the provider cooldown after an API error.
+4. To disable Groq, clear the value after the equals sign and save. The local preview checks this file on each new question. An explicit LLM_PROVIDER environment setting takes precedence, including LLM_PROVIDER=local.
+
+When enabled, eligible questions and selected source excerpts go to Groq's GPT-OSS-120B. The app skips obvious secrets and contact details, but filters can miss personal data. Avoid private information. Directory cards, placement statistics and fee tables stay local. The backend adds citations from the supplied records and checks for unsupported numbers, missing programme names and low word overlap. These checks cannot guarantee factual accuracy. Errors or validation failures use the existing local answer. The defaults limit remote requests to 100 per day and reserve an estimated daily budget of 200,000 tokens. Provider limits may be lower.
+
+The saved RAGAS results and command-line evaluations use the local pipeline. They do not measure the quality of generated Groq answers.
+
 ## Inspect a local question with Langfuse
 
 For optional local monitoring, start Docker Desktop and double-click **Start Langfuse.cmd** before **Start CampusBot.cmd**. Open [Langfuse](http://127.0.0.1:3000/project/campusbot/traces) with the account in .runtime/Langfuse-login.txt. Ask a new question and select **View trace ↗**. See the [monitoring guide](LANGFUSE.md) for retrieval, answer generation, privacy, test instructions and how to turn tracing off.
@@ -73,13 +84,13 @@ For another comparison, capture both commands with the label **baseline** before
 | 4. Ingestion | Fragile table extraction, repeated contact lists, partial failures | A separate browser job collects 19 selected pages plus two structured sources. Table columns retain years, directory entries distinguish former staff and a failed candidate is rejected. |
 | 5. Search | Token hashing, keyword boosts and fixed windows | BM25 and [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) retrieve candidates. A [cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) reranks up to 12. Short headings and table lines guide chunking. Document vectors are cached by content and model revision. |
 | 6. Answers | Returned links could include unused passages | Structured questions use labelled records. Other responses quote selected passages and cite only those passages. Follow-ups reuse recent subjects and years. Weak evidence can trigger refusal. |
-| 7. Model safety | Unrestricted prose, provider errors displayed and long sequential timeouts | Local evidence is the default. Optional cloud models select excerpt IDs from a short list. Their raw output never renders. A 16-second wait limit, cooldown and local fallback contain provider failures. |
+| 7. Model safety | Unrestricted prose, provider errors displayed and long sequential timeouts | Local evidence is the default. Groq can compose cited answers. Other providers select excerpt IDs. A 16-second wait limit, cooldown and local fallback contain provider failures. |
 | 8. Database | Unbounded history reads and new connections per query | Paginated history, bounded context, transactional message pairs, indexes and a PostgreSQL connection pool. SQLite is for development. |
 | 9. Interface | External scripts and limited user controls | Self-hosted UI, responsive sidebar, progress updates, stop waiting, ask again, copy, voting, account and conversation deletion. Speech input depends on the browser. |
 | 10. Quality | No repeatable answer benchmark | Frozen placement facts, source and excerpt checks, unknown questions, database tests, a small concurrent smoke test and CI. |
 | 11. Operations | No request-level visibility | Health and readiness endpoints, request IDs, outcome and latency metrics, a saved report and an administrator dashboard. |
 
-The project favors extractive responses. Free-form synthesis and token-by-token model output are disabled. Stopping a request in the browser stops waiting for it. Work already running can still finish and save. Search targets English. Broad multilingual support and OCR are outside the tested scope.
+Local responses use templates or source excerpts. Optional Groq answers are validated before display. The app does not stream partial model text. Stopping a request in the browser stops waiting for it. Work already running can still finish and save. Search targets English. Broad multilingual support and OCR are outside the tested scope.
 
 ## Evaluation
 

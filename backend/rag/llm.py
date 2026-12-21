@@ -1,5 +1,6 @@
-"""Optional, bounded evidence selection. Only verbatim source text can reach the user."""
+"""Budgeted remote generation and evidence selection with a local fallback."""
 
+import concurrent.futures
 import json
 import os
 import time
@@ -7,6 +8,7 @@ import logging
 import threading
 import httpx
 from backend import database as db
+from backend.rag import groq
 from backend.crawler.crawler import clean
 
 ORDER = ("groq", "gemini", "openai")
@@ -38,6 +40,8 @@ class LLMProvider:
         ]
 
     def get_active_provider(self):
+        if groq.key():
+            return "groq"
         return next(iter(self._candidate_providers()), "local")
 
     def _call(self, provider, prompt, timeout):
@@ -87,18 +91,84 @@ class LLMProvider:
         options = self._candidate_providers()
         if not options or not passages:
             return passages[:1], "local", 0
-        if not self.slots.acquire(False):
-            return passages[:1], "fallback", 0
-        try:
-            import concurrent.futures
+        return self._limited(
+            (passages[:1], "fallback", 0), self._bounded, query, passages, options
+        )
 
-            pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-            future = pool.submit(self._bounded, query, passages, options)
-            future.add_done_callback(lambda _: self.slots.release())
+    def _limited(self, fallback, task, *args):
+        if not self.slots.acquire(False):
+            return fallback
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        try:
+            future = pool.submit(task, *args)
+        except Exception:
+            self.slots.release()
+            return fallback
+        finally:
             pool.shutdown(wait=False)
+        future.add_done_callback(lambda _: self.slots.release())
+        try:
             return future.result(timeout=16)
         except concurrent.futures.TimeoutError:
-            return passages[:1], "fallback", 0
+            return fallback
+
+    @staticmethod
+    def _reserve(cost):
+        return db.spend(
+            "remote", 86400, int(os.getenv("DAILY_REMOTE_CALLS", "100"))
+        ) and db.spend(
+            "remote-budget", 86400, int(os.getenv("DAILY_TOKEN_BUDGET", "200000")), cost
+        )
+
+    def generate(self, key, question, local, candidates=None):
+        if not key:
+            return local
+        sources = candidates or local["sources"]
+        prompt = groq.prompt_for(question, sources)
+        if not prompt:
+            return local
+        fallback = dict(local, provider="fallback", fallback_reason="busy or timeout")
+        return self._limited(
+            fallback, self._generate, key, prompt, sources, fallback, candidates is None
+        )
+
+    def _generate(self, key, prompt, sources, fallback, require_all):
+        if self.blocked.get("groq", 0) > time.monotonic():
+            return dict(fallback, fallback_reason="cooldown")
+        try:
+            if not self._reserve(
+                len(prompt.encode()) + len(groq.POLICY.encode()) + 1600
+            ):
+                return dict(fallback, fallback_reason="daily budget")
+            model = os.getenv("GROQ_MODEL", MODELS["groq"])
+            raw, units = groq.request(key, model, prompt)
+        except Exception as e:
+            log.warning("provider=groq state=failed type=%s", type(e).__name__)
+            self.blocked["groq"] = time.monotonic() + 45
+            reason = type(e).__name__
+            if isinstance(e, httpx.HTTPStatusError):
+                reason = f"Groq HTTP {e.response.status_code}"
+            return dict(fallback, fallback_reason=reason)
+        try:
+            answer, cited = groq.validate(raw, sources, require_all)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            log.info("provider=groq state=unverified")
+            return dict(
+                fallback,
+                tokens=units,
+                fallback_reason="answer validation",
+                generation_sources=sources,
+            )
+        return dict(
+            fallback,
+            fallback_reason="",
+            answer=answer,
+            sources=cited,
+            provider="groq",
+            tokens=units,
+            method="grounded answer generation",
+            generation_sources=sources,
+        )
 
     def _bounded(self, query, passages, options):
         deadline = time.monotonic() + 15
@@ -114,16 +184,7 @@ class LLMProvider:
             if remaining < 1 or self.blocked.get(name, 0) > time.monotonic():
                 continue
             # Reserve conservatively per attempt, including failed requests.
-            if not db.spend(
-                "remote", 86400, int(os.getenv("DAILY_REMOTE_CALLS", "100"))
-            ):
-                break
-            if not db.spend(
-                "remote-budget",
-                86400,
-                int(os.getenv("DAILY_TOKEN_BUDGET", "200000")),
-                len(prompt.encode()) + 1024,
-            ):
+            if not self._reserve(len(prompt.encode()) + 1024):
                 break
             try:
                 raw, units = self._call(name, prompt, min(6, remaining))

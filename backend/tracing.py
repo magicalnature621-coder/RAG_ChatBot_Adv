@@ -21,7 +21,7 @@ STATE = Path(__file__).resolve().parents[1] / ".runtime"
 log = logging.getLogger("uvicorn.error")
 _current = ContextVar("campus_trace", default=None)
 _SECRET = re.compile(
-    r"(?i)(?:\b(?:password|passcode|otp|secret|api[ _-]?key|bearer|authorization|private key)\b|(?:sk-|ghp_|eyJ)[a-zA-Z0-9_.-]{8,})"
+    r"(?i)(?:\b(?:password|passcode|otp|secret|api[ _-]?key|bearer|authorization|private key)\b|(?:gsk_|sk-|ghp_|eyJ)[a-zA-Z0-9_.-]{8,})"
 )
 _EMAIL = re.compile(r"(?i)[\w.+-]+@[\w.-]+\.\w+")
 _PHONE = re.compile(r"(?<!\d)\+?(?:\d[() .-]*){9,}\d(?!\d)")
@@ -195,11 +195,12 @@ def payload(state):
             state["answer_id"],
             boundary,
             end,
-            {"question": query, "sources": selected},
+            {"question": query, "sources": result.get("generation_sources", selected)},
             answer,
             {
                 "reported_tokens": result.get("tokens", 0),
-                "method": "evidence selection and extraction"
+                "fallback_reason": result.get("fallback_reason", ""),
+                "method": result.get("method", "evidence selection and extraction")
                 if provider in {"openai", "groq", "gemini"}
                 else "local response assembly",
             },

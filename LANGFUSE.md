@@ -16,7 +16,7 @@ In **Tracing**, filter **Is Root Observation** to **True** for one row per quest
 | --- | --- | --- |
 | CampusBot question | Question, answer, outcome, snapshot and elapsed time | A refusal appears as a warning. A failed request can have incomplete evidence. |
 | Retrieval | Compare the original question and resolved query. Expand candidates and cited_evidence under Output. Check snippets, URLs and any ranking scores. | Missing relevant evidence points to the index, query resolution or ranking. Structured lookups show selected records and may have no ranking scores. |
-| Generation | Compare input sources with the returned text. Inspect Metadata for route, method, provider and duration_ms. | If correct evidence is present, check selection and formatting. Local extraction and templates can finish in less than a millisecond. A model and token count only appear when available. |
+| Generation | Compare input sources with the returned text. Inspect Metadata for route, method, provider and duration_ms. | If correct evidence is present, check selection and formatting. Local extraction and templates can finish in less than a millisecond. For Groq, check provider and reported_tokens. If the local fallback ran, inspect fallback_reason for budget, timeout, HTTP or validation errors. |
 | Scores | Click Helpful or Not helpful in CampusBot and look for the helpful score on the trace. | This is a user vote. It does not establish factual accuracy. |
 
 [Evaluations](http://127.0.0.1:8000/report.html#ragas) shows offline RAGAS results. The live traces do not assign an automatic correctness score. To investigate a regression, compare the cited text with the answer and add a reviewed question to the offline evaluation.
