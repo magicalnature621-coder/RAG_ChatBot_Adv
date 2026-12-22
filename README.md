@@ -165,3 +165,9 @@ Add reviewed cases to `tests/questions.tsv` using the existing route, expected p
 ## Operations
 
 Read [OPERATIONS.md](OPERATIONS.md) for live monitoring, refresh, backup, deployment checks and known constraints. No deployment workflow is enabled.
+
+### Informal questions and spelling
+
+CampusBot expands shorthand such as `clg`, `hstl` and `avg pkg` locally before choosing a route. It corrects unambiguous single-edit variants of campus terms and handles recent user turns the same way. The original chat stays intact. Quoted passages, URLs and email addresses stay literal. The vocabulary is deliberately limited to reduce changes to names and unrelated words.
+
+Use `python -m pytest -q tests/test_normalization.py` for paired questions, follow-ups and refusal checks. With the original local benchmark files and prompt cache present, `python -m scripts.check_sample_replay` compares all 200 saved responses, evidence excerpts, source URLs and providers with the current pipeline. It makes no live model calls. A changed input needs fresh scoring before reusing the earlier comparison.

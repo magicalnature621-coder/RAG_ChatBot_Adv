@@ -163,7 +163,13 @@ def directory(q, data, history=None):
     hostel = bool(
         re.search(r"\b(hostels?|halls? of residence|dorms?|residences?)\b", q)
     )
-    if q.strip(" ?.").lower() in {"hostel", "hostels", "halls of residence"}:
+    if q.strip(" ?.").lower() in {
+        "hostel",
+        "hostels",
+        "halls of residence",
+        "college hostels",
+        "campus hostels",
+    }:
         selected = halls
     if (
         selected
@@ -255,7 +261,7 @@ def directory(q, data, history=None):
     detail = bool(re.search(r"contact|phone|number|cabin|room|mail|office|mobile", q))
     if detail and not named:
         tokens = set(re.findall(r"[a-z]{4,}", q)) - set(
-            "name contact details phone faculty cabin room email office mobile number list give name please tell show professor teachers hostel names which address what does work kottayam iiit".split()
+            "this college campus institute name contact details phone faculty cabin room email office mobile number list give name please tell show professor teachers hostel names which address what does work kottayam iiit".split()
         )
         matches = [
             r
@@ -288,7 +294,7 @@ def directory(q, data, history=None):
                 break
     elif not named:
         rest = re.sub(
-            r"\b(?:[a-z]{1,2}|faculty|faculties|professors?|teachers?|lecturers?|members?|their|names?|list|complete|college|directory|full|all|current|active|former|including|retired|previous|contacts?|details?|cabins?|phones?|emails?|mails?|offices?|mobile|rooms?|numbers?|and|the|show|give|please|want|can|you|with|from|are|for|tell|iiitk?|kottayam|how|many|total|count|every|what|who|provide|there|get|send|display|prof|share|also|addresses|address|locations?|information|info|along|respective|working|currently|here|kindly|available|brief|each|me|campus|e-mails?|ids?|include|need|find|look|contacting|let|know)\b",
+            r"\b(?:[a-z]{1,2}|faculty|faculties|professors?|teachers?|lecturers?|members?|their|names?|list|complete|this|our|institute|college|directory|full|all|current|active|former|including|retired|previous|contacts?|details?|cabins?|phones?|emails?|mails?|offices?|mobile|rooms?|numbers?|and|the|show|give|please|want|can|you|with|from|are|for|tell|iiitk?|kottayam|how|many|total|count|every|what|who|provide|there|get|send|display|prof|share|also|addresses|address|locations?|information|info|along|respective|working|currently|here|kindly|available|brief|each|me|campus|e-mails?|ids?|include|need|find|look|contacting|let|know)\b",
             " ",
             q,
         )

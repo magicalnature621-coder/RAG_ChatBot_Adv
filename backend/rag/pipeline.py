@@ -4,6 +4,7 @@ import re
 from typing import Optional
 from backend.rag.vector_store import VectorStore, tokenize_cleaned, normalize_degrees
 from backend.rag.llm import LLMProvider
+from backend.rag.normalize import normalize, protected_names
 from backend.rag.structured import (
     load_structured,
     PLACEMENT_URL,
@@ -114,6 +115,7 @@ class RAGPipeline:
         self.data = load_structured()
         self.directory = directory.load(self.data)
         self.library = library.Library()
+        self.protected_names = protected_names(self.directory, self.library.docs)
         if (
             not self.vector_store.chunks
             or self.data.get("version") != self.vector_store.version
@@ -213,7 +215,17 @@ class RAGPipeline:
         if hello:
             retrieved("small talk")
             return packet(hello, provider="chitchat")
-        q = resolve(user_question.strip(), history)
+        # Keep the chat transcript unchanged. Every downstream route sees the
+        # same spelling, including when a short follow-up inherits a topic.
+        user_question = normalize(user_question, self.protected_names)
+        if history:
+            history = [
+                dict(m, content=normalize(m["content"], self.protected_names))
+                if m["role"] == "user"
+                else m
+                for m in history[-8:]
+            ]
+        q = resolve(user_question, history)
         retrieved("routing", q)
         if UNTRUSTED.search(q) or re.search(
             r"\b(?:password|api key|private key|predict|forecast|personal (?:data|details|contact|information|number|phone|email|address)|otp)\b",
@@ -276,10 +288,19 @@ class RAGPipeline:
             return packet()
         if re.search(r"\b(cutoff|cut-off|ranks?|seats?|deadlines?)\b", q):
             return packet()
-        if re.fullmatch(
-            r"(?:what |which |all |list |the |are |does |iiit |kottayam |you |offer |offered|courses?|programmes?|degrees?|programs?|available|[ ?])+",
-            q,
-        ) and re.search("courses|program|degrees", q):
+        words = set(re.findall(r"\w+", q))
+        if words & {
+            "course",
+            "courses",
+            "program",
+            "programs",
+            "programme",
+            "programmes",
+            "degree",
+            "degrees",
+        } and words <= set(
+            "what which all list the are does iiit iiitk kottayam you offer offered course courses programme programmes degree degrees program programs available in of at this our college institute campus".split()
+        ):
             return packet(
                 "Are you looking for B.Tech branches, M.Tech for working professionals, or PhD research areas?"
             )
