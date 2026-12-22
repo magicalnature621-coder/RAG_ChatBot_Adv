@@ -19,6 +19,11 @@
 <h2>RAGAS evaluation</h2>
 <p id="ragas-status" role="status">Loading local results…</p>
 <div id="ragas-content" hidden>
+<div id="ragas-run" hidden>
+<div class="judge-heading"><strong id="ragas-overall"></strong><small id="ragas-heartbeat"></small></div>
+<progress id="ragas-bar" aria-labelledby="ragas-overall"></progress>
+<div id="ragas-remaining"></div>
+</div>
 <p id="ragas-method" hidden></p>
 <div class="score-filters">
 <label>Question type<select id="ragas-group"><option value="">All questions</option><option value="direct">Direct questions</option><option value="short">Short pages</option><option value="passage">Passage checks</option></select></label>

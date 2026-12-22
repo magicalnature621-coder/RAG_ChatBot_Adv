@@ -103,3 +103,6 @@ article mark{background:#e3f3bc;color:inherit;border-radius:3px}
 #ragas-quality .delta small{font-weight:400}
 #ragas-changes{font-size:14px;margin-top:10px}
 #ragas-quote-check{font-size:14px;margin-top:10px;padding:10px 14px;border-left:3px solid #609677;background:#fff}
+#ragas-run{margin-top:14px;border:1px solid #d6e3d6;border-radius:12px;padding:13px 16px;background:white}
+#ragas-bar{display:block;width:100%;height:12px;margin:7px 0;accent-color:#217458}
+#ragas-remaining,#ragas-heartbeat{font-size:13px;color:#425e53}

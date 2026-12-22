@@ -46,10 +46,30 @@
       label.className="delta "+(delta>0?"gain":delta<0?"loss":"")
       add(label,"small"," · Previously "+percent(baseline))
     }
+    function showRun(){
+      const all=judged?.total?.all
+      el("run").hidden=!all
+      if(!all)return
+      const {attempted,total}=all
+      const stamp=new Date(judged.updated)
+      const ago=Math.max(0,Math.floor((Date.now()-stamp)/1000))
+      const missing=quality.reduce((n,[k])=>n+attempted-all.metrics[k].n,0)
+      const state=attempted===total?(missing?"Needs review":"Complete"):
+        judged.state==="paused"?"Paused":judged.state!=="running"?"Saved checkpoint":
+        ago>180?"Waiting for a new checkpoint":"Running"
+      el("overall").textContent="Full evaluation · "+count(attempted)+" of "+count(total)+" checked ("+(attempted*100/total).toFixed(1)+"%)"
+      el("bar").max=total
+      el("bar").value=attempted
+      el("heartbeat").textContent=state+" · Last result "+stamp.toLocaleTimeString()
+      el("remaining").textContent=count(total-attempted)+" questions left · "+count(missing)+" missing metric scores"+
+        (route.value==="groq"&&judged.total.groq?.attempted===judged.total.groq?.total&&attempted<total?
+          ". Groq scores are complete. Choose All answers below to see the combined averages.":"")
+    }
     function showQuality(){
       const panel=el("judge")
       panel.hidden=!paired
       if(!paired)return
+      showRun()
       const slice=selected(judged),pair=selected(update)
       // A portable checkpoint can cover fewer cases than the live file.
       // Display differences only once the entire modified cohort is present.
@@ -78,10 +98,10 @@
       const {attempted,total}=slice
       const complete=quality.every(([k])=>slice.metrics[k].n===total)
       const date=new Date(judged.updated)
-      const live=judged.state==="running"&&Date.now()-date.getTime()<180000
+      const live=!complete&&judged.state==="running"&&Date.now()-date.getTime()<180000
       const state=complete?"Complete":!attempted?"Awaiting scores":attempted===total?"Missing scores":"Partial results"
       el("progress").textContent=state+" · "+count(attempted)+" of "+count(total)+" checked · "+route.selectedOptions[0].text
-      el("updated").textContent=(live?"Updating every 15 seconds":judged.state==="paused"?"Paused":"Saved results")+" · "+date.toLocaleString()
+      el("updated").textContent=complete?"All selected answers scored":(live?"Updating every 15 seconds":judged.state==="paused"?"Paused":"Saved results")+" · "+date.toLocaleString()
       for(const [key,title,help] of quality){
         const {n,mean}=slice.metrics[key]
         const box=add(boxes,"section")
