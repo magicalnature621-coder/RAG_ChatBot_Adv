@@ -1,2 +1,4 @@
 # Separate offline environment. Do not install in the serving environment.
 ragas==0.4.4
+onnxruntime==1.32.0
+tokenizers==0.22.2

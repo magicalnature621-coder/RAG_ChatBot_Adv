@@ -89,8 +89,22 @@ For another comparison, capture both commands with the label **baseline** before
 
 - [RAGAS ID-based precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) and [recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/) measure the final cited page set. They do not measure top-k ranking. Some residence and directory answers cite a useful second source outside the original labels. Both ID metrics use the legacy API in 0.4.4. Review them before upgrading to 1.0.
 - SemanticSimilarity compares the response embedding with a reference embedding. The 3,045 passage references use the source span around the clue and held-out phrase. The other 202 references are short fact labels. The encoder processes long answers in chunks, then averages vectors by chunk length. Low similarity to a single number or name can occur even when a longer answer contains it.
-- StringPresence checks each expected phrase in the response and again in the citation excerpts. Token normalization removes punctuation and case. Scores average first per question and then over the selected set. This measures expected phrase coverage, including punctuation-insensitive matches. No external LLM judge was used. Faithfulness, AnswerRelevancy and AnswerCorrectness require separate judge-based evaluation and are not implied by these scores.
+- StringPresence checks each expected phrase in the response and again in the citation excerpts. Token normalization removes punctuation and case. Scores average first per question and then over the selected set. This measures expected phrase coverage, including punctuation-insensitive matches. The answer quality section uses a separate judge.
 - The first comparison used the same 3,247 questions before and after fixes. These were used during development. For release decisions, collect independent student questions with complete model answers and review real failures.
+
+### Answer quality for saved Groq and local responses
+
+Open [Groq only](http://127.0.0.1:8000/report.html?source=groq#ragas) or [all answers](http://127.0.0.1:8000/report.html#ragas). The 3,247-question run routed 67 answers through Groq and returned 3,180 locally. The judge scores Groq first, followed by local answers. Check each denominator before comparing filters. A partial average depends on processing order. There are no judge scores for the previous baseline.
+
+The offline RAGAS 0.4.4 evaluator uses local Ollama with `llama3.2:original` and the app's MiniLM encoder. A custom adapter splits sentences and list items verbatim and requests compact structured judgments. Faithfulness checks support against cited excerpts. AnswerCorrectness combines factual F1 (75%) and semantic similarity (25%). AnswerRelevancy compares one reverse-generated question with the original (strictness 1). These estimates can miss errors, especially with short reference labels, long lists and passage prompts. Validate low scores against the underlying evidence before changing the app.
+
+After generating the Groq comparison files, install requirements-ragas.txt in the isolated scoring environment and start Ollama with the specified model available. To start or resume a stopped evaluation from the project directory, run one copy of the following command.
+
+~~~powershell
+.\.runtime\ragas-env\Scripts\python.exe -u -m scripts.ragas_judge
+~~~
+
+Use --scope groq for just the model subset. To pause, create an empty .runtime/ragas/groq/judge/pause file. Remove it before resuming. Private verdict caches and scores.jsonl stay under .runtime/ragas/groq/judge, keyed by input, model digest and protocol. The evaluator retries missing scores on resume. The dashboard polls ragas-judge-live.json every 15 seconds during the run. Only aggregate checkpoints go into frontend/ragas-judge.json. The app can still show the original checks without Ollama.
 
 ## What changed, step by step
 

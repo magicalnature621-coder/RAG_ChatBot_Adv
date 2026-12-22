@@ -222,3 +222,33 @@ def test_date_is_attached_to_its_column():
     )
     with pytest.raises(ValueError, match="tender deadline"):
         groq.validate(raw, [dict(title="Tenders", snippet=note)], True)
+
+
+def test_judge_snapshot_matches_final_answers():
+    from scripts.ragas_export import ROOT
+
+    frontend = ROOT / "frontend"
+    path = frontend / "ragas-judge.json"
+    if not path.exists():
+        pytest.skip("Judge checkpoint not generated")
+    report = json.loads(path.read_text(encoding="utf8"))
+    run = json.loads((frontend / "ragas-groq.json").read_text(encoding="utf8"))
+    for key in ("run", "benchmark", "encoder", "ragas"):
+        assert report[key] == run[key]
+    assert report["protocol"] == "verbatim-2" and report["strictness"] == 1
+    for key in ("pages", "groups"):
+        assert report[key].keys() == run[key].keys()
+        for name, routes in report[key].items():
+            for source, entry in routes.items():
+                assert entry["total"] == run[key][name][source]["final"]["n"]
+                assert 0 <= entry["attempted"] <= entry["total"]
+                for metric in entry["metrics"].values():
+                    assert 0 <= metric["n"] <= entry["attempted"]
+                    assert (metric["mean"] is None) == (metric["n"] == 0)
+        for metric in ("faithfulness", "correctness", "relevancy"):
+            rows = [r["all"]["metrics"][metric] for r in report[key].values()]
+            total = report["total"]["all"]["metrics"][metric]
+            assert sum(r["n"] for r in rows) == total["n"]
+            if total["n"]:
+                avg = sum(r["n"] * (r["mean"] or 0) for r in rows) / total["n"]
+                assert avg == pytest.approx(total["mean"], abs=1.1e-6)

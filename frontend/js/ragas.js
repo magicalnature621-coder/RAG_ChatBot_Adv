@@ -30,6 +30,57 @@
       trial.previous_run===data.run&&trial.total.all.final.n===data.total.n
     const group=el("group"),page=el("page"),route=el("route")
     const amount=(slice,k)=>slice[k]?.final.n||0
+    const quality=[
+      ["faithfulness","Faithfulness","How much of the answer do the cited excerpts support?"],
+      ["correctness","Answer correctness","How closely does the answer match the reference facts and meaning?"],
+      ["relevancy","Answer relevancy","How closely does a question inferred from the answer match the original?"]
+    ]
+    let judged
+    function showQuality(){
+      const panel=el("judge")
+      panel.hidden=!paired
+      if(!paired)return
+      const selection=page.value?judged?.pages?.[page.value]:group.value?judged?.groups?.[group.value]:judged?.total
+      const slice=selection?.[route.value]
+      const boxes=el("quality")
+      boxes.replaceChildren()
+      el("judge").querySelector(".judge-note").hidden=!slice?.attempted
+      if(!slice){
+        el("progress").textContent="No judge scores available for this selection."
+        el("updated").textContent=""
+        return
+      }
+      const {attempted,total}=slice
+      const complete=quality.every(([k])=>slice.metrics[k].n===total)
+      const date=new Date(judged.updated)
+      const live=judged.state==="running"&&Date.now()-date.getTime()<180000
+      const state=complete?"Complete":!attempted?"Awaiting scores":attempted===total?"Missing scores":"Partial results"
+      el("progress").textContent=state+" · "+count(attempted)+" of "+count(total)+" checked · "+route.selectedOptions[0].text
+      el("updated").textContent=(live?"Updating every 15 seconds":judged.state==="paused"?"Paused":"Saved results")+" · "+date.toLocaleString()
+      for(const [key,title,help] of quality){
+        const {n,mean}=slice.metrics[key]
+        const box=add(boxes,"section")
+        add(box,"h4",title)
+        add(box,"strong",n?(100*mean).toFixed(2)+"%":"—")
+        if(n){
+          const bar=add(box,"progress")
+          bar.max=1
+          bar.value=Math.max(0,mean)
+          bar.setAttribute("aria-hidden","true")
+        }
+        add(box,"small",count(n)+" of "+count(total)+" scored"+(n<attempted?" · "+count(attempted-n)+" missing":""))
+        add(box,"p",help)
+      }
+    }
+    async function refreshQuality(){
+      const matches=j=>j&&j.protocol==="verbatim-2"&&j.strictness===1&&
+        ["run","benchmark","ragas","encoder"].every(k=>j[k]===trial[k])&&j.total?.all?.total===trial.total.all.final.n
+      let next=await load("/ragas-judge-live.json").catch(()=>null)
+      if(!matches(next)&&!judged)next=await load("/ragas-judge.json").catch(()=>null)
+      if(matches(next))judged=next
+      showQuality()
+      if(judged?.state!=="finished")setTimeout(refreshQuality,15000)
+    }
     function compare(slice){
       const columns=paired?["Metric","Previous local","First run","After fixes","Change vs local"]:["Metric","Original","Local"]
       el("head").replaceChildren()
@@ -62,6 +113,7 @@
       const row=paired?slice.final:data.pages[page.value]||data.groups[group.value]||data.total
       el("count").textContent=count(row.n)+(row.n===1?" question":" questions")+(group.value||page.value?" · "+label:"")+
         (paired?" · "+route.selectedOptions[0].text:"")
+      showQuality()
       el("scores").replaceChildren()
       for(const [key,title] of metrics){
         const box=add(el("scores"),"section")
@@ -91,6 +143,7 @@
         trial.live+" new calls. Quoted excerpts, directory records and link lists are returned directly. A fallback counts as a local answer."
       for(const id of ["method","route-label","mix"])el(id).hidden=false
     }
+    if(paired&&new URLSearchParams(location.search).get("source")==="groq")route.value="groq"
     group.onchange=pages
     page.onchange=render
     route.onchange=render
@@ -99,6 +152,7 @@
     el("status").textContent="RAGAS "+data.ragas+" · "+count(data.total.n)+" questions across "+Object.keys(data.pages).length+" pages · "+
       (paired?"Groq + local":"Local")+" · "+new Date(paired?trial.run:data.run).toLocaleString()
     if(trial&&!paired)el("status").append(" · Groq comparison unavailable for this snapshot.")
+    if(paired)void refreshQuality()
     const site=await load("/site-evaluation.json").catch(()=>null)
     if(site&&site.version!==data.version)el("status").append(" · The site snapshot has changed since this run.")
   }catch{
