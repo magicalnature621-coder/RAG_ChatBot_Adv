@@ -94,7 +94,7 @@ For another comparison, capture both commands with the label **baseline** before
 
 ### Answer quality for saved Groq and local responses
 
-Open [Groq only](http://127.0.0.1:8000/report.html?source=groq#ragas) or [all answers](http://127.0.0.1:8000/report.html#ragas). The 3,247-question run routed 67 answers through Groq and returned 3,180 locally. The judge scores Groq first, followed by local answers. Check each denominator before comparing filters. A partial average depends on processing order. There are no judge scores for the previous baseline.
+Open [Groq only](http://127.0.0.1:8000/report.html?source=groq#ragas) or [all answers](http://127.0.0.1:8000/report.html#ragas). The 3,247-question run routed 67 answers through Groq and returned 3,180 locally. The judge scores Groq first, followed by local answers. Check each denominator before comparing filters. A partial average depends on processing order. Only the earlier Groq pipeline and the update have paired judge scores. The original local run has retrieval and reference checks.
 
 The offline RAGAS 0.4.4 evaluator uses local Ollama with `llama3.2:original` and the app's MiniLM encoder. A custom adapter splits sentences and list items verbatim and requests compact structured judgments. Faithfulness checks support against cited excerpts. AnswerCorrectness combines factual F1 (75%) and semantic similarity (25%). AnswerRelevancy compares one reverse-generated question with the original (strictness 1). These estimates can miss errors, especially with short reference labels, long lists and passage prompts. Validate low scores against the underlying evidence before changing the app.
 
@@ -105,6 +105,22 @@ After generating the Groq comparison files, install requirements-ragas.txt in th
 ~~~
 
 Use --scope groq for just the model subset. To pause, create an empty .runtime/ragas/groq/judge/pause file. Remove it before resuming. Private verdict caches and scores.jsonl stay under .runtime/ragas/groq/judge, keyed by input, model digest and protocol. The evaluator retries missing scores on resume. The dashboard polls ragas-judge-live.json every 15 seconds during the run. Only aggregate checkpoints go into frontend/ragas-judge.json. The app can still show the original checks without Ollama.
+
+### Comparing answer revisions
+
+Keep the previous groq folder and the frozen questions in place. After the judge has scored the changed cases, compare an updated pipeline with the same question IDs. The first command can make new Groq calls within the existing budget. Omit --live to replay exact prompt matches only. The last command writes a local report without deploying the site.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.ragas_groq candidate --live
+.\.runtime\ragas-env\Scripts\python.exe -m scripts.ragas_score candidate
+.\.runtime\ragas-env\Scripts\python.exe -m scripts.ragas_compare --publish
+~~~
+
+All 3,247 responses are collected again. The scorer checks page IDs, semantic similarity, answer phrases and evidence on every row. The local judge repeats the three answer metrics for changed answers and citations. Unchanged inputs share the same measured score in both runs. The browser divides the sum of the paired differences by each current sample count, then adds it to the prior mean. Long directories are split into claim batches with the same evidence and reference. Each reference fact counts once. Private per-question data stays under .runtime/ragas.
+
+The local comparison rejects different references, routes, benchmarks, judges and encoders. It requires no overall decline in judge scores or phrase and citation coverage. It allows a similarity decrease of at most 0.01 on both the full set and the Groq subset, and a Groq faithfulness decrease of at most one percentage point. These are development safeguards. The same data informed the fixes, so test new student questions before making release decisions.
+
+The 3,045 passage questions ask about exact excerpts. The dashboard also checks whether the answer reproduces the cited excerpt and contains the expected words adjacent to the quoted phrase, respecting before and after. This supplements the judge, which may reconstruct a question about the excerpt's topic. Short reference labels can penalize additional true details. A zero score warrants checking the response and cited evidence before changing the chatbot.
 
 ## What changed, step by step
 

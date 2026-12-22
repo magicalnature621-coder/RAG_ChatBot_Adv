@@ -224,7 +224,7 @@ async def evaluate(label):
         groups=groups,
         pages=pages,
     )
-    save(dest / "scores.json", dict(**report, scores=scores))
+    save(dest / "scores.json", dict(**report, answers=inputs["answers"], scores=scores))
     print(label, report["total"])
     print(groups)
     if label == "groq":
@@ -245,6 +245,6 @@ async def evaluate(label):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "label", choices=["baseline", "current", "groq-initial", "groq"]
+        "label", choices=["baseline", "current", "groq-initial", "groq", "candidate"]
     )
     asyncio.run(evaluate(parser.parse_args().label))

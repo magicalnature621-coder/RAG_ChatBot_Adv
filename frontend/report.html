@@ -30,11 +30,13 @@
 <div class="judge-heading"><h3 id="ragas-title">Answer quality</h3><small id="ragas-updated"></small></div>
 <p id="ragas-progress" role="status"></p>
 <div id="ragas-quality"></div>
+<p id="ragas-changes" hidden></p>
+<p id="ragas-quote-check" hidden></p>
 <p class="judge-note"><b>Judge limitations</b> · Short references can lower correctness. In spot checks, the judge marked some direct M.Tech answers as evasive and missed support in their citations.</p>
 <details><summary>How to read these scores</summary>
-<p>These are average RAGAS scores for saved answers. The local Llama 3.2 3B judge checks Groq answers first. Partial results can change substantially. Each average excludes unscored answers.</p>
-<p>Compact prompts assess verbatim sentences and list items against cited excerpts and reference facts. Correctness combines factual F1 (75%) and semantic similarity (25%). Relevancy uses one generated question and MiniLM similarity. The judge assigns zero relevancy to answers it considers evasive. A relevant answer can still be wrong.</p>
-<p>These automated estimates can miss errors. The previous run has no comparable judge scores.</p>
+<p>These are average RAGAS scores for saved answers. The local Llama 3.2 3B judge checks Groq answers first. Passage tests request exact excerpts. The judge may infer a question about the topic instead of the requested quotation. Partial results can change substantially. Each average excludes unscored answers.</p>
+<p>Compact prompts assess verbatim sentences and list items against cited excerpts and reference facts. Correctness combines factual F1 (75%) and semantic similarity (25%). Relevancy uses one generated question and MiniLM similarity. The judge assigns zero relevancy to answers it considers evasive. A relevant answer can still be wrong. For long directories the judge processes batches of claims against the same sources and reference.</p>
+<p>These automated estimates can miss errors. Changes compare the same scored questions with the preceding Groq pipeline. The original local run has no judge baseline. A change of 1 pp means one percentage point.</p>
 </details>
 </section>
 <h3>Retrieval and reference checks</h3>

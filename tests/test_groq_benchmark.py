@@ -252,3 +252,79 @@ def test_judge_snapshot_matches_final_answers():
             if total["n"]:
                 avg = sum(r["n"] * (r["mean"] or 0) for r in rows) / total["n"]
                 assert avg == pytest.approx(total["mean"], abs=1.1e-6)
+
+
+def test_qualification_and_course_details_are_separate():
+    from backend.rag.programmes import answer
+
+    listing, sources = answer("Which M.Tech courses are available?", [])
+    assert "Cyber Security" in listing and "FinTech" in listing
+    assert "semesters" not in sources[0]["snippet"].lower()
+    assert "duration" in answer("How long is M.Tech?", [])[0]
+    caveat, sources = answer("Is FinTech offered in M.Tech programmes?", [])
+    assert "absent from the course cards" in caveat
+    assert "confirm" in caveat and "Cyber Security" not in caveat
+    assert groq.prompt_for("Is FinTech offered in M.Tech programmes?", sources) is None
+    combined, _ = answer("List M.Tech courses and PhD subjects", [])
+    assert "Digital Humanities" in combined and "Machine Learning" in combined
+
+
+def test_programme_prompt_preserves_limits_and_single_exit_labels():
+    from backend.rag.programmes import answer
+
+    def prompt(q):
+        return json.loads(groq.prompt_for(q, answer(q, [])[1]))
+
+    assert "minimum and maximum" in prompt("How long is e-M.Tech?")["format"]
+    assert "format" not in prompt("What is the maximum duration for e-M.Tech?")
+    assert "format" not in prompt("Integrated M.Tech BCA exit")
+    assert "SEM VI" in prompt("Integrated M.Tech BCA exit")["sources"][0]["text"]
+    assert "self-contained" in prompt("Are iMTech classes online?")["format"]
+    assert "every line" in prompt("List integrated M.Tech degrees")["format"]
+
+
+def test_answer_comparison_invariants():
+    from scripts.ragas_export import ROOT
+
+    folder = ROOT / "frontend"
+    path = folder / "ragas-update.json"
+    if not path.exists():
+        pytest.skip("No paired judge update yet")
+    revised = json.loads(path.read_text(encoding="utf8"))
+    snapshot = json.loads((folder / "ragas-judge.json").read_text(encoding="utf8"))
+    original = json.loads((folder / "ragas-groq.json").read_text(encoding="utf8"))
+    for key in (
+        "protocol",
+        "model",
+        "digest",
+        "benchmark",
+        "answers",
+        "encoder",
+        "ragas",
+        "strictness",
+        "run",
+    ):
+        assert snapshot[key] == revised[key]
+    for key in ("groups", "pages"):
+        assert revised[key].keys() == original[key].keys()
+        for label, routes in revised[key].items():
+            for route, pair in routes.items():
+                assert pair["before"] == original[key][label][route]["final"]
+                assert pair["after"]["n"] == pair["before"]["n"]
+                assert 0 <= pair["changed"] <= pair["before"]["n"]
+        for route, pair in revised["total"].items():
+            parts = [group[route] for group in revised[key].values() if route in group]
+            assert sum(p["changed"] for p in parts) == pair["changed"]
+            for metric, delta in pair["shift"].items():
+                assert sum(p["shift"][metric] for p in parts) == pytest.approx(delta)
+    assert (
+        sum(row["n"] for row in revised["quotes"].values())
+        == original["groups"]["passage"]["all"]["final"]["n"]
+    )
+    for route in ("all", "groq"):
+        pair = revised["total"][route]
+        for key in ("precision", "recall", "presence", "evidence"):
+            assert pair["after"][key] >= pair["before"][key]
+        assert pair["after"]["similarity"] >= pair["before"]["similarity"] - 0.01
+        assert pair["shift"]["correctness"] >= 0
+        assert pair["shift"]["relevancy"] >= 0

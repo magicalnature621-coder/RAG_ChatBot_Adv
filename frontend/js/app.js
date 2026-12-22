@@ -131,6 +131,34 @@ async function openChat(id,older=false){
 function down(){const a=$("chat").lastElementChild
  if(a?.tagName==="ARTICLE" && a.offsetHeight>$("scroll").clientHeight*.7)a.scrollIntoView({block:"start"})
  else $("scroll").scrollTop=$("scroll").scrollHeight}
+// Quoted results preserve the original excerpt for copying and citations.
+// Emphasize the requested location without interpolating query text as HTML.
+function excerpt(content,question,source){
+ const out=el("p",content)
+ if(!source||content!==source.snippet+" [1]")return out
+ const quote=question.match(/["“]([^"”]{2,150})["”]/u)
+ if(!quote)return out
+ const words=s=>Array.from(s.matchAll(/[\p{L}\p{M}\p{N}_]+/gu))
+ const find=words(quote[1]).map(m=>m[0].toLowerCase())
+ const text=words(source.snippet)
+ if(!find.length)return out
+ const side=question.slice(0,quote.index).match(/\b(before|after)\s*$/i)?.[1].toLowerCase()
+ let start=0
+ for(let i=0;i+find.length<=text.length;i++){
+   if(!find.every((w,j)=>text[i+j][0].toLowerCase()===w))continue
+   const end=i+find.length
+   const left=side==="before"?Math.max(0,i-8):side==="after"?end:i
+   const right=side==="before"?i:side==="after"?Math.min(end+8,text.length):end
+   if(left>=right||text[left].index<start)continue
+   const a=text[left].index,b=text[right-1].index+text[right-1][0].length
+   if(!start)out.replaceChildren()
+   out.append(content.slice(start,a),el("mark",content.slice(a,b)))
+   start=b
+   i=end-1
+ }
+ if(start)out.append(content.slice(start))
+ return out
+}
 function render(m){
  if(m.role==="user"){lastQ=m.content;return el("div",m.content,"question")}
  const question=lastQ
@@ -159,7 +187,7 @@ function render(m){
       item.append(search,count)
     }
     item.append(wrap)
- }else item.append(el("p",m.content))
+ }else item.append(excerpt(m.content,question,m.sources?.[0]))
  for(const [i,s] of (m.sources||[]).entries()){
     if(!/^https:\/\/(?:(?:mtech|phd|imtech|emtech)\.)?iiitkottayam\.ac\.in\//.test(s.url))continue
     const card=el("details"),link=el("a","Open institute source ↗")

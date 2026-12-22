@@ -96,3 +96,10 @@ dialog p,dialog label{display:block;color:#53675f;font-size:14px;margin:12px 0}d
 #ragas-quality progress::-moz-progress-bar{background:#227158}
 #ragas-quality p,#ragas-judge details p{font-size:14px;margin:8px 0 0}
 @media(max-width:760px){#ragas-quality{grid-template-columns:1fr}}
+article mark{background:#e3f3bc;color:inherit;border-radius:3px}
+#ragas-quality .delta{font-size:13px;font-weight:600;margin:5px 0}
+#ragas-quality .gain{color:#166043}
+#ragas-quality .loss{color:#934300}
+#ragas-quality .delta small{font-weight:400}
+#ragas-changes{font-size:14px;margin-top:10px}
+#ragas-quote-check{font-size:14px;margin-top:10px;padding:10px 14px;border-left:3px solid #609677;background:#fff}

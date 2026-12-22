@@ -100,6 +100,23 @@ class Judge(InstructorBaseRagasLLM):
         return json.loads(output["message"]["content"])
 
     def classify(self, instruction, data, keys):
+        # A whole directory can exceed the model context or response budget.
+        # Keep the same evidence and each reference, partition only the claims.
+        field = "claims" if "claims" in data else "answer"
+        items = list(data[field].items())
+        if len(items) > 64:
+            reference = list(data.get("reference", {}))
+            flags = dict.fromkeys(reference, 0)
+            for start in range(0, len(items), 48):
+                block = dict(items[start : start + 48])
+                verdicts = self.classify(
+                    instruction, {**data, field: block}, [*block, *reference]
+                )
+                for k, v in verdicts.items():
+                    flags[k] = max(flags.get(k, 0), v)
+            if set(flags) != set(keys):
+                raise ValueError("Incomplete directory verdicts")
+            return flags
         flags = self.ask(
             instruction,
             data,
@@ -222,6 +239,32 @@ def publish(meta, rows, results, state):
         )
 
 
+async def score_row(row, current, metrics):
+    errors = {}
+    args = dict(user_input=row["question"], response=row["response"])
+    for name, metric, extra in zip(
+        NAMES,
+        metrics,
+        [
+            dict(retrieved_contexts=row["contexts"]),
+            dict(reference=row["reference"]),
+            {},
+        ],
+    ):
+        if name in current:
+            continue
+        try:
+            value = float((await metric.ascore(**args, **extra)).value)
+            if not math.isfinite(value):
+                raise ValueError("Nonfinite")
+            current[name] = value
+        except httpx.TransportError:
+            raise
+        except Exception as exc:
+            errors[name] = type(exc).__name__
+    current["errors"] = errors
+
+
 async def main(scope):
     rows = read(SOURCE / "answers.json")
     inputs = read(SOURCE / "inputs.json")
@@ -304,33 +347,12 @@ async def main(scope):
                 current = results.get(i, dict(id=i))
                 if all(k in current for k in NAMES):
                     continue
-                errors = {}
-                args = dict(user_input=row["question"], response=row["response"])
-                for name, metric, extra in zip(
-                    NAMES,
-                    metrics,
-                    [
-                        dict(retrieved_contexts=row["contexts"]),
-                        dict(reference=row["reference"]),
-                        {},
-                    ],
-                ):
-                    if name in current:
-                        continue
-                    try:
-                        value = float((await metric.ascore(**args, **extra)).value)
-                        if not math.isfinite(value):
-                            raise ValueError("Nonfinite")
-                        current[name] = value
-                    except httpx.TransportError:
-                        publish(meta, rows, results, "paused")
-                        raise
-                    except Exception as exc:
-                        errors[name] = type(exc).__name__
-                        if not results:
-                            print(name, type(exc).__name__, str(exc)[:110], flush=True)
-                current["errors"] = errors
-                if not results and len(errors) == 3:
+                try:
+                    await score_row(row, current, metrics)
+                except httpx.TransportError:
+                    publish(meta, rows, results, "paused")
+                    raise
+                if not results and len(current["errors"]) == 3:
                     raise RuntimeError("Judge failed first question")
                 file.write(json.dumps(current) + "\n")
                 file.flush()
@@ -342,7 +364,11 @@ async def main(scope):
                     current,
                     flush=True,
                 )
-                if len(results) < 10 or len(results) % 5 == 0 or len(results) == groq_count:
+                if (
+                    len(results) < 10
+                    or len(results) % 5 == 0
+                    or len(results) == groq_count
+                ):
                     publish(meta, rows, results, "running")
         publish(
             meta, rows, results, "finished" if len(results) == len(rows) else "partial"

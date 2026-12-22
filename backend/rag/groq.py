@@ -111,6 +111,49 @@ def prompt_for(question, sources):
             "The date is the submission deadline for a notice. State the notice "
             "title and use the exact label 'last date for submissions' before the date."
         )
+    # Very short answers can lose their subject outside the chat thread. Keep
+    # context and qualifications in the same sentence as the requested fact.
+    # Preserve terse, literal responses for a single timeline, a specified
+    # bound, and named-page lookups (forms, table cells, notices).
+    programme = any(
+        re.search(r"\b(?:M\.?Tech|PhD)\b", p["title"], re.I) for p in passages
+    )
+    exact = any("exit option — SEM" in p["text"] for p in passages) or re.search(
+        r"\b(?:minimum|maximum|how many|how much)\b", question, re.I
+    )
+    # Ask for explicit scope on operational questions and programme lists.
+    scoped = re.search(
+        r"\b(visit\w*|online|offline|weekends?|schedules?|classes|teaches|"
+        r"assistantships?|exams?|centres?|centers?|courses?|speciali[sz]ations?|"
+        r"research|topics|areas)\b",
+        question,
+        re.I,
+    )
+    if (
+        "format" not in content
+        and programme
+        and not exact
+        and re.search(r"\b(how long|duration)\b", question, re.I)
+        and any(
+            "minimum" in p["text"].lower() and "maximum" in p["text"].lower()
+            for p in passages
+        )
+    ):
+        content["format"] = (
+            "Give the duration in one short sentence. Start with the number of "
+            "semesters exactly as written, then retain the minimum and maximum "
+            "time limits verbatim, including the start date if stated. Do not "
+            "add a programme description, audience or exit options."
+        )
+    elif "format" not in content and programme and scoped and not exact:
+        content["format"] = (
+            "Give a self-contained answer. Name the relevant programme or page in "
+            "the first sentence. Lead with the requested fact. For a yes/no question "
+            "start with Yes or No if the evidence is conclusive. Keep exact names, "
+            "duration units, minimum and maximum wording, conditions and exceptions "
+            "as written. Omit unrelated schedules and durations. For each requested "
+            "programme use its own source. Never repeat the question."
+        )
     prompt = json.dumps(content, ensure_ascii=False)
     return prompt if len(prompt.encode()) <= 6000 else None
 

@@ -130,7 +130,7 @@ def run(label, live):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("label", choices=["groq-initial", "groq"])
+    parser.add_argument("label", choices=["groq-initial", "groq", "candidate"])
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     run(args.label, args.live)

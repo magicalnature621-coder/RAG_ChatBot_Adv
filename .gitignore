@@ -32,3 +32,4 @@ data/approved/
 frontend/ragas-judge-live.json
 frontend/ragas-judge-live.tmp
 frontend/ragas-judge.tmp
+frontend/ragas-update.tmp

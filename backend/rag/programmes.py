@@ -312,7 +312,27 @@ def answer(question, history):
                 fee = re.search(r"total of (?:₹|Rs.?)?\s*([\d,]+)", text)
                 if fee:
                     text = "Total course fee · ₹" + fee[1] + "."
-        elif kind == "subjects":
+        elif (
+            key == "mtech"
+            and kind == "subjects"
+            and re.search(r"\b(fin[ -]?tech|financial technology)\b", q)
+            and not re.search(r"\b(list|all|other|compare|and|or|also|both)\b", q)
+        ):
+            # Keep the institute's conflicting listing explicit on a focused
+            # question without suggesting the other programmes are equivalent.
+            note = next(
+                (
+                    line
+                    for line in text.splitlines()
+                    if line.startswith("The degree FAQ ")
+                ),
+                None,
+            )
+            if note:
+                text = note
+        elif kind == "subjects" and not re.search(
+            r"\b(courses?|offered|speciali[sz]ations?|branches|subjects?|streams?)\b", q
+        ):
             text += "\n\n" + row["duration"]
         if not text:
             return None
