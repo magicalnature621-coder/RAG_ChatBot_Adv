@@ -76,7 +76,7 @@ dialog p,dialog label{display:block;color:#53675f;font-size:14px;margin:12px 0}d
 #ragas-comparison .table-wrap{margin:8px 0}
 #ragas-comparison th:not(:first-child),#ragas-comparison td:not(:first-child){white-space:nowrap}
 #ragas-comparison th:first-child,#ragas-comparison td:first-child{min-width:122px}
-#ragas-comparison td:nth-child(4){font-weight:650;color:#154b39}
+#ragas-comparison td:nth-last-child(2){font-weight:650;color:#154b39}
 #ragas-comparison .gain{color:#17613e}
 #ragas-comparison .loss{color:#913f0b}
 #ragas-gaps{margin:12px 0}
@@ -106,3 +106,11 @@ article mark{background:#e3f3bc;color:inherit;border-radius:3px}
 #ragas-run{margin-top:14px;border:1px solid #d6e3d6;border-radius:12px;padding:13px 16px;background:white}
 #ragas-bar{display:block;width:100%;height:12px;margin:7px 0;accent-color:#217458}
 #ragas-remaining,#ragas-heartbeat{font-size:13px;color:#425e53}
+#ragas-switch{font-size:14px;text-underline-offset:3px}
+#ragas-individual .table-wrap{max-height:450px}
+#ragas-individual th{position:sticky;top:0;background:#e8f0df;z-index:1}
+#ragas-individual td:first-child{min-width:150px}
+#ragas-individual td:not(:first-child){white-space:nowrap}
+#ragas-individual tr:nth-child(even){background:#f1f5ec}
+#ragas-order{width:min(100%,300px)}
+#ragas-individual label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}

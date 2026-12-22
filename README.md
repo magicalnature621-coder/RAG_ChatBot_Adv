@@ -92,6 +92,14 @@ For another comparison, capture both commands with the label **baseline** before
 - StringPresence checks each expected phrase in the response and again in the citation excerpts. Token normalization removes punctuation and case. Scores average first per question and then over the selected set. This measures expected phrase coverage, including punctuation-insensitive matches. The answer quality section uses a separate judge.
 - The first comparison used the same 3,247 questions before and after fixes. These were used during development. For release decisions, collect independent student questions with complete model answers and review real failures.
 
+### Paired 200-question sample
+
+The [dashboard](http://127.0.0.1:8000/report.html#ragas) defaults to the completed sample when available. Expand **Scores for each question** to see all eight metrics by benchmark ID. Filter by question type, source page or answer provider. Sort by a metric to review the lowest scores first. The [full benchmark](http://127.0.0.1:8000/report.html?set=full#ragas) has separate progress and scores.
+
+This fixed development sample includes all 67 saved Groq answers and 133 local answers across 93 pages. Seed 42 selects 33 direct and 20 short-page local answers, then one passage per page from 80 randomly selected pages. The sample gives Groq more weight than the full test set. Compare the same 200 IDs across versions. These averages do not estimate site-wide accuracy.
+
+With the original private inputs, score files and paired comparison below available, run only the sample with `.\.runtime\ragas-env\Scripts\python.exe -m scripts.ragas_sample`. The script uses the saved responses, resumes missing judge scores and leaves the full queue paused. If the GPU runs out of memory on a long directory, rerun the same command with `--cpu` to score pending metrics without shortening the response. The local file `.runtime/ragas/sample200/scores.csv` includes questions and both sets of scores. The dashboard JSON includes IDs, page labels, answer sources, types and metrics only, alongside run metadata and aggregates.
+
 ### Answer quality for saved Groq and local responses
 
 Open [Groq only](http://127.0.0.1:8000/report.html?source=groq#ragas) or [all answers](http://127.0.0.1:8000/report.html#ragas). The 3,247-question run routed 67 answers through Groq and returned 3,180 locally. The judge scores Groq first, followed by local answers. Check each denominator before comparing filters. A partial average depends on processing order. Only the earlier Groq pipeline and the update have paired judge scores. The original local run has retrieval and reference checks.

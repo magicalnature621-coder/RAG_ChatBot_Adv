@@ -328,3 +328,56 @@ def test_answer_comparison_invariants():
         assert pair["after"]["similarity"] >= pair["before"]["similarity"] - 0.01
         assert pair["shift"]["correctness"] >= 0
         assert pair["shift"]["relevancy"] >= 0
+
+
+def test_paired_sample_scores_and_filters():
+    from collections import Counter
+    from statistics import fmean
+    from scripts.ragas_export import ROOT
+
+    path = ROOT / "frontend/ragas-sample.json"
+    if not path.exists():
+        pytest.skip("No completed sample")
+    report = json.loads(path.read_text(encoding="utf8"))
+    items = report["items"]
+    assert len(items) == len({r["id"] for r in items}) == 200
+    assert report["seed"] == 42
+    assert Counter(r["provider"] for r in items) == {"groq": 67, "local": 133}
+    assert Counter(r["kind"] for r in items) == {
+        "direct": 73,
+        "short": 47,
+        "passage": 80,
+    }
+    assert len({r["slug"] for r in items if r["kind"] == "passage"}) == 80
+    assert len({r["slug"] for r in items}) == 93
+    quality = {"faithfulness", "correctness", "relevancy"}
+    other = {"precision", "recall", "similarity", "presence", "evidence"}
+    for item in items:
+        assert set(item) == {"id", "kind", "slug", "provider", "before", "after"}
+        for phase in ("before", "after"):
+            assert set(item[phase]) == quality | other
+    for section, key in [("total", None), ("pages", "slug"), ("groups", "kind")]:
+        labels = {r[key] for r in items} if key else {None}
+        if key:
+            assert set(report["trial"][section]) == labels
+        for label in labels:
+            rows = [r for r in items if not key or r[key] == label]
+            for route in {"all", *(r["provider"] for r in rows)}:
+                chosen = [r for r in rows if route == "all" or r["provider"] == route]
+                slices = [report[k][section] for k in ("trial", "judged", "update")]
+                trial, judge, update = [(s[label] if key else s)[route] for s in slices]
+                n = len(chosen)
+                assert n == judge["attempted"] == judge["total"]
+                assert trial["final"] == update["before"]
+                for phase in ("before", "after"):
+                    assert n == update[phase]["n"]
+                    for name in quality | other:
+                        actual = fmean(r[phase][name] for r in chosen)
+                        if name in quality:
+                            assert judge["metrics"][name]["n"] == n
+                            displayed = judge["metrics"][name]["mean"]
+                            if phase == "after":
+                                displayed += update["shift"][name] / n
+                        else:
+                            displayed = update[phase][name]
+                        assert displayed == pytest.approx(actual, abs=0.00000051)

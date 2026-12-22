@@ -65,8 +65,9 @@ def schema(fields):
 class Judge(InstructorBaseRagasLLM):
     """A local Ollama adapter with compact prompts and indexed verdicts."""
 
-    def __init__(self, client, cache):
+    def __init__(self, client, cache, *, cpu=False):
         self.client, self.cache = client, cache
+        self.cpu = cpu
 
     def ask(self, instruction, data, spec, limit):
         text = instruction + "\n" + json.dumps(data, ensure_ascii=False)
@@ -87,6 +88,7 @@ class Judge(InstructorBaseRagasLLM):
                     "seed": 42,
                     "num_ctx": 4096 if len(text) < 8500 else 16384,
                     "num_predict": limit,
+                    **({"num_gpu": 0} if self.cpu else {}),
                 },
                 "keep_alive": "5m",
             },

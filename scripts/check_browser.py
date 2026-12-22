@@ -47,7 +47,27 @@ def run():
         expect(article.locator("mark").first).to_contain_text("any clarification")
         page.set_viewport_size({"width": 380, "height": 780})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        page.goto("http://127.0.0.1:8000/report.html")
+        page.goto("http://127.0.0.1:8000/report.html#ragas")
+        expect(page.locator("#ragas-scores section")).to_have_count(5)
+        if page.locator("#ragas-individual").is_visible():
+            expect(page.locator("#ragas-quality .delta")).to_have_count(3)
+            expect(page.locator("#ragas-overall")).to_contain_text("200 of 200")
+            page.locator("#ragas-list-label").click()
+            rows = page.locator("#ragas-individual-rows tr")
+            page.select_option("#ragas-order", "relevancy")
+            scores = rows.locator("td:nth-child(5)").all_text_contents()
+            numbers = [float(v.split("%")[0]) for v in scores]
+            assert numbers == sorted(numbers)
+            for route, n in [("groq", 67), ("local", 133), ("all", 200)]:
+                page.select_option("#ragas-route", route)
+                expect(rows).to_have_count(n)
+            for kind, n in [("direct", 73), ("short", 47), ("passage", 80)]:
+                page.select_option("#ragas-group", kind)
+                expect(rows).to_have_count(n)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            page.locator("#ragas-switch").click()
+        else:
+            page.goto("http://127.0.0.1:8000/report.html?set=full")
         expect(page.locator("#ragas-scores section")).to_have_count(5)
         expect(page.locator("#ragas-page option")).to_have_count(217)
         if page.locator("#ragas-route").is_visible():

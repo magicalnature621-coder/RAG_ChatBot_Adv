@@ -24,7 +24,22 @@
     return res.ok?res.json():null
   }
   try{
-    const [data,trial]=await Promise.all([load("/ragas.json"),load("/ragas-groq.json").catch(()=>null)])
+    const params=new URLSearchParams(location.search)
+    const [baseline,full,report]=await Promise.all([load("/ragas.json"),load("/ragas-groq.json").catch(()=>null),load("/ragas-sample.json").catch(()=>null)])
+    const available=report?.items?.length===200&&report.trial?.total?.all?.final?.n===200&&
+      report.judged?.total?.all?.attempted===200&&report.update?.total?.all?.after?.n===200&&
+      ["faithfulness","correctness","relevancy"].every(k=>report.judged.total.all.metrics?.[k]?.n===200)&&
+      ["run","benchmark","encoder","ragas"].every(k=>report.trial[k]===full?.[k]&&report.judged[k]===full?.[k]&&report.update[k]===full?.[k])
+    const sample=available&&params.get("set")!=="full"
+    const trial=sample?report.trial:full
+    const data=sample?{...baseline,total:trial.total.all.local,pages:Object.fromEntries(
+      Object.keys(trial.pages).map(k=>[k,baseline.pages[k]]))}:baseline
+    if(available){
+      const switcher=el("switch")
+      switcher.hidden=false
+      switcher.href=sample?"/report.html?set=full#ragas":"/report.html#ragas"
+      switcher.textContent=sample?"View the 3,247-question run":"View the completed 200-question sample"
+    }
     if(!data)throw Error("Missing evaluation")
     const paired=trial&&["benchmark","version","encoder","ragas"].every(k=>trial[k]===data[k])&&
       trial.previous_run===data.run&&trial.total.all.final.n===data.total.n
@@ -35,7 +50,7 @@
       ["correctness","Answer correctness","How closely does the answer match the reference facts and meaning?"],
       ["relevancy","Answer relevancy","How closely does a question inferred from the answer match the original?"]
     ]
-    let judged,update
+    let judged=sample?report.judged:null,update=sample?report.update:null
     function selected(report){
       const part=page.value?report?.pages?.[page.value]:group.value?report?.groups?.[group.value]:report?.total
       return part?.[route.value]
@@ -57,7 +72,7 @@
       const state=attempted===total?(missing?"Needs review":"Complete"):
         judged.state==="paused"?"Paused":judged.state!=="running"?"Saved checkpoint":
         ago>180?"Waiting for a new checkpoint":"Running"
-      el("overall").textContent="Full evaluation · "+count(attempted)+" of "+count(total)+" checked ("+(attempted*100/total).toFixed(1)+"%)"
+      el("overall").textContent=(sample?"Sample · ":"Full evaluation · ")+count(attempted)+" of "+count(total)+" checked ("+(attempted*100/total).toFixed(1)+"%)"
       el("bar").max=total
       el("bar").value=attempted
       el("heartbeat").textContent=state+" · Last result "+stamp.toLocaleTimeString()
@@ -86,6 +101,11 @@
         const totals=k=>count(Object.values(update.quotes).reduce((s,v)=>s+v[k],0))
         quotes.textContent="Passage check · "+totals("exact")+" of "+totals("n")+" answers reproduce the cited excerpt. "+
           totals("adjacent")+" include the expected words next to the quote, on the requested side when specified. This checks quotation accuracy separately from relevancy."
+      }
+      if(sample&&!quotes.hidden){
+        const passages=report.items.filter(r=>r.kind==="passage")
+        const low=passages.filter(r=>r.after.relevancy<0.5).length
+        quotes.textContent+=" "+low+" of "+passages.length+" passage answers scored below 50% relevancy. The judge can infer a question about the topic when the original request asks for an exact quote."
       }
       const boxes=el("quality")
       boxes.replaceChildren()
@@ -163,6 +183,32 @@
         "Each column uses the same "+count(slice.final.n)+" question IDs. Changes in percentages are in percentage points (pp). Similarity uses a 0 to 1 scale.":
         "Original and updated local scores for the full set."
     }
+    const order=el("order")
+    if(sample){
+      for(const [key,title] of [...quality,...metrics]){
+        add(order,"option",title+" · lowest first").value=key
+      }
+      order.onchange=individual
+    }
+    function individual(){
+      if(!sample)return
+      el("individual").hidden=false
+      const rows=report.items.filter(r=>(!group.value||group.value===r.kind)&&(!page.value||page.value===r.slug)&&
+        (route.value==="all"||route.value===r.provider))
+      if(order.value)rows.sort((a,b)=>a.after[order.value]-b.after[order.value]||a.id-b.id)
+      el("list-label").textContent="Scores for each question ("+count(rows.length)+")"
+      const body=el("individual-rows")
+      body.replaceChildren()
+      for(const item of rows){
+        const row=add(body,"tr")
+        add(row,"td","#"+item.id+" · "+item.slug)
+        add(row,"td",item.provider==="groq"?"Groq":"Local")
+        for(const [key] of [...quality,...metrics]){
+          const cell=add(row,"td",key==="similarity"?item.after[key].toFixed(5):percent(item.after[key]))
+          if(item.before[key]!==item.after[key])add(cell,"small","Was "+(key==="similarity"?item.before[key].toFixed(5):percent(item.before[key])))
+        }
+      }
+    }
     function render(){
       const label=page.value||group.selectedOptions[0].text
       const subset=paired&&(trial.pages[page.value]||trial.groups[group.value]||trial.total)
@@ -176,6 +222,7 @@
       el("count").textContent=count(row.n)+(row.n===1?" question":" questions")+(group.value||page.value?" · "+label:"")+
         (paired?" · "+route.selectedOptions[0].text:"")
       showQuality()
+      individual()
       el("scores").replaceChildren()
       for(const [key,title] of metrics){
         const box=add(el("scores"),"section")
@@ -203,6 +250,10 @@
       el("mix").textContent="First run · "+trial.initial_generated+" Groq answers and "+trial.initial_rejected+
         " rejected drafts. Previous Groq run · "+trial.replayed+" previously recorded model responses rechecked against the same prompts and "+
         trial.live+" new calls. Quoted excerpts, directory records and link lists are returned directly. A fallback counts as a local answer."
+      if(sample){
+        el("method").textContent="This fixed sample includes all 67 Groq answers and 133 local answers across 93 pages. The 200 questions cover 73 direct requests, 47 short-page checks and 80 passage checks."
+        el("mix").textContent="The local sample uses random seed 42, with 33 direct answers, 20 short-page answers and one quote from each of 80 distinct pages. Groq is overrepresented relative to the full benchmark. Scores apply to these 200 questions only."
+      }
       for(const id of ["method","route-label","mix"])el(id).hidden=false
     }
     if(paired&&new URLSearchParams(location.search).get("source")==="groq")route.value="groq"
@@ -212,9 +263,9 @@
     pages()
     el("content").hidden=false
     el("status").textContent="RAGAS "+data.ragas+" · "+count(data.total.n)+" questions across "+Object.keys(data.pages).length+" pages · "+
-      (paired?"Groq + local":"Local")+" · "+new Date(paired?trial.run:data.run).toLocaleString()
+      (paired?"Groq + local":"Local")+" · "+new Date(sample?judged.updated:paired?trial.run:data.run).toLocaleString()
     if(trial&&!paired)el("status").append(" · Groq comparison unavailable for this snapshot.")
-    if(paired)void refreshQuality()
+    if(paired&&!sample)void refreshQuality()
     const site=await load("/site-evaluation.json").catch(()=>null)
     if(site&&site.version!==data.version)el("status").append(" · The site snapshot has changed since this run.")
   }catch{

@@ -18,6 +18,7 @@
 <section id="ragas">
 <h2>RAGAS evaluation</h2>
 <p id="ragas-status" role="status">Loading local results…</p>
+<a id="ragas-switch" hidden></a>
 <div id="ragas-content" hidden>
 <div id="ragas-run" hidden>
 <div class="judge-heading"><strong id="ragas-overall"></strong><small id="ragas-heartbeat"></small></div>
@@ -50,6 +51,14 @@
 <details id="ragas-comparison" open hidden><summary>Same questions across runs</summary>
 <div class="table-wrap"><table class="coverage"><thead><tr id="ragas-head"></tr></thead><tbody id="ragas-deltas"></tbody></table></div>
 <p id="ragas-caption"></p>
+</details>
+<details id="ragas-individual" hidden>
+<summary id="ragas-list-label">Scores for each question</summary>
+<p>Question IDs refer to the original benchmark. Each row shows the latest scores and any previous values that changed.</p>
+<label>Sort questions by <select id="ragas-order"><option value="">Question ID</option></select></label>
+<div class="table-wrap" tabindex="0" aria-label="Individual scores"><table class="coverage">
+<thead><tr><th>Question ID and page</th><th>Answer source</th><th>Faithfulness</th><th>Correctness</th><th>Relevancy</th><th>Context precision</th><th>Context recall</th><th>Similarity</th><th>Phrase coverage</th><th>Evidence coverage</th></tr></thead>
+<tbody id="ragas-individual-rows"></tbody></table></div>
 </details>
 <details><summary>How to interpret the scores</summary>
 <p id="ragas-mix" hidden></p>
