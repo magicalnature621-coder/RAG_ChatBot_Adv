@@ -1,5 +1,5 @@
 from backend.tracing import retrieved
-from backend.rag import directory, programmes, library, groq
+from backend.rag import clubs, directory, programmes, library, groq
 import re
 from typing import Optional
 from backend.rag.vector_store import VectorStore, tokenize_cleaned, normalize_degrees
@@ -220,6 +220,13 @@ class RAGPipeline:
             q,
         ):
             return packet()
+        if not self.library.targeted(user_question):
+            groups = clubs.answer(user_question, history)
+            if groups:
+                return packet(*groups)
+            if clubs.unverified_listing(user_question):
+                retrieved("unverified club listing", user_question, [])
+                return packet()
         key = groq.key()
 
         def compose(local, candidates=None):

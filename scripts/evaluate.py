@@ -70,6 +70,21 @@ def cases():
         "What is the B.Tech 2029 cutoff?",
     ]:
         yield "unknown", q, None, []
+    yield (
+        "clubs",
+        "What are the clubs in this college?",
+        "codingClub",
+        [
+            "Beta Labs",
+            "Wildbeats",
+            "Sportec",
+            "Trendles",
+            "Mind Quest",
+            "Cyber Security Club",
+            "ENIGMA",
+        ],
+    )
+    yield "clubs", "Which club is for photography?", "socialClub", ["Chitrachaya"]
     for line in (ROOT / "tests/questions.tsv").read_text(encoding="utf8").splitlines():
         route, expected, q = line.split("|")
         yield "search", q, route, [expected]
