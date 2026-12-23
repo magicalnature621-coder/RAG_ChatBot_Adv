@@ -3,7 +3,7 @@ from datetime import date
 
 from backend.crawler.crawler import BASE, DATA, ROUTES, build, placements
 from backend.crawler.dynamic_pages import extract_faculty
-from backend.rag import embeddings
+from backend.rag import embeddings, fees
 from backend.rag.clubs import GROUPS
 from scripts.collect_site import CACHE
 from scripts.index_site import prepare_site, raw
@@ -30,6 +30,8 @@ def stage(work, previous=None):
         BASE + s in prior or BASE + s not in old for s in issues
     ):
         raise ValueError("Incomplete catalogue")
+    if not all(fees.tables(library[BASE + "admission"]["text"])):
+        raise ValueError("Review regular and DASA fee tables")
     for group in GROUPS:
         text = " ".join(library[BASE + group.page]["text"].split())
         if any(" ".join(line.split()) not in text for line in group.excerpts):

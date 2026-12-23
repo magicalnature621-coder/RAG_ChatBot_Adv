@@ -1,5 +1,5 @@
 from backend.tracing import retrieved
-from backend.rag import clubs, directory, programmes, library, groq
+from backend.rag import clubs, fees, directory, programmes, library, groq
 import re
 from typing import Optional
 from backend.rag.vector_store import VectorStore, tokenize_cleaned, normalize_degrees
@@ -184,39 +184,17 @@ class RAGPipeline:
         return fact("Placement statistics", PLACEMENT_URL, "\n\n".join(lines))
 
     def fees(self, q):
-        if re.search(
-            r"mtech|phd|dasa|ciwg|refund|scholarship|waiver|total|combined|international|late |reduction|deadline|due date",
-            q,
-        ):
+        page = self.library.docs.get(BASE + "admission", {}).get("text", self.admission)
+        text = fees.answer(q, page)
+        if not text:
             return packet()
-        match = re.search(
-            r"Fee Structure for the B\.Tech program \(Admission (\d{4})\)",
-            self.admission,
-            re.I,
-        )
-        if not match or any(y != match[1] for y in re.findall(r"20\d\d", q)):
-            return packet()
-        source = self.admission[match.end() :].split("DASA")[0]
-        rows = []
-        for key, title in [
-            ("Tuition Fee", "Tuition"),
-            ("Hostel/facility maintenance fee", "Hostel and facility maintenance"),
-            ("Mess Advance", "Mess advance"),
-        ]:
-            row = re.search(re.escape(key) + r"((?:\s*\|\s*[\d,]+/-){8})", source, re.I)
-            if not row:
-                return packet()
-            amounts = re.findall(r"([\d,]+)/-", row[1])
-            if amounts[::2] != amounts[1::2]:
-                return packet()
-            rows.append(title + " · " + " / ".join("₹" + v for v in amounts[::2]))
-        return fact(
-            "Admission fee table",
-            BASE + "admission",
-            f"B.Tech admission {match[1]} · Amount per semester in years 1 / 2 / 3 / 4\n\n"
-            + "\n\n".join(rows)
-            + "\n\nThese are selected charges. Check the full table for one-time fees and other costs.",
-        )
+        result = fact("B.Tech admissions and fees", BASE + "admission", text)
+        start = fees.REGULAR.search(page)
+        if start:
+            result["sources"][0]["snippet"] = (
+                page[start.start() :].split("JoSAA/CSAB/DASA")[0].strip()
+            )
+        return result
 
     def query(self, user_question, history=None):
         hello = _chitchat_reply(user_question)
@@ -240,6 +218,32 @@ class RAGPipeline:
             q,
         ):
             return packet()
+        # Short fee questions otherwise become arbitrary catalogue snippets.
+        if fees.SHORT.fullmatch(q):
+            for message in reversed(history or []):
+                if message["role"] != "user":
+                    continue
+                previous = normalize_degrees(message["content"])
+                if fees.SHORT.fullmatch(previous):
+                    continue
+                if programmes.keys(previous):
+                    programme = programmes.answer(
+                        "what about fees", [message], self.programme_data
+                    )
+                    return packet(*programme) if programme else packet()
+                if "btech" in previous:
+                    q += " " + " ".join(re.findall(r"20\d\d", previous))
+                break
+            return self.fees(q)
+        if (
+            re.search(r"\b(?:btech|ciwg|dasa)\b", q)
+            and re.search(r"\b(?:fees?|tuition|costs?|charges?)\b", q)
+            and not re.search(
+                r"mtech|phd|application|registration|exam|cutoff|placement|clubs?", q
+            )
+            and not library.phrases(user_question)
+        ):
+            return self.fees(q)
         if not self.library.targeted(user_question):
             groups = clubs.answer(user_question, history)
             if groups:
