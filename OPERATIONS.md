@@ -27,9 +27,9 @@
 - Monitor /healthz and /readyz from outside the deployment. Connect alerts for readiness failures, elevated 5xx responses, latency, stale snapshots and provider budget usage. Establish thresholds from real traffic. External alert routing, billing limits, recovery drills and independent security review still require the chosen host.
 - Deployment requires explicit project-owner approval after local review. No production credentials or deployment automation are included.
 
-## Daily local refresh
+## Monthly local refresh
 
-The local preview started by `Start CampusBot.cmd` watches immutable releases. Keep the original data and private .runtime catalogue in place. The daily updater requires the crawler environment, Chromium in .runtime/browsers, local search models, the frozen sample, saved candidate answers and Groq replay cache. Changed answers also need .runtime/ragas-env and the pinned local Ollama model. No Codex session, deployment or notification service is involved.
+The local preview started by `Start CampusBot.cmd` watches immutable releases. Keep the original data and private .runtime catalogue in place. The monthly updater requires the crawler environment, Chromium in .runtime/browsers, local search models, the frozen sample, saved candidate answers and Groq replay cache. Changed answers also need .runtime/ragas-env and the pinned local Ollama model. No Codex session, deployment or notification service is involved.
 
 From the project folder in PowerShell, use these commands.
 
@@ -44,7 +44,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 disable
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 remove
 ```
 
-Install or reinstall CampusBot-Adv-Daily for 04:00 machine time under the current interactive account. Windows can catch up after a missed start once signed in. It ignores overlaps. A file lock also excludes concurrent manual runs. The supervisor allows 50 minutes per attempt, with one retry after 15 seconds on collection failure. The task stops after two hours. Omit the scheduled run command when running manually.
+The updater runs on the first day of each month at 04:00 local time under the current interactive account. The installer keeps the existing task name `CampusBot-Adv-Daily` so it replaces the daily trigger in place. Windows can catch up after a missed start once signed in. It ignores overlaps. A file lock also excludes concurrent manual runs. The supervisor allows 50 minutes per attempt, with one retry after 15 seconds on collection failure. The task stops after two hours. Omit the scheduled run command when running manually.
 
 Watch [Knowledge updates](http://127.0.0.1:8000/report.html#updates) or [local JSON](http://127.0.0.1:8000/api/refresh). The page polls every 15 seconds and caches the schedule for one minute. Check [readiness](http://127.0.0.1:8000/readyz) for the served release. The dashboard's saved RAGAS charts describe the frozen baseline. The update panel shows the latest attempt and mean changes in score units. A missing comparison means there is no new quality result.
 
@@ -52,4 +52,4 @@ The crawler reads the institute SPA route list, homepage tabs and four programme
 
 The gate requires all 128 offline checks and no mean decrease across eight metrics on the exact frozen 200. It compares answer, provider, evidence and URLs. Changed rows use local RAGAS. Missing Groq completions block promotion without spending quota. Check .runtime/refresh/work/review.json for case IDs and .runtime/refresh/worker.log for private diagnostics. Do not commit or share these files. Investigate stale references against the source before separately reviewing benchmark changes. Never overwrite the frozen answers to pass the gate.
 
-Retry with the manual run command. A matching incomplete crawl resumes for two hours. After correcting suspect source data, wait for the next daily crawl or rename the stopped work folder to force a fresh collection. Releases live under .runtime/refresh/versions. The app validates before switching, keeps in-flight requests on their original pipeline, and reverts on load or readiness failure. Use rollback to switch to the preceding version and disable the task to pause automatic promotion. Keep both referenced versions. The weekly GitHub check uses its own disposable checkout.
+Retry with the manual run command. A matching incomplete crawl resumes for two hours. After correcting suspect source data, wait for the next monthly crawl or rename the stopped work folder to force a fresh collection. Releases live under .runtime/refresh/versions. The app validates before switching, keeps in-flight requests on their original pipeline, and reverts on load or readiness failure. Use rollback to switch to the preceding version and disable the task to pause automatic promotion. Keep both referenced versions. The weekly GitHub check uses its own disposable checkout.

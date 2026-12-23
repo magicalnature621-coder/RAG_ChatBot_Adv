@@ -4,7 +4,7 @@ An independent campus assistant built from [RAG-Chatbot at c55c58f](https://gith
 
 ## Run locally
 
-For the Windows daily updater, [setup, monitoring and rollback](OPERATIONS.md#daily-local-refresh) are separate from the weekly read-only CI check. Keep the original snapshot intact for recovery.
+For the Windows monthly updater, [setup, monitoring and rollback](OPERATIONS.md#monthly-local-refresh) are separate from the weekly read-only CI check. Keep the original snapshot intact for recovery.
 
 Use Python 3.12 on an x86-64 machine. The Desktop copy already has the environment and model files. Double-click **Start CampusBot.cmd** after stopping an existing instance. For a new checkout in Windows PowerShell, run
 
