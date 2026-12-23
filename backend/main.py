@@ -25,7 +25,12 @@ origin = os.environ.get("APP_ORIGIN", "").rstrip("/")
 if auth.PROD and (not db.USE_POSTGRES or not origin.startswith("https://")):
     raise RuntimeError("Production requires PostgreSQL and an HTTPS APP_ORIGIN")
 db.init_db()
+preview = not auth.PROD and os.getenv("CAMPUSBOT_LOCAL_PREVIEW") == "1"
 pipeline = RAGPipeline()
+if preview:
+    from backend import releases
+
+    pipeline = releases.refresh(pipeline)
 if auth.PROD and not pipeline.vector_store.semantic:
     raise RuntimeError("Install verified search models before serving")
 slots = threading.BoundedSemaphore(5)
@@ -45,10 +50,22 @@ async def lifespan(app):
             except Exception:
                 log.error("maintenance failed")
 
+    async def watch():
+        global pipeline
+        while True:
+            await asyncio.sleep(2)
+            try:
+                pipeline = await run_in_threadpool(releases.refresh, pipeline)
+            except Exception:
+                log.error("Local reload failed")
+
+    watcher = asyncio.create_task(watch()) if preview else None
     job = asyncio.create_task(maintenance())
     try:
         yield
     finally:
+        if watcher:
+            watcher.cancel()
         job.cancel()
         traces.close()
 
@@ -154,7 +171,18 @@ def health():
 def ready():
     if not db.row("SELECT 1 AS alive") or not pipeline.vector_store.chunks:
         raise HTTPException(503)
-    return {"status": "ready", "version": pipeline.vector_store.version}
+    return {
+        "status": "ready",
+        "version": pipeline.vector_store.version,
+        "release": getattr(pipeline, "release", "original"),
+    }
+
+
+@app.get("/api/refresh")
+def refresh_status(request: Request):
+    if not preview or request.client.host not in {"127.0.0.1", "::1"}:
+        raise HTTPException(404)
+    return releases.monitor(pipeline)
 
 
 @app.get("/api/status")
@@ -256,12 +284,11 @@ def rate(message_id: str, body: Vote, user=Depends(auth.get_current_user)):
 def answer(ref, chat, question):
     start = time.monotonic()
     sid = chat["id"]
+    active = pipeline
     try:
-        with traces.question(
-            ref, sid, question, pipeline.vector_store.version
-        ) as trace:
+        with traces.question(ref, sid, question, active.vector_store.version) as trace:
             previous = db.get_session_messages(sid, 8)
-            result = pipeline.query(question, history=previous)
+            result = active.query(question, history=previous)
             if trace is not None:
                 trace.update(result=result, end=time.perf_counter_ns())
             msg = dict(

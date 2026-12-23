@@ -57,7 +57,7 @@ def net(name):
     return Network(name)
 
 
-def matrix(texts):
+def matrix(texts, previous=None):
     model = net("encoder")
     key = hashlib.sha256((model.version + "\n" + "\0".join(texts)).encode()).hexdigest()
     path = ROOT / ".runtime" / (key + ".npy")
@@ -68,9 +68,15 @@ def matrix(texts):
                 return vectors
         except (ValueError, OSError, EOFError):
             pass
-    vectors = np.vstack(
-        [model.predict(texts[i : i + 12]) for i in range(0, len(texts), 12)]
-    )
+    # Only reuse vectors from the same pinned encoder. Preserve document order.
+    known = dict(zip(previous, matrix(previous))) if previous else {}
+    missing = list(dict.fromkeys(t for t in texts if t not in known))
+    for i in range(0, len(missing), 12):
+        batch = missing[i : i + 12]
+        known.update(zip(batch, model.predict(batch), strict=True))
+    vectors = np.vstack([known[t] for t in texts])
+    if vectors.shape != (len(texts), 384) or not np.isfinite(vectors).all():
+        raise ValueError("Invalid embeddings")
     try:
         path.parent.mkdir(exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp.npy")

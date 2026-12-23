@@ -38,3 +38,31 @@ async function show(){
  const me=await fetch("/api/auth/me");if(me.ok&&(await me.json()).user.admin)await live()
 }
 show().catch(()=>get("date").textContent="No report available. Run the offline evaluation.")
+
+async function updates(){
+ const panel=get("updates")
+ const stamp=v=>!v?"—":v==="Disabled"?v:new Date(v).toLocaleString()
+ try{
+  const response=await fetch("/api/refresh",{cache:"no-store"})
+  if(response.status===404)return
+  if(!response.ok)throw Error()
+  const d=await response.json(), c=d.changes, e=d.evaluation
+  panel.hidden=false
+  get("update-state").textContent=d.error||d.phase||"Waiting for first run"
+  panel.classList.toggle("failed",!!d.error)
+  get("update-times").replaceChildren()
+  for(const [label,value] of [["Last attempt",d.attempt],["Last success",d.success],["Next scheduled run",d.next]]){
+   const item=document.createElement("div"), title=document.createElement("strong")
+   title.textContent=label
+   item.append(title,stamp(value))
+   get("update-times").append(item)
+  }
+  get("update-version").textContent="Active version · "+d.active+"   /   Previous · "+(d.previous||"—")+"   /   Last rollback · "+stamp(d.recovered||d.rollback)
+  get("update-counts").replaceChildren()
+  if(c)for(const [label,value] of [["Pages added",c.added],["Pages edited",c.edited],["Pages removed",c.removed],["Chunks added",c.chunks_added],["Chunks removed",c.chunks_removed],["Embeddings reused",d.reuse]])tile("update-counts",label,value)
+  get("update-checks").textContent=e?e.offline+" offline checks passed · Frozen 200 · "+e.reused+" reused · "+e.affected+" changed · "+e.stale+" stale references · "+e.missing+" missing scores":"No comparison available for this attempt"
+  get("update-deltas").textContent=e?.delta?"Change from previous scores · "+Object.entries(e.delta).map(([k,v])=>k+" "+(v>0?"+":"")+Number(v.toFixed(6))).join("  ·  "):""
+ }catch{if(!panel.hidden)get("update-state").textContent="Monitor unavailable"}
+}
+updates()
+setInterval(updates,15000)

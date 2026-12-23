@@ -223,14 +223,14 @@ def tokenize_cleaned(text: str) -> List[str]:
 class VectorStore:
     """Immutable at serving time. Build updated snapshots in a separate process."""
 
-    def __init__(self, index_path=INDEX_PATH):
+    def __init__(self, index_path=INDEX_PATH, *, staged=False):
         self.index_path = index_path
         self._lock = threading.RLock()
         self.chunker = DocumentChunker()
         self.chunks = []
         self.version = "unpublished"
         self.semantic = (
-            index_path == INDEX_PATH
+            (staged or index_path == INDEX_PATH)
             and embeddings.available()
             and os.getenv("SEARCH_MODE") != "lexical"
         )

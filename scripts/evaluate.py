@@ -94,8 +94,8 @@ def mean(values):
     return round(sum(values) / len(values), 4) if values else None
 
 
-def evaluate():
-    app = RAGPipeline()
+def evaluate(app=None, output=None):
+    app = app or RAGPipeline()
     cases_out = []
     ranks = []
     precision = []
@@ -160,12 +160,13 @@ def evaluate():
     for case in cases_out:
         if not case["passed"]:
             print(case["question"], case["rank"], case["excerpt"][:110])
-    (ROOT / "frontend/evaluation.json").write_text(
+    (output or ROOT / "frontend/evaluation.json").write_text(
         json.dumps(dict(report, cases=cases_out), indent=2, ensure_ascii=False),
         encoding="utf8",
     )
     if min(groups.values()) < 0.85 or report["recall_at_5"] < 0.85:
         raise SystemExit(1)
+    return report
 
 
 if __name__ == "__main__":

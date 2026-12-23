@@ -107,7 +107,7 @@ def pdf_text(path):
         yield i, text
 
 
-def build(pages, records, table, asof, destination=DATA):
+def build(pages, records, table, asof, destination=DATA, reuse=None):
     if not {"admission", "campus", "phd_home", "btech_cs_home"} <= pages.keys():
         raise ValueError("Missing required page")
     if len(records) < 50 or len(table) < 3:
@@ -125,7 +125,10 @@ def build(pages, records, table, asof, destination=DATA):
         if UNTRUSTED.search(text) or len(text.strip()) < 50:
             raise ValueError(f"Invalid page {route}")
         url = BASE + route
-        chunks.extend(chunker.chunk_document(url, ROUTES[route], clean(text), url))
+        chunks.extend(
+            (reuse or {}).get(url)
+            or chunker.chunk_document(url, ROUTES[route], clean(text), url)
+        )
     for pdf in sorted((DATA / "approved").glob("*.pdf")):
         url = pdf.with_suffix(".url").read_text().strip()
         if not url.startswith(

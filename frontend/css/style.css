@@ -114,3 +114,12 @@ article mark{background:#e3f3bc;color:inherit;border-radius:3px}
 #ragas-individual tr:nth-child(even){background:#f1f5ec}
 #ragas-order{width:min(100%,300px)}
 #ragas-individual label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+
+#updates{margin:22px 0;padding:20px;border:1px solid #cddfd5;border-radius:16px;background:#f4f8f4;overflow-wrap:anywhere}
+#updates h2{margin:0}
+#update-state{color:#175949;text-transform:capitalize}
+#updates.failed #update-state{color:#963820}
+#update-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:16px}
+#update-times strong{display:block;color:var(--muted);font-size:13px}
+#updates .tiles{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#update-deltas,#update-version{font-size:13px}

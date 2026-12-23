@@ -31,47 +31,97 @@ def inventory(routes_html, homepage):
     )
 
 
-def collect(reuse=False, only=()):
-    CACHE.mkdir(parents=True, exist_ok=True)
+def permitted(url):
+    return allowed(url) or any(
+        url.startswith(f"https://{s}.iiitkottayam.ac.in/") for s in SUBS
+    )
+
+
+def discover(ctx):
+    def get(path):
+        res = ctx.request.get(BASE.split("#")[0] + path, max_redirects=0, timeout=15000)
+        if res.status != 200:
+            raise RuntimeError("Inventory unavailable")
+        return res.text()
+
+    routes = inventory(get("scripts/app.js"), get(""))
+    pages = {name: f"https://{name}.iiitkottayam.ac.in/" for name in SUBS}
+    if len(routes) > 350 or any("__" in r or r in {*SUBS, "routes"} for r in routes):
+        raise ValueError("Unexpected route inventory")
+    pages.update({r: BASE + r for r in routes})
+    return pages
+
+
+def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
+    cache.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
         ctx = b.new_context(service_workers="block", accept_downloads=False)
 
+        failures = []
+
         def guard(route):
             req = route.request
-            if (
-                allowed(req.url)
-                or any(
-                    req.url.startswith(f"https://{s}.iiitkottayam.ac.in/") for s in SUBS
-                )
-            ) and req.resource_type in {
+            if permitted(req.url) and req.resource_type in {
                 "document",
                 "script",
                 "stylesheet",
                 "xhr",
                 "fetch",
             }:
-                route.continue_()
+                if strict:
+                    try:
+                        res = route.fetch(max_redirects=0, timeout=15000)
+                        if res.status >= 400 and req.resource_type == "document":
+                            failures.append("document error")
+                        if 300 <= res.status < 400:
+                            if req.resource_type in {"document", "xhr", "fetch"}:
+                                failures.append("redirect")
+                            route.abort()
+                            return
+                        route.fulfill(response=res)
+                    except Exception:
+                        if req.resource_type in {"document", "xhr", "fetch"}:
+                            failures.append("request timeout")
+                        route.abort()
+                else:
+                    route.continue_()
             else:
                 route.abort()
 
         ctx.route("**/*", guard)
-        routes = inventory(
-            ctx.request.get(BASE.split("#")[0] + "scripts/app.js").text(),
-            ctx.request.get(BASE.split("#")[0]).text(),
-        )
-        pages = {name: f"https://{name}.iiitkottayam.ac.in/" for name in SUBS}
-        pages.update({r: BASE + r for r in routes})
-        (CACHE / "routes.json").write_text(json.dumps(pages))
+        pages = discover(ctx)
+        if previous and (
+            len(previous.keys() - pages.keys()) > len(previous) * 0.05
+            or (previous.keys() - pages.keys() and pages != discover(ctx))
+        ):
+            raise RuntimeError("Incomplete inventory")
+        inventory_file = cache / "routes.json"
+        if (
+            reuse
+            and inventory_file.exists()
+            and json.loads(inventory_file.read_text()) != pages
+        ):
+            reuse = False
+        if not reuse and strict:
+            # Do not resume into files from a different inventory after a crash.
+            for file in cache.glob("*.json"):
+                file.unlink()
+        inventory_file.write_text(json.dumps(pages))
+        fresh = True
         page = ctx.new_page()
         for i, (slug, url) in enumerate(pages.items()):
-            file = CACHE / (slug.replace("/", "__") + ".json")
+            file = cache / (slug.replace("/", "__") + ".json")
             if only and slug not in only:
                 continue
             if reuse and file.exists():
-                continue
+                cached = json.loads(file.read_text(encoding="utf8"))
+                if cached["text"].strip() not in {"", "IIIT Kottayam"}:
+                    continue
+                fresh = True
             try:
-                if only or slug in SUBS or slug == "campus":
+                if fresh or only or slug in SUBS or slug == "campus":
+                    fresh = False
                     page.close()
                     page = ctx.new_page()
                     page.goto(url, wait_until="domcontentloaded", timeout=20000)
@@ -92,7 +142,22 @@ def collect(reuse=False, only=()):
                         page.wait_for_timeout(3800)
                 html = page.content() if slug in SUBS else main_content_html(page)
                 data = parse_html(html, url)
+                if strict:
+                    for _ in range(20):
+                        if data["text"].strip() not in {"", "IIIT Kottayam"}:
+                            break
+                        page.wait_for_timeout(750)
+                        html = (
+                            page.content() if slug in SUBS else main_content_html(page)
+                        )
+                        data = parse_html(html, url)
+                    else:
+                        raise RuntimeError("Unrendered page")
                 data.update(html=html, actual=page.url, title=page.title())
+                if strict and failures:
+                    raise RuntimeError("Partial crawl")
+                if strict and (not permitted(page.url) or not data["text"].strip()):
+                    raise ValueError("Missing page")
                 tmp = file.with_suffix(".tmp")
                 tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
                 tmp.replace(file)
@@ -105,6 +170,10 @@ def collect(reuse=False, only=()):
                 )
             except Exception as e:
                 print(i, slug, type(e).__name__, flush=True)
+                if strict:
+                    raise
+        if strict and (failures or discover(ctx) != pages):
+            raise RuntimeError("Inventory changed during crawl")
         b.close()
 
 

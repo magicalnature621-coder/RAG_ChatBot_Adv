@@ -110,11 +110,19 @@ def resolve(question, history):
 
 
 class RAGPipeline:
-    def __init__(self, vector_store=None):
+    def __init__(self, vector_store=None, *, snapshot=None):
+        import json
+
+        def load(name):
+            return json.loads((snapshot / (name + ".json")).read_text(encoding="utf8"))
+
+        if snapshot:
+            vector_store = VectorStore(str(snapshot / "vector_index.json"), staged=True)
+        self.programme_data = load("programmes") if snapshot else None
         self.vector_store = vector_store or VectorStore()
-        self.data = load_structured()
-        self.directory = directory.load(self.data)
-        self.library = library.Library()
+        self.data = load("structured") if snapshot else load_structured()
+        self.directory = load("directory") if snapshot else directory.load(self.data)
+        self.library = library.Library(load("library") if snapshot else None)
         self.protected_names = protected_names(self.directory, self.library.docs)
         if (
             not self.vector_store.chunks
@@ -249,7 +257,7 @@ class RAGPipeline:
             and programmes.keys(user_question)
             and not re.search(r"\b(?:from|on) the .+ page\b", q)
         ):
-            programme = programmes.answer(user_question, history)
+            programme = programmes.answer(user_question, history, self.programme_data)
             if programme:
                 return compose(packet(*programme))
         if self.library.targeted(user_question) and not UNTRUSTED.search(user_question):
@@ -268,7 +276,7 @@ class RAGPipeline:
             if library.phrases(user_question):
                 return packet()
         if history and not programmes.keys(user_question):
-            programme = programmes.answer(user_question, history)
+            programme = programmes.answer(user_question, history, self.programme_data)
             if programme:
                 return compose(packet(*programme))
         entry = directory.directory(user_question.lower(), self.directory, history)

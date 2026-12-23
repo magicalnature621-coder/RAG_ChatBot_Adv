@@ -13,10 +13,8 @@
 
 - The runtime reads an immutable pair of knowledge files. The version identifies their joint content. Run `python scripts/models.py` to install pinned, verified ONNX weights and tokenizer files. Keep models and the generated vector cache outside Git. Local development can fall back to lexical retrieval if models are missing. Production refuses that fallback.
 - Run `python -m playwright install chromium --only-shell` once. The Desktop checkout already has a browser under .runtime. To use it in PowerShell, set `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\.runtime\browsers"`.
-- From a clean working tree, run `python -m backend.crawler.scheduler`. The job builds a candidate using the approved institute routes, checks source counts and placement records, reruns evaluation and tests and restores prior files on a rejected candidate. Review the diff for omissions, unexpected instructions, outdated dates and personal information. A successful job changes local files only. Restart the app to load the new snapshot.
 - The scheduled GitHub check runs weekly on Mondays at 01:35 UTC. It flags drift in its log and fails when quality checks fail. It has read-only repository permissions. It does not publish crawled data, change the branch or deploy. Review Actions notifications and run the local refresh when content changes.
 - For a reviewed text PDF, place a file and matching .url file under data/approved. The URL must identify the source PDF on the institute HTTPS domain. Pages get distinct citations. Scans require human-reviewed OCR before ingestion. Keep raw documents out of Git. Change the route allowlist only in code review.
-- Roll back content by restoring data/vector_index.json, data/structured.json and frontend/evaluation.json together from a known good release. Never publish the original-local branch, raw crawler dumps, models, local DB, .runtime or .env.
 
 ## Database and release checks
 
@@ -28,3 +26,30 @@
 - Set network timeouts, HTTPS termination, forwarded-client trust for your exact proxy and edge rate limits. The sample launch disables forwarded headers. Without a trusted proxy configuration all clients behind one proxy share its IP quota. Set database capacity for six pool connections per process and test under representative traffic.
 - Monitor /healthz and /readyz from outside the deployment. Connect alerts for readiness failures, elevated 5xx responses, latency, stale snapshots and provider budget usage. Establish thresholds from real traffic. External alert routing, billing limits, recovery drills and independent security review still require the chosen host.
 - Deployment requires explicit project-owner approval after local review. No production credentials or deployment automation are included.
+
+## Daily local refresh
+
+The local preview started by `Start CampusBot.cmd` watches immutable releases. Keep the original data and private .runtime catalogue in place. The daily updater requires the crawler environment, Chromium in .runtime/browsers, local search models, the frozen sample, saved candidate answers and Groq replay cache. Changed answers also need .runtime/ragas-env and the pinned local Ollama model. No Codex session, deployment or notification service is involved.
+
+From the project folder in PowerShell, use these commands.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 install
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 status
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 run
+.\.venv\Scripts\python.exe -m scripts.refresh status
+.\.venv\Scripts\python.exe -m scripts.refresh run
+.\.venv\Scripts\python.exe -m scripts.refresh rollback
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 disable
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule.ps1 remove
+```
+
+Install or reinstall CampusBot-Adv-Daily for 04:00 machine time under the current interactive account. Windows can catch up after a missed start once signed in. It ignores overlaps. A file lock also excludes concurrent manual runs. The supervisor allows 50 minutes per attempt, with one retry after 15 seconds on collection failure. The task stops after two hours. Omit the scheduled run command when running manually.
+
+Watch [Knowledge updates](http://127.0.0.1:8000/report.html#updates) or [local JSON](http://127.0.0.1:8000/api/refresh). The page polls every 15 seconds and caches the schedule for one minute. Check [readiness](http://127.0.0.1:8000/readyz) for the served release. The dashboard's saved RAGAS charts describe the frozen baseline. The update panel shows the latest attempt and mean changes in score units. A missing comparison means there is no new quality result.
+
+The crawler reads the institute SPA route list, homepage tabs and four programme landing pages sequentially, capped at 350 SPA routes. Unexpected redirects, incomplete responses, untrusted content, more than 5% loss of routes, pages, chunks or faculty, lost placement years, lost wardens and unsupported curated evidence block promotion. Review club excerpts and programme assumptions in backend/rag when evidence changes. Only approved local PDFs are included in the core. New linked PDFs need review.
+
+The gate requires all 128 offline checks and no mean decrease across eight metrics on the exact frozen 200. It compares answer, provider, evidence and URLs. Changed rows use local RAGAS. Missing Groq completions block promotion without spending quota. Check .runtime/refresh/work/review.json for case IDs and .runtime/refresh/worker.log for private diagnostics. Do not commit or share these files. Investigate stale references against the source before separately reviewing benchmark changes. Never overwrite the frozen answers to pass the gate.
+
+Retry with the manual run command. A matching incomplete crawl resumes for two hours. After correcting suspect source data, wait for the next daily crawl or rename the stopped work folder to force a fresh collection. Releases live under .runtime/refresh/versions. The app validates before switching, keeps in-flight requests on their original pipeline, and reverts on load or readiness failure. Use rollback to switch to the preceding version and disable the task to pause automatic promotion. Keep both referenced versions. The weekly GitHub check uses its own disposable checkout.

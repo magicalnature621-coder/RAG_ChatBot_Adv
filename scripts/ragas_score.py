@@ -148,19 +148,8 @@ def compare_runs(report, scores, rows):
     )
 
 
-async def evaluate(label):
-    dest = OUT / label
-    rows = read(dest / "answers.json")
-    inputs = read(dest / "inputs.json")
-    bench = read(OUT / "questions.json")
-    if (
-        fingerprint(bench) != inputs["benchmark"]
-        or fingerprint(rows) != inputs["answers"]
-        or len(rows) != len(bench["cases"])
-    ):
-        raise ValueError("Dataset changed after export")
-    matrix = np.load(dest / "vectors.npy", allow_pickle=False)
-    similarity = SemanticSimilarity(embeddings=LocalEmbeddings(inputs["texts"], matrix))
+async def score_inputs(rows, cases, encoder):
+    similarity = SemanticSimilarity(embeddings=encoder)
     precision = IDBasedContextPrecision()
     recall = IDBasedContextRecall()
     presence = StringPresence()
@@ -179,7 +168,7 @@ async def evaluate(label):
         return fmean(scores)
 
     scores = []
-    for r, gold in zip(rows, bench["cases"], strict=True):
+    for r, gold in zip(rows, cases, strict=True):
         if any(r[k] != v for k, v in gold.items()):
             raise ValueError("Mismatched test labels")
         sample = SingleTurnSample(
@@ -204,6 +193,24 @@ async def evaluate(label):
         if not all(math.isfinite(v) for v in values.values()):
             raise ValueError(f"Non-finite result at case {r['id']}")
         scores.append({**{k: r[k] for k in ("id", "kind", "slug")}, **values})
+    return scores
+
+
+async def evaluate(label):
+    dest = OUT / label
+    rows = read(dest / "answers.json")
+    inputs = read(dest / "inputs.json")
+    bench = read(OUT / "questions.json")
+    if (
+        fingerprint(bench) != inputs["benchmark"]
+        or fingerprint(rows) != inputs["answers"]
+        or len(rows) != len(bench["cases"])
+    ):
+        raise ValueError("Dataset changed after export")
+    matrix = np.load(dest / "vectors.npy", allow_pickle=False)
+    scores = await score_inputs(
+        rows, bench["cases"], LocalEmbeddings(inputs["texts"], matrix)
+    )
     pages = {
         s: summarize([x for x in scores if x["slug"] == s])
         for s in sorted({x["slug"] for x in scores})

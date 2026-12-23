@@ -195,7 +195,7 @@ def programme_levels(row, q):
     return "\n".join(lines)
 
 
-def answer(question, history):
+def answer(question, history, data=None):
     q = question.lower()
     which = keys(q)
     if (
@@ -217,7 +217,7 @@ def answer(question, history):
     ):
         return None
     local = DATA.parent / ".runtime/programmes.json"
-    data = json.loads(
+    data = data or json.loads(
         (local if local.exists() else DATA / "programmes.json").read_text(
             encoding="utf8"
         )

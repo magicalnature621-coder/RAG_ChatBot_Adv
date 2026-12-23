@@ -148,5 +148,5 @@ def parse_html(html_content: str, url: str) -> Dict[str, Any]:
         "url": url,
         "title": title,
         "text": clean_text,
-        "links": list(set(parser.links)),
+        "links": sorted(set(parser.links)),
     }

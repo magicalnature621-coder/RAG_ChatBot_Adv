@@ -9,9 +9,9 @@ from backend.crawler.crawler import clean, BASE, UNTRUSTED, ROUTES
 from scripts.collect_site import CACHE
 
 
-def raw(n):
+def raw(n, cache=CACHE):
     return json.loads(
-        (CACHE / (n.replace("/", "__") + ".json")).read_text(encoding="utf8")
+        (cache / (n.replace("/", "__") + ".json")).read_text(encoding="utf8")
     )
 
 
@@ -36,17 +36,20 @@ def title(slug, record):
     ).title()
 
 
-def prepare_site():
-    routes = raw("routes")
+def prepare_site(cache=CACHE, destination=PATH.parent):
+    def raw_page(slug):
+        return raw(slug, cache)
+
+    routes = raw_page("routes")
     out = {}
     issues = {}
-    directory = prepare(raw("faculty"), raw("campus"))
-    degrees = extract({k: raw(k) for k in LABELS})
+    directory = prepare(raw_page("faculty"), raw_page("campus"))
+    degrees = extract({k: raw_page(k) for k in LABELS})
     seen = {}
     for slug in sorted(routes, key=lambda s: s != "campus/hostel"):
         url = routes[slug]
         try:
-            d = raw(slug)
+            d = raw_page(slug)
         except FileNotFoundError:
             issues[slug] = "Could not load"
             continue
@@ -83,7 +86,7 @@ def prepare_site():
             continue
         seen[identity] = slug
         if slug in {"nationalScholarship", "magazine"}:
-            body += "\n" + "\n".join(d["links"])
+            body += "\n" + "\n".join(sorted(d["links"]))
         if slug == "fdp_webinar" and 'href="#!fdp"' in d["html"]:
             body += "\n" + BASE + "fdp"
         if slug == "faculty":
@@ -114,6 +117,7 @@ def prepare_site():
         (LOCAL.with_name("programmes.json"), degrees),
         (LOCAL.with_name("manifest.json"), manifest),
     ]:
+        f = destination / f.name
         tmp = f.with_suffix(".tmp")
         tmp.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf8")
         tmp.replace(f)
