@@ -1,0 +1,10 @@
+[Unit]
+Description=Monthly CampusBot refresh on the first at 04:00 India time
+
+[Timer]
+OnCalendar=*-*-01 04:00:00 Asia/Kolkata
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

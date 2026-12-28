@@ -5,6 +5,7 @@ import json
 import os
 import time
 import logging
+import hashlib
 import threading
 import httpx
 from backend import database as db
@@ -133,25 +134,50 @@ class LLMProvider:
         )
 
     def _generate(self, key, prompt, sources, fallback, require_all):
-        if self.blocked.get("groq", 0) > time.monotonic():
-            return dict(fallback, fallback_reason="cooldown")
-        try:
-            reserved = len(prompt.encode()) + len(groq.POLICY.encode()) + 1600
-            window = int(time.time()) // 86400
-            if not self._reserve(reserved):
-                return dict(fallback, fallback_reason="daily budget")
-            model = os.getenv("GROQ_MODEL", MODELS["groq"])
-            raw, units = self._completion(key, model, prompt)
-            if window == int(time.time()) // 86400:
-                db.reconcile_tokens(window, reserved, units)
-        except Exception as e:
-            log.warning("provider=groq state=failed type=%s", type(e).__name__)
-            self.blocked["groq"] = time.monotonic() + 45
-            reason = type(e).__name__
-            if isinstance(e, httpx.HTTPStatusError):
-                reason = f"Groq HTTP {e.response.status_code}"
-            return dict(fallback, fallback_reason=reason)
-        return self._render(raw, units, sources, fallback, require_all, prompt)
+        # A refresh job supplies an explicit tuple. Offline replays never read live keys.
+        if isinstance(key, tuple):
+            pool = key
+        else:
+            configured = groq.keys()
+            pool = configured if configured and key == configured[0] else (key,)
+        deadline = time.monotonic() + 15
+        reason = "cooldown"
+        for credential in pool:
+            now = time.monotonic()
+            if now >= deadline or self.blocked.get("groq", 0) > now:
+                break
+            slot = hashlib.sha256(credential.encode()).digest()
+            if self.blocked.get(slot, 0) > now:
+                continue
+            try:
+                reserved = len(prompt.encode()) + len(groq.POLICY.encode()) + 1600
+                window = int(time.time()) // 86400
+                if not self._reserve(reserved):
+                    return dict(fallback, fallback_reason="daily budget")
+                model = os.getenv("GROQ_MODEL", MODELS["groq"])
+                raw, units = self._completion(credential, model, prompt)
+                if window == int(time.time()) // 86400:
+                    db.reconcile_tokens(window, reserved, units)
+            except Exception as exc:
+                reason = type(exc).__name__
+                log.warning("provider=groq state=failed type=%s", reason)
+                if isinstance(exc, httpx.HTTPStatusError):
+                    status = exc.response.status_code
+                    reason = f"Groq HTTP {status}"
+                    if status == 429:
+                        # Groq quotas are organization-wide, including backup keys.
+                        retry = exc.response.headers.get("retry-after", "")
+                        delay = int(retry) if retry.isdigit() and len(retry) < 9 else 60
+                        self.blocked["groq"] = time.monotonic() + max(1, delay)
+                        break
+                    if status not in (401, 403, 408) and status < 500:
+                        break
+                elif not isinstance(exc, httpx.TransportError):
+                    break
+                self.blocked[slot] = time.monotonic() + 45
+                continue
+            return self._render(raw, units, sources, fallback, require_all, prompt)
+        return dict(fallback, fallback_reason=reason)
 
     def _completion(self, key, model, prompt):
         return groq.request(key, model, prompt)

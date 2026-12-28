@@ -1,6 +1,10 @@
-"""No network generation. Only new judge inputs go to local RAGAS."""
+"""Frozen replay with opt-in generation on cache misses and local RAGAS."""
 
 import math
+import os
+import time
+from backend import database as db
+from backend.rag import groq
 import subprocess
 from statistics import fmean
 from unittest.mock import patch
@@ -33,7 +37,38 @@ def compare(before, after):
     return {k: mean(after, k) - mean(before, k) for k in METRICS}
 
 
+FROZEN_HASH = "f7228a5b195aad6856b89762c4dbd1a015fb0a9e31cc83d4dab6886e9827eff2"
+
+
+class RefreshMeter(Measured):
+    """Serial background worker. Keep pacing outside the chat request timeout."""
+
+    def _limited(self, fallback, task, *args):
+        return task(*args)
+
+    def _generate(self, key, prompt, sources, fallback, require_all):
+        path = self._cache(os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), prompt)
+        if not path.exists() and self.live:
+            time.sleep(max(0, self.next_call - time.monotonic()))
+        result = super()._generate(key, prompt, sources, fallback, require_all)
+        if self.live and result.get("provider") == "fallback":
+            if self.origin == "live":
+                path.unlink(missing_ok=True)
+            raise RuntimeError("Missing completion after provider failure")
+        return result
+
+
 def frozen():
+    subset = read(OUT / "sample200/frozen.json")
+    if subset is not None:
+        if (
+            fingerprint(subset) != FROZEN_HASH
+            or net("encoder").version
+            != read(ROOT / "frontend/ragas-sample.json")["update"]["encoder"]
+        ):
+            raise ValueError("Invalid frozen sample")
+        return subset
+
     report = read(ROOT / "frontend/ragas-sample.json")
     saved = read(OUT / "candidate/answers.json")
     ids = [item["id"] for item in report["items"]]
@@ -78,12 +113,18 @@ def run(app, work, prior, previous=None):
         raise ValueError("Offline regression")
     base = frozen()
     before = read(previous / "sample.json") if previous else base
-    app.llm = Measured(OUT / "groq-cache", live=False)
+    live = os.getenv("REFRESH_GROQ") == "1"
+    keys = groq.credentials(os.environ) if live else ()
+    if live:
+        if not keys:
+            raise ValueError("Refresh credentials unavailable")
+        db.init_db()
+    app.llm = RefreshMeter(OUT / "groq-cache", live=live)
     rows = []
     todo = []
     review = []
     missing = []
-    with patch("backend.rag.groq.key", return_value="offline-replay"):
+    with patch("backend.rag.groq.key", return_value=keys or "offline-replay"):
         for row, old in zip(base, before, strict=True):
             if any(
                 row[k] != old[k]
@@ -93,6 +134,7 @@ def run(app, work, prior, previous=None):
             if stale(row, prior, app.library.docs):
                 review.append(row["id"])
                 continue
+            app.llm.origin = "local"
             try:
                 result = app.query(row["question"])
             except RuntimeError as exc:
@@ -121,18 +163,26 @@ def run(app, work, prior, previous=None):
     )
     save(work / "evaluation.json", summary)
     save(work / "review.json", dict(stale=review, uncached=missing))
-    if review or missing or app.llm.calls:
+    if review or missing or (app.llm.calls and not live):
         raise ValueError("Reference or generation review required")
     if todo:
         save(work / "changed.json", todo)
         subprocess.run(
             [
-                str(OUT.parent / "ragas-env/Scripts/python.exe"),
+                os.getenv("RAGAS_PYTHON")
+                or str(
+                    OUT.parent
+                    / (
+                        "ragas-env/Scripts/python.exe"
+                        if os.name == "nt"
+                        else "ragas-env/bin/python"
+                    )
+                ),
                 "-m",
                 "scripts.refresh_judge",
                 str(work),
             ],
-            timeout=1500,
+            timeout=7200 if os.name == "posix" else 1500,
             check=True,
             cwd=ROOT,
         )

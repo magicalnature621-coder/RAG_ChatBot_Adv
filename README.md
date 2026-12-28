@@ -2,6 +2,10 @@
 
 An independent campus assistant built from [RAG-Chatbot at c55c58f](https://github.com/magicalnature621-coder/RAG-Chatbot/tree/c55c58fa88889abe4516f875a9d4703451bd6cc3). The original repository and its deployment remain separate. Verify consequential information with [IIIT Kottayam](https://iiitkottayam.ac.in/#!/home).
 
+## Linux hosting
+
+See the [Linux setup and recovery guide](deploy/README.md) for private persistent storage, production hot reload, the monthly systemd timer and offline acceptance checks. The server can use up to five Groq credentials with a shared budget. Keep secrets outside the repository.
+
 ## Run locally
 
 For the Windows monthly updater, [setup, monitoring and rollback](OPERATIONS.md#monthly-local-refresh) are separate from the weekly read-only CI check. Keep the original snapshot intact for recovery.

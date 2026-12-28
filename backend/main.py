@@ -26,10 +26,13 @@ if auth.PROD and (not db.USE_POSTGRES or not origin.startswith("https://")):
     raise RuntimeError("Production requires PostgreSQL and an HTTPS APP_ORIGIN")
 db.init_db()
 preview = not auth.PROD and os.getenv("CAMPUSBOT_LOCAL_PREVIEW") == "1"
+hot_reload = preview or (auth.PROD and os.getenv("CAMPUSBOT_HOT_RELOAD") == "1")
 pipeline = RAGPipeline()
-if preview:
+if hot_reload:
     from backend import releases
 
+    if auth.PROD and not releases.ACTIVE.exists():
+        raise RuntimeError("Mount a verified runtime seed for production hot reload")
     pipeline = releases.refresh(pipeline)
 if auth.PROD and not pipeline.vector_store.semantic:
     raise RuntimeError("Install verified search models before serving")
@@ -57,9 +60,9 @@ async def lifespan(app):
             try:
                 pipeline = await run_in_threadpool(releases.refresh, pipeline)
             except Exception:
-                log.error("Local reload failed")
+                log.error("Knowledge reload failed")
 
-    watcher = asyncio.create_task(watch()) if preview else None
+    watcher = asyncio.create_task(watch()) if hot_reload else None
     job = asyncio.create_task(maintenance())
     try:
         yield
@@ -180,7 +183,9 @@ def ready():
 
 @app.get("/api/refresh")
 def refresh_status(request: Request):
-    if not preview or request.client.host not in {"127.0.0.1", "::1"}:
+    if auth.PROD and hot_reload:
+        auth.admin(request)
+    elif not preview or request.client.host not in {"127.0.0.1", "::1"}:
         raise HTTPException(404)
     return releases.monitor(pipeline)
 

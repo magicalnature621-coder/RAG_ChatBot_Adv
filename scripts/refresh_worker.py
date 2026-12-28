@@ -18,8 +18,17 @@ WORK = HOME / "work"
 
 def ready():
     try:
-        response = httpx.get("http://127.0.0.1:8000/readyz", timeout=4, trust_env=False)
+        response = httpx.get(
+            os.getenv("REFRESH_READY_URL", "http://127.0.0.1:8000/readyz"),
+            headers={"Host": os.environ["APP_ORIGIN"].split("//")[-1]}
+            if os.getenv("REFRESH_READY_URL")
+            else {},
+            timeout=4,
+            trust_env=False,
+        )
     except httpx.ConnectError:
+        if os.getenv("REFRESH_READY_URL"):
+            raise
         return None
     response.raise_for_status()
     return response.json()["release"]
@@ -76,10 +85,9 @@ def execute(action):
     # Resume only this source generation, and never mix yesterday's pages.
     checkpoint = WORK / "started.json"
     started = read(checkpoint, {})
-    resume = (
-        started.get("base") == pointer["current"]
-        and time.time() - started.get("time", 0) < 7200
-    )
+    resume = started.get("base") == pointer["current"] and time.time() - started.get(
+        "time", 0
+    ) < (2 * 86400 if os.name == "posix" else 7200)
     if not resume:
         if WORK.exists():
             # Only the disposable, unpromoted work tree expires.

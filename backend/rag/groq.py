@@ -56,22 +56,34 @@ FORMAT = {
 }
 
 
-def key():
-    # Explicit server settings take priority. Never load a Desktop key in offline jobs.
+def credentials(values):
+    names = ["GROQ_API_KEY", *(f"GROQ_API_KEY_{i}" for i in range(2, 6))]
+    return tuple(
+        dict.fromkeys(
+            value for name in names if (value := (values.get(name) or "").strip())
+        )
+    )
+
+
+def keys():
     choice = os.getenv("LLM_PROVIDER", "").strip().lower()
     if choice:
-        return os.getenv("GROQ_API_KEY", "").strip() if choice == "groq" else ""
-    if os.getenv("CAMPUSBOT_LOCAL_PREVIEW") != "1" or os.getenv(
+        return credentials(os.environ) if choice == "groq" else ()
+    if os.getenv("CAMPUSBOT_LOCAL_PREVIEW") == "1" and os.getenv(
         "APP_ENV", "development"
-    ).lower() not in {"development", "local"}:
-        return ""
-    try:
-        if KEY_FILE.is_file():
-            values = dotenv_values(KEY_FILE, interpolate=False, encoding="utf-8-sig")
-            return (values.get("GROQ_API_KEY") or "").strip()
-    except (OSError, UnicodeError):
-        pass
-    return ""
+    ).lower() in {"development", "local"}:
+        try:
+            if KEY_FILE.is_file():
+                return credentials(
+                    dotenv_values(KEY_FILE, interpolate=False, encoding="utf-8-sig")
+                )
+        except (OSError, UnicodeError):
+            pass
+    return ()
+
+
+def key():
+    return next(iter(keys()), "")
 
 
 # The FAQ and course cards disagree. Keep this qualification separate from

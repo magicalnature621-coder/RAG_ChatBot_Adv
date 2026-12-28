@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh CampusBot knowledge and validate frozen sample
+Requires=docker.service
+StartLimitIntervalSec=3d
+StartLimitBurst=2
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/campusbot
+ExecStart=/usr/bin/docker compose --env-file /etc/campusbot.env -f deploy/compose.yaml run --rm -T refresh
+TimeoutStartSec=7h
+Restart=on-failure
+RestartSec=24h

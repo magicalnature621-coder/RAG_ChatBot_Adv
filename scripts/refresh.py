@@ -1,4 +1,4 @@
-"""Local-only, single-writer refresh supervisor."""
+"""Single-writer refresh supervisor."""
 
 import argparse
 import json
@@ -28,7 +28,7 @@ def read(path, default=None):
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(".tmp")
+    temp = path.with_suffix(f".{os.getpid()}.tmp")
     temp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf8")
     temp.replace(path)
 
@@ -73,10 +73,15 @@ def main():
         )
         env = dict(
             os.environ,
-            PLAYWRIGHT_BROWSERS_PATH=str(ROOT / ".runtime/browsers"),
-            GROQ_API_KEY="",
+            PLAYWRIGHT_BROWSERS_PATH=os.getenv(
+                "PLAYWRIGHT_BROWSERS_PATH", str(ROOT / ".runtime/browsers")
+            ),
             CAMPUSBOT_LOCAL_PREVIEW="0",
         )
+        if env.get("REFRESH_GROQ") != "1":
+            for name in list(env):
+                if name.startswith("GROQ_API_KEY"):
+                    del env[name]
         for attempt in range(2):
             with (HOME / "worker.log").open("ab") as log:
                 try:
@@ -86,7 +91,7 @@ def main():
                         env=env,
                         stdout=log,
                         stderr=log,
-                        timeout=3000,
+                        timeout=10800 if os.name == "posix" else 3000,
                     )
                 except subprocess.TimeoutExpired:
                     update(error="Worker timeout", phase="failed")

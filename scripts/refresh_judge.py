@@ -2,6 +2,7 @@
 
 import asyncio
 import sys
+import os
 from pathlib import Path
 import httpx
 from scripts.ragas_score import (
@@ -29,7 +30,7 @@ from scripts.ragas_judge import (
 async def judge(work):
     report = read(ROOT / "frontend/ragas-sample.json")
     ids = {item["id"] for item in report["items"]}
-    rows = read(work / "changed.json")
+    rows = read(work / "changed.json") if work else []
     meta = report["update"]
     encoder = Encoder()
     if (
@@ -43,17 +44,22 @@ async def judge(work):
         or meta["strictness"] != 1
     ):
         raise ValueError("Changed judge protocol")
-    folder = work / "scores"
-    folder.mkdir(exist_ok=True)
-    (folder / "cache").mkdir(exist_ok=True)
     with httpx.Client(
-        base_url="http://127.0.0.1:11434", timeout=420, trust_env=False
+        base_url=os.getenv("OLLAMA_URL", "http://127.0.0.1:11434"),
+        timeout=420,
+        trust_env=False,
     ) as client:
         if not any(
             m["digest"] == meta["digest"] and m["name"] == MODEL
             for m in client.get("/api/tags").json()["models"]
         ):
             raise ValueError("Judge unavailable")
+        if not work:
+            print("Verified pinned Ollama model, RAGAS and encoder")
+            return
+        folder = work / "scores"
+        folder.mkdir(exist_ok=True)
+        (folder / "cache").mkdir(exist_ok=True)
         llm = Judge(client, folder / "cache", cpu=True)
         metrics = [
             Faithfulness(llm=llm),
@@ -72,4 +78,4 @@ async def judge(work):
 
 
 if __name__ == "__main__":
-    asyncio.run(judge(Path(sys.argv[1])))
+    asyncio.run(judge(None if sys.argv[1] == "--check" else Path(sys.argv[1])))

@@ -1,6 +1,6 @@
 """Read public institute SPA views into a local, untracked staging area."""
 
-import json, re, sys
+import json, re, sys, os
 from playwright.sync_api import sync_playwright
 from backend.crawler.crawler import allowed, BASE, DATA
 from backend.crawler.dynamic_pages import main_content_html
@@ -39,7 +39,7 @@ def permitted(url):
 
 def discover(ctx):
     def get(path):
-        res = ctx.request.get(BASE.split("#")[0] + path, max_redirects=0, timeout=15000)
+        res = ctx.request.get(BASE.split("#")[0] + path, max_redirects=0, timeout=45000)
         if res.status != 200:
             raise RuntimeError("Inventory unavailable")
         return res.text()
@@ -52,10 +52,29 @@ def discover(ctx):
     return pages
 
 
+def rendered(slug, body):
+    if body.strip() in {"", "IIIT Kottayam"}:
+        return False
+    if slug == "admission":
+        from backend.rag.fees import tables
+
+        return all(tables(body))
+    return True
+
+
 def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
     cache.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(headless=True)
+        b = p.chromium.launch(
+            headless=True,
+            env={
+                k: v
+                for k, v in os.environ.items()
+                if not k.startswith(
+                    ("GROQ_", "DATABASE_", "POSTGRES_", "OLLAMA_", "APP_ORIGIN")
+                )
+            },
+        )
         ctx = b.new_context(service_workers="block", accept_downloads=False)
 
         failures = []
@@ -71,7 +90,7 @@ def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
             }:
                 if strict:
                     try:
-                        res = route.fetch(max_redirects=0, timeout=15000)
+                        res = route.fetch(max_redirects=0, timeout=45000)
                         if res.status >= 400 and req.resource_type == "document":
                             failures.append("document error")
                         if 300 <= res.status < 400:
@@ -116,7 +135,7 @@ def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
                 continue
             if reuse and file.exists():
                 cached = json.loads(file.read_text(encoding="utf8"))
-                if cached["text"].strip() not in {"", "IIIT Kottayam"}:
+                if rendered(slug, cached["text"]):
                     continue
                 fresh = True
             try:
@@ -124,11 +143,11 @@ def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
                     fresh = False
                     page.close()
                     page = ctx.new_page()
-                    page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                    page.goto(url, wait_until="domcontentloaded", timeout=55000)
                     page.wait_for_timeout(3800)
                 else:
                     old = main_content_html(page)
-                    page.goto(url, wait_until="commit", timeout=15000)
+                    page.goto(url, wait_until="commit", timeout=45000)
                     page.wait_for_timeout(600)
                     for _ in range(10):
                         if main_content_html(page) != old:
@@ -138,13 +157,13 @@ def collect(reuse=False, only=(), cache=CACHE, previous=None, strict=False):
                     if main_content_html(page) == old and not slug.startswith(
                         ("campus/", "students/", "tenders/")
                     ):
-                        page.reload(wait_until="domcontentloaded", timeout=20000)
+                        page.reload(wait_until="domcontentloaded", timeout=55000)
                         page.wait_for_timeout(3800)
                 html = page.content() if slug in SUBS else main_content_html(page)
                 data = parse_html(html, url)
                 if strict:
-                    for _ in range(20):
-                        if data["text"].strip() not in {"", "IIIT Kottayam"}:
+                    for _ in range(40):
+                        if rendered(slug, data["text"]):
                             break
                         page.wait_for_timeout(750)
                         html = (

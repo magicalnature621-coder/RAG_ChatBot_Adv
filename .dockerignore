@@ -16,3 +16,9 @@
 
 !data/halls.json
 !data/programmes.json
+
+!scripts/*.py
+!requirements-crawler.txt
+!requirements-ragas.txt
+!tests/
+!tests/questions.tsv

@@ -1,4 +1,4 @@
-"""Immutable local releases. A request holds its pipeline until it finishes."""
+"""Immutable releases. A request holds its pipeline until it finishes."""
 
 import hashlib
 import re
@@ -46,6 +46,25 @@ def load(version):
         or not candidate.library.docs
     ):
         raise ValueError("Snapshot health check failed")
+    if path:
+        from statistics import fmean
+
+        rows = read(path / "sample.json")
+        if len(rows) != 200 or len({row["id"] for row in rows}) != 200:
+            raise ValueError("Invalid release sample")
+        candidate.quality = {
+            key: round(fmean(row["scores"][key] for row in rows), 6)
+            for key in (
+                "faithfulness",
+                "correctness",
+                "relevancy",
+                "precision",
+                "recall",
+                "similarity",
+                "presence",
+                "evidence",
+            )
+        }
     candidate.release = version
     return candidate
 
@@ -71,6 +90,14 @@ def schedule():
     import os
     import subprocess
 
+    if os.getenv("CAMPUSBOT_MONTHLY") == "1":
+        from datetime import datetime, timezone, timedelta
+
+        current = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+        first = current.replace(day=1, hour=4, minute=0, second=0, microsecond=0)
+        if first <= current:
+            first = (first + timedelta(days=32)).replace(day=1)
+        return first.isoformat()
     if os.name != "nt":
         return None
     cmd = """$t = Get-ScheduledTask -TaskName CampusBot-Adv-Daily -ErrorAction Stop
@@ -114,6 +141,9 @@ def monitor(current):
         },
         active=getattr(current, "release", "original"),
         previous=pointer["previous"],
+        scores=getattr(current, "quality", None),
+        pages=len(current.library.docs),
+        chunks=len(current.vector_store.chunks),
         recovered=pointer.get("recovered"),
         next=monitor.next_run,
     )

@@ -1,0 +1,110 @@
+name: campusbot
+x-application: &application
+  APP_ENV: production
+  APP_ORIGIN: https://${CAMPUS_HOST:?set CAMPUS_HOST}
+  DATABASE_URL: postgresql://campus:${PG_PASSWORD:?set PG_PASSWORD}@/campus?host=/var/run/postgresql
+  GROQ_API_KEY: ${GROQ_API_KEY:?set GROQ_API_KEY}
+  GROQ_API_KEY_2: ${GROQ_API_KEY_2:-}
+  GROQ_API_KEY_3: ${GROQ_API_KEY_3:-}
+  GROQ_API_KEY_4: ${GROQ_API_KEY_4:-}
+  GROQ_API_KEY_5: ${GROQ_API_KEY_5:-}
+  DAILY_REMOTE_CALLS: ${DAILY_REMOTE_CALLS:-100}
+  DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-200000}
+x-storage: &storage
+  - ${RUNTIME_DIR:?set RUNTIME_DIR}:/app/.runtime
+  - socket:/var/run/postgresql:ro
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    network_mode: none
+    command: ["postgres", "-c", "listen_addresses="]
+    environment:
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campus"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  web:
+    build:
+      context: ..
+      target: web
+    restart: unless-stopped
+    init: true
+    # Only the proxy publishes ports. Trust its address for per-client throttling.
+    command: ["python","-m","uvicorn","backend.main:app","--host","0.0.0.0","--port","8000","--no-access-log","--proxy-headers","--forwarded-allow-ips","172.29.63.2","--limit-concurrency","40"]
+    networks: [default, edge]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *application
+      LLM_PROVIDER: groq
+      CAMPUSBOT_MONTHLY: "1"
+      CAMPUSBOT_HOT_RELOAD: "1"
+    volumes: *storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,httpx;httpx.get('http://127.0.0.1:8000/readyz', headers={'Host':os.environ['APP_ORIGIN'][8:]}).raise_for_status()"]
+      interval: 20s
+      timeout: 8s
+      retries: 6
+      start_period: 120s
+  proxy:
+    image: caddy:2-alpine
+    networks:
+      edge:
+        ipv4_address: 172.29.63.2
+    restart: unless-stopped
+    environment:
+      CAMPUS_HOST: ${CAMPUS_HOST}
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+  ollama:
+    image: ollama/ollama:0.40.26
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: 1m
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - ${JUDGE_DIR:?set JUDGE_DIR}:/root/.ollama/models
+  refresh:
+    profiles: ["maintenance"]
+    build:
+      context: ..
+      target: refresh
+    init: true
+    shm_size: 512mb
+    depends_on:
+      web:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    environment:
+      <<: *application
+      REFRESH_GROQ: "1"
+      REFRESH_READY_URL: http://web:8000/readyz
+      OLLAMA_URL: http://ollama:11434
+    volumes: *storage
+volumes:
+  postgres:
+  socket:
+  tls:
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.29.63.0/28
