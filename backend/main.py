@@ -21,23 +21,43 @@ from backend.rag.pipeline import RAGPipeline
 from backend.tracing import monitor as traces
 
 ROOT = Path(__file__).resolve().parents[1]
-origin = os.environ.get("APP_ORIGIN", "").rstrip("/")
+origin = os.environ.get("APP_ORIGIN", os.getenv("RENDER_EXTERNAL_URL", "")).rstrip("/")
 if auth.PROD and (not db.USE_POSTGRES or not origin.startswith("https://")):
     raise RuntimeError("Production requires PostgreSQL and an HTTPS APP_ORIGIN")
 db.init_db()
 preview = not auth.PROD and os.getenv("CAMPUSBOT_LOCAL_PREVIEW") == "1"
-hot_reload = preview or (auth.PROD and os.getenv("CAMPUSBOT_HOT_RELOAD") == "1")
-pipeline = RAGPipeline()
+cloud = auth.PROD and os.getenv("CAMPUSBOT_CLOUD_RELEASE") == "1"
+hot_reload = (
+    cloud or preview or (auth.PROD and os.getenv("CAMPUSBOT_HOT_RELOAD") == "1")
+)
 if hot_reload:
     from backend import releases
 
-    if auth.PROD and not releases.ACTIVE.exists():
+if cloud:
+    from backend import cloud_release
+
+    pipeline = cloud_release.fetch()
+else:
+    pipeline = RAGPipeline()
+    if hot_reload and auth.PROD and not releases.ACTIVE.exists():
         raise RuntimeError("Mount a verified runtime seed for production hot reload")
-    pipeline = releases.refresh(pipeline)
+    if hot_reload:
+        pipeline = releases.refresh(pipeline)
 if auth.PROD and not pipeline.vector_store.semantic:
     raise RuntimeError("Install verified search models before serving")
-slots = threading.BoundedSemaphore(5)
+slots = threading.BoundedSemaphore(1 if cloud else 5)
 log = logging.getLogger("uvicorn.error")
+cloud_lock = threading.Lock()
+cloud_deadline = 0
+
+
+def check_cloud():
+    # Check on traffic so an idle service can sleep.
+    global pipeline, cloud_deadline
+    with cloud_lock:
+        if time.monotonic() >= cloud_deadline:
+            cloud_deadline = time.monotonic() + 60
+            pipeline = cloud_release.fetch(pipeline)
 
 
 @asynccontextmanager
@@ -62,7 +82,7 @@ async def lifespan(app):
             except Exception:
                 log.error("Knowledge reload failed")
 
-    watcher = asyncio.create_task(watch()) if hot_reload else None
+    watcher = asyncio.create_task(watch()) if hot_reload and not cloud else None
     job = asyncio.create_task(maintenance())
     try:
         yield
@@ -122,6 +142,11 @@ async def guard(request: Request, call_next):
                 )
     try:
         if response is None:
+            if cloud and request.url.path.startswith(("/api/", "/readyz")):
+                try:
+                    await run_in_threadpool(check_cloud)
+                except Exception:
+                    log.error("Cloud update failed, retaining verified release")
             response = await call_next(request)
     except Exception as exc:
         log.error("request_id=%s failure=%s", ref, type(exc).__name__)

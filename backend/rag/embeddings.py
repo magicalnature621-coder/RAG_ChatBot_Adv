@@ -27,6 +27,9 @@ class Network:
         self.tokenizer.enable_padding()
         self.tokenizer.enable_truncation(max_length=256 if name == "encoder" else 384)
         options = ort.SessionOptions()
+        if os.getenv("CAMPUSBOT_CLOUD_RELEASE") == "1":
+            options.enable_cpu_mem_arena = False
+            options.enable_mem_pattern = False
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
         self.model = ort.InferenceSession(
@@ -57,10 +60,16 @@ def net(name):
     return Network(name)
 
 
+def cache_path(texts):
+    key = hashlib.sha256(
+        (net("encoder").version + "\n" + "\0".join(texts)).encode()
+    ).hexdigest()
+    return ROOT / ".runtime" / (key + ".npy")
+
+
 def matrix(texts, previous=None):
     model = net("encoder")
-    key = hashlib.sha256((model.version + "\n" + "\0".join(texts)).encode()).hexdigest()
-    path = ROOT / ".runtime" / (key + ".npy")
+    path = cache_path(texts)
     if path.exists():
         try:
             vectors = np.load(path, allow_pickle=False)
