@@ -56,6 +56,30 @@ else:
 if auth.PROD and not pipeline.vector_store.semantic:
     raise RuntimeError("Install verified search models before serving")
 slots = threading.BoundedSemaphore(1 if cloud else 5)
+waiting = threading.BoundedSemaphore(7)
+queue_order = asyncio.Lock()
+
+
+async def reserve_answer():
+    if not cloud:
+        return slots.acquire(False)
+    if not queue_order.locked() and slots.acquire(False):
+        return True
+    if not waiting.acquire(False):
+        return False
+    try:
+        # Only the head of the line polls. The worker owns its slot until done.
+        async with asyncio.timeout(5):
+            async with queue_order:
+                while not slots.acquire(False):
+                    await asyncio.sleep(0.05)
+                return True
+    except TimeoutError:
+        return False
+    finally:
+        waiting.release()
+
+
 log = logging.getLogger("uvicorn.error")
 cloud_lock = threading.Lock()
 cloud_deadline = 0
@@ -412,7 +436,7 @@ async def post(request: Request, body: Message, chat=Depends(owned)):
     if not q:
         raise HTTPException(400, "Enter a question.")
     uid = str(chat["user_id"])
-    if not slots.acquire(False):
+    if not await reserve_answer():
         raise HTTPException(
             503, "Busy. Please try again shortly.", headers={"Retry-After": "2"}
         )

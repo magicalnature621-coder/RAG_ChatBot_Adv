@@ -1,8 +1,29 @@
+import asyncio
 import threading
 
 from fastapi.testclient import TestClient
 
 from backend import main
+
+
+def test_cloud_queue_limits_and_cancellation(monkeypatch):
+    monkeypatch.setattr(main, "cloud", True)
+    monkeypatch.setattr(main, "slots", threading.BoundedSemaphore(1))
+    monkeypatch.setattr(main, "waiting", threading.BoundedSemaphore(1))
+    monkeypatch.setattr(main, "queue_order", asyncio.Lock())
+
+    async def burst():
+        assert await main.reserve_answer()
+        pending = asyncio.create_task(main.reserve_answer())
+        await asyncio.sleep(0)
+        assert not await main.reserve_answer()
+        pending.cancel()
+        await asyncio.gather(pending, return_exceptions=True)
+        asyncio.get_running_loop().call_later(0.01, main.slots.release)
+        assert await main.reserve_answer()
+        main.slots.release()
+
+    asyncio.run(burst())
 
 
 def unavailable(*args, **kwargs):
