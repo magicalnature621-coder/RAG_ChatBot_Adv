@@ -3,6 +3,7 @@
 import os
 import re
 import secrets
+import threading
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, InvalidHashError
 from fastapi import HTTPException, Request, Response
@@ -11,6 +12,10 @@ from backend import database as db
 PROD = os.getenv("APP_ENV") == "production" or bool(os.getenv("VERCEL"))
 COOKIE = "__Host-campus" if PROD else "campus_dev"
 hasher = PasswordHasher(time_cost=3, memory_cost=32768, parallelism=1)
+# Each Argon2 operation allocates 32 MiB. Bound parallel work on small hosts.
+password_slots = threading.BoundedSemaphore(
+    1 if os.getenv("CAMPUSBOT_CLOUD_RELEASE") == "1" else 4
+)
 dummy = hasher.hash(secrets.token_urlsafe())
 
 
@@ -53,7 +58,9 @@ def register_user(response, name, password):
             "Use 3 to 32 letters, numbers or underscores. Choose a unique username.",
         )
     validate(password)
-    uid = db.create_user(name, "", hasher.hash(password), "argon2id")
+    with password_slots:
+        encoded = hasher.hash(password)
+    uid = db.create_user(name, "", encoded, "argon2id")
     if not uid:
         raise HTTPException(409, "Username unavailable.")
     return issue(response, uid, name)
@@ -72,7 +79,8 @@ def authenticate_user(response, name, password):
         and user["username"] != "demo_student"
     )
     try:
-        valid = hasher.verify(user["password_hash"] if allowed else dummy, password)
+        with password_slots:
+            valid = hasher.verify(user["password_hash"] if allowed else dummy, password)
     except (VerificationError, InvalidHashError):
         valid = False
     if not allowed or not valid:

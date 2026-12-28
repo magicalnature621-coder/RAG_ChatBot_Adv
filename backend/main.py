@@ -24,7 +24,6 @@ ROOT = Path(__file__).resolve().parents[1]
 origin = os.environ.get("APP_ORIGIN", os.getenv("RENDER_EXTERNAL_URL", "")).rstrip("/")
 if auth.PROD and (not db.USE_POSTGRES or not origin.startswith("https://")):
     raise RuntimeError("Production requires PostgreSQL and an HTTPS APP_ORIGIN")
-db.init_db()
 preview = not auth.PROD and os.getenv("CAMPUSBOT_LOCAL_PREVIEW") == "1"
 cloud = auth.PROD and os.getenv("CAMPUSBOT_CLOUD_RELEASE") == "1"
 hot_reload = (
@@ -36,8 +35,19 @@ if hot_reload:
 if cloud:
     from backend import cloud_release
 
-    pipeline = cloud_release.fetch()
+    from psycopg import OperationalError
+
+    for attempt in range(3):
+        try:
+            db.init_db()
+            pipeline = cloud_release.fetch()
+            break
+        except OperationalError:
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
 else:
+    db.init_db()
     pipeline = RAGPipeline()
     if hot_reload and auth.PROD and not releases.ACTIVE.exists():
         raise RuntimeError("Mount a verified runtime seed for production hot reload")
@@ -62,7 +72,10 @@ def check_cloud():
 
 @asynccontextmanager
 async def lifespan(app):
-    db.retention()
+    try:
+        db.retention()
+    except Exception:
+        log.error("Startup retention failed, will retry during maintenance")
     traces.start()
 
     async def maintenance():
@@ -119,28 +132,28 @@ async def guard(request: Request, call_next):
     request.state.ref = ref
     h = request.headers
     response = None
-    if request.method not in ("GET", "HEAD"):
-        allowed = {origin} if auth.PROD else {str(request.base_url).rstrip("/")}
-        if h.get("x-campus-request") != "1" or (
-            h.get("origin") and h["origin"] not in allowed
-        ):
-            response = JSONResponse({"detail": "Same-origin requests only."}, 403)
-        elif (
-            not h.get("content-length", "0").isdigit()
-            or int(h.get("content-length", "0")) > 12000
-            or h.get("transfer-encoding")
-        ):
-            response = JSONResponse({"detail": "Request too large."}, 413)
-        else:
-            addr = request.client.host if request.client else "local"
-            login = request.url.path.startswith("/api/auth/")
-            if not await run_in_threadpool(
-                db.spend, "ip:" + addr + str(login), 60, 24 if login else 90
-            ):
-                response = JSONResponse(
-                    {"detail": "Please wait a minute before trying again."}, 429
-                )
     try:
+        if request.method not in ("GET", "HEAD"):
+            allowed = {origin} if auth.PROD else {str(request.base_url).rstrip("/")}
+            if h.get("x-campus-request") != "1" or (
+                h.get("origin") and h["origin"] not in allowed
+            ):
+                response = JSONResponse({"detail": "Same-origin requests only."}, 403)
+            elif (
+                not h.get("content-length", "0").isdigit()
+                or int(h.get("content-length", "0")) > 12000
+                or h.get("transfer-encoding")
+            ):
+                response = JSONResponse({"detail": "Request too large."}, 413)
+            else:
+                addr = request.client.host if request.client else "local"
+                login = request.url.path.startswith("/api/auth/")
+                if not await run_in_threadpool(
+                    db.spend, "ip:" + addr + str(login), 60, 24 if login else 90
+                ):
+                    response = JSONResponse(
+                        {"detail": "Please wait a minute before trying again."}, 429
+                    )
         if response is None:
             if cloud and request.url.path.startswith(("/api/", "/readyz")):
                 try:
@@ -311,6 +324,13 @@ def rate(message_id: str, body: Vote, user=Depends(auth.get_current_user)):
     return {"status": "saved"}
 
 
+def record_event(*args):
+    try:
+        db.record(*args)
+    except Exception as exc:
+        log.warning("Event logging unavailable: %s", type(exc).__name__)
+
+
 def answer(ref, chat, question):
     start = time.monotonic()
     sid = chat["id"]
@@ -364,7 +384,7 @@ def answer(ref, chat, question):
                 msg["trace_id"] = ref
         elapsed = round((time.monotonic() - start) * 1000)
         category = "refusal" if result["refused"] else "answer"
-        db.record(ref, category, elapsed, result["provider"], result["tokens"])
+        record_event(ref, category, elapsed, result["provider"], result["tokens"])
         log.info(
             "request_id=%s result=%s elapsed_ms=%s provider=%s",
             ref,
@@ -380,7 +400,7 @@ def answer(ref, chat, question):
         }
     except Exception as exc:
         log.error("request_id=%s error=%s", ref, type(exc).__name__)
-        db.record(ref, "error", round((time.monotonic() - start) * 1000))
+        record_event(ref, "error", round((time.monotonic() - start) * 1000))
         raise HTTPException(503, "Answer unavailable. Please try again.") from None
     finally:
         slots.release()
@@ -392,15 +412,24 @@ async def post(request: Request, body: Message, chat=Depends(owned)):
     if not q:
         raise HTTPException(400, "Enter a question.")
     uid = str(chat["user_id"])
-    if not await run_in_threadpool(
-        db.spend, "minute:" + uid, 60, 15
-    ) or not await run_in_threadpool(db.spend, "day:" + uid, 86400, 150):
-        raise HTTPException(429, "Question limit reached. Try again later.")
     if not slots.acquire(False):
-        raise HTTPException(503, "Busy. Please try again shortly.")
-    task = asyncio.get_running_loop().run_in_executor(
-        None, answer, request.state.ref, chat, q
-    )
+        raise HTTPException(
+            503, "Busy. Please try again shortly.", headers={"Retry-After": "2"}
+        )
+    submitted = False
+    try:
+        if not await run_in_threadpool(
+            db.spend, "minute:" + uid, 60, 15
+        ) or not await run_in_threadpool(db.spend, "day:" + uid, 86400, 150):
+            raise HTTPException(429, "Question limit reached. Try again later.")
+        task = asyncio.get_running_loop().run_in_executor(
+            None, answer, request.state.ref, chat, q
+        )
+        submitted = True
+    finally:
+        # Once submitted, answer() releases capacity even if the client leaves.
+        if not submitted:
+            slots.release()
     if "application/x-ndjson" not in request.headers.get("accept", ""):
         return await asyncio.shield(task)
 
