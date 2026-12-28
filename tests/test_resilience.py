@@ -4,6 +4,52 @@ import threading
 from fastapi.testclient import TestClient
 
 from backend import main
+from backend import cloud_release
+
+
+def test_homepage_while_cloud_loads(monkeypatch):
+    started, resume = threading.Event(), threading.Event()
+    active = main.pipeline
+    calls = []
+
+    def slow_fetch():
+        calls.append(1)
+        started.set()
+        assert resume.wait(8)
+        return active
+
+    monkeypatch.setattr(main, "cloud", True)
+    monkeypatch.setattr(main, "pipeline", None)
+    monkeypatch.setattr(main, "cloud_deadline", 0)
+    monkeypatch.setattr(main.db, "init_db", lambda: None)
+    monkeypatch.setattr(cloud_release, "fetch", slow_fetch)
+    with TestClient(main.app) as client:
+        try:
+            assert started.wait(3)
+            assert "CampusBot" in client.get("/").text
+            assert client.get("/healthz").status_code == 200
+            assert main.pipeline is None
+        finally:
+            resume.set()
+        assert client.get("/readyz").status_code == 200
+        assert client.get("/api/status").status_code == 200
+        assert len(calls) == 1
+
+
+def test_cloud_first_load_can_recover(monkeypatch):
+    active = main.pipeline
+    monkeypatch.setattr(main, "cloud", True)
+    monkeypatch.setattr(main, "pipeline", None)
+    monkeypatch.setattr(main, "cloud_deadline", 0)
+    monkeypatch.setattr(main.db, "init_db", lambda: None)
+    monkeypatch.setattr(cloud_release, "fetch", unavailable)
+    with TestClient(main.app) as client:
+        assert client.get("/readyz").status_code == 503
+        assert client.get("/").status_code == 200
+        assert client.get("/api/status").status_code == 503
+        monkeypatch.setattr(cloud_release, "fetch", lambda: active)
+        main.cloud_deadline = 0
+        assert client.get("/readyz").status_code == 200
 
 
 def test_cloud_queue_limits_and_cancellation(monkeypatch):

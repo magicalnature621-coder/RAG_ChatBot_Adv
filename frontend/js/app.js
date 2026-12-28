@@ -214,6 +214,9 @@ async function send(text){
  $("home").hidden=true;$("input").value="";resize();$("send").replaceChildren(icon("stop"));$("send").setAttribute("aria-label","Stop waiting")
  $("chat").append(render({role:"user",content:text}));down();say("Looking for evidence…")
  try{
+   if(!stats)say("Loading campus search. Your question is waiting…")
+   await startup
+   if(control.signal.aborted)return
    if(!user)user=(await api("auth/guest","POST")).user
    if(control.signal.aborted)return
    if(!sid)sid=(await api("sessions","POST",{})).session.id
@@ -244,8 +247,20 @@ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
 $("voice").hidden=!Speech
 $("voice").onclick=()=>{const rec=new Speech();rec.lang="en-IN";rec.onresult=e=>{$("input").value=e.results[0][0].transcript.slice(0,1200);resize();say("")};rec.onerror=()=>say("Voice input unavailable. Please type instead.");rec.start();say("Listening…")}
 ideas()
-run(async()=>{
- stats=await api("status");$("mode").textContent=stats.provider==="local"?"Local search":stats.provider==="groq"?"Groq configured":stats.provider
+const startup=run(async()=>{
+ const timer=setTimeout(()=>{$("mode").textContent="Loading campus search…"},1000)
+ try{
+   for(let attempt=0;;attempt++){
+     try{stats=await api("status");break}
+     catch(e){
+       if(attempt>=2||![502,503,504].includes(e.status))throw e
+       await new Promise(resolve=>setTimeout(resolve,5200))
+     }
+   }
+ }finally{
+   clearTimeout(timer)
+   $("mode").textContent=!stats?"Connection unavailable":stats.provider==="local"?"Local search":stats.provider==="groq"?"Groq configured":stats.provider
+ }
  try{user=(await api("auth/me")).user}catch(e){if(e.status!==401)throw e}
  await list()
 })

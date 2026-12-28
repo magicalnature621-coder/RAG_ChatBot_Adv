@@ -33,19 +33,8 @@ if hot_reload:
     from backend import releases
 
 if cloud:
-    from backend import cloud_release
-
-    from psycopg import OperationalError
-
-    for attempt in range(3):
-        try:
-            db.init_db()
-            pipeline = cloud_release.fetch()
-            break
-        except OperationalError:
-            if attempt == 2:
-                raise
-            time.sleep(2**attempt)
+    # Bind the HTTP port before waiting for Neon and the ONNX models.
+    pipeline = None
 else:
     db.init_db()
     pipeline = RAGPipeline()
@@ -53,7 +42,7 @@ else:
         raise RuntimeError("Mount a verified runtime seed for production hot reload")
     if hot_reload:
         pipeline = releases.refresh(pipeline)
-if auth.PROD and not pipeline.vector_store.semantic:
+if auth.PROD and pipeline is not None and not pipeline.vector_store.semantic:
     raise RuntimeError("Install verified search models before serving")
 slots = threading.BoundedSemaphore(1 if cloud else 5)
 waiting = threading.BoundedSemaphore(7)
@@ -87,28 +76,49 @@ cloud_deadline = 0
 
 def check_cloud():
     # Check on traffic so an idle service can sleep.
+    from backend import cloud_release
+    from psycopg import OperationalError
+
     global pipeline, cloud_deadline
     with cloud_lock:
-        if time.monotonic() >= cloud_deadline:
+        if time.monotonic() < cloud_deadline:
+            if pipeline is None:
+                raise RuntimeError("Knowledge startup pending")
+            return
+        if pipeline is not None:
             cloud_deadline = time.monotonic() + 60
             pipeline = cloud_release.fetch(pipeline)
+            return
+        for attempt in range(3):
+            try:
+                db.init_db()
+                pipeline = cloud_release.fetch()
+                cloud_deadline = time.monotonic() + 60
+                return
+            except Exception as exc:
+                if isinstance(exc, OperationalError) and attempt < 2:
+                    time.sleep(2**attempt)
+                    continue
+                cloud_deadline = time.monotonic() + 5
+                raise
 
 
 @asynccontextmanager
 async def lifespan(app):
-    try:
-        db.retention()
-    except Exception:
-        log.error("Startup retention failed, will retry during maintenance")
     traces.start()
 
     async def maintenance():
+        if cloud:
+            try:
+                await run_in_threadpool(check_cloud)
+            except Exception as exc:
+                log.error("Knowledge startup failed: %s", type(exc).__name__)
         while True:
-            await asyncio.sleep(3600)
             try:
                 await run_in_threadpool(db.retention)
             except Exception:
                 log.error("maintenance failed")
+            await asyncio.sleep(3600)
 
     async def watch():
         global pipeline
@@ -157,6 +167,13 @@ async def guard(request: Request, call_next):
     h = request.headers
     response = None
     try:
+        if cloud and request.url.path.startswith(("/api/", "/readyz")):
+            try:
+                await run_in_threadpool(check_cloud)
+            except Exception:
+                if pipeline is None:
+                    raise
+                log.error("Cloud update failed, retaining verified release")
         if request.method not in ("GET", "HEAD"):
             allowed = {origin} if auth.PROD else {str(request.base_url).rstrip("/")}
             if h.get("x-campus-request") != "1" or (
@@ -179,11 +196,6 @@ async def guard(request: Request, call_next):
                         {"detail": "Please wait a minute before trying again."}, 429
                     )
         if response is None:
-            if cloud and request.url.path.startswith(("/api/", "/readyz")):
-                try:
-                    await run_in_threadpool(check_cloud)
-                except Exception:
-                    log.error("Cloud update failed, retaining verified release")
             response = await call_next(request)
     except Exception as exc:
         log.error("request_id=%s failure=%s", ref, type(exc).__name__)
