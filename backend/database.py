@@ -86,6 +86,7 @@ def get_db_connection():
                     open=True,
                     min_size=0,
                     max_size=6,
+                    check=ConnectionPool.check_connection,
                     timeout=5,
                     kwargs={
                         "row_factory": dict_row,

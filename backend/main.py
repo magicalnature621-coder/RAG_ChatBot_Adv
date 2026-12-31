@@ -152,6 +152,12 @@ hosts = (
     if auth.PROD
     else ["127.0.0.1", "localhost", "testserver"]
 )
+if cloud and os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
+    # Amplify forwards the request to our exact Function URL. The local
+    # adapter also probes the container before accepting requests.
+    hosts.extend(["127.0.0.1", "localhost"])
+    if os.getenv("CAMPUSBOT_LAMBDA_HOST"):
+        hosts.append(os.environ["CAMPUSBOT_LAMBDA_HOST"])
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
 
